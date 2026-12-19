@@ -53,7 +53,7 @@
     
             qr: "../../pages/qr-inspector/index.html",
 
-            home: "../../CIPHER-OS/"
+            home: "../../"
     
         };
     }
