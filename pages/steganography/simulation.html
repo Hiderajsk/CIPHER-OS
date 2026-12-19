@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/steganography.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+        
+        <!-- =====================================================
+            STEGANOGRAPHY — HOW IT WORKS
+            Interactive LSB Algorithm Simulation
+        ====================================================== -->
+
+        <section id="desktop-workspace" class="desktop-workspace">
+
+            <div class="stego-sim" id="stego-simulation">
+
+                <!-- SIMULATION HEADER -->
+                <header class="stego-sim-header">
+
+                    <div class="stego-sim-breadcrumb">
+                        <a href="index.html">STEGO</a>
+                        <span>/</span>
+                        <span>HOW IT WORKS</span>
+                    </div>
+
+                    <div class="stego-sim-status">
+                        <span class="stego-sim-status-dot"></span>
+                        SIMULATION ENVIRONMENT ACTIVE
+                    </div>
+
+                </header>
+
+
+                <!-- INTRODUCTION -->
+                <section class="stego-sim-intro">
+
+                    <div>
+                        <span class="stego-sim-eyebrow">
+                            MODULE 01 // ALGORITHM VISUALIZATION
+                        </span>
+
+                        <h1>
+                            HOW IT <span>WORKS</span>
+                        </h1>
+
+                        <p>
+                            Explore how secret information is hidden inside
+                            digital images using the Least Significant Bit
+                            technique.
+                        </p>
+                    </div>
+
+                    <div class="stego-sim-version">
+                        <span>ENGINE</span>
+                        <strong>LSB-01</strong>
+                        <small>RGBA / 8-BIT CHANNELS</small>
+                    </div>
+
+                </section>
+
+
+                <!-- PROCESS OVERVIEW -->
+                <section class="stego-sim-process">
+
+                    <div class="stego-sim-section-heading">
+                        <span>01</span>
+                        <h2>ALGORITHM PIPELINE</h2>
+                        <small>EXECUTION OVERVIEW</small>
+                    </div>
+
+                    <div class="stego-sim-pipeline">
+
+                        <div class="stego-pipeline-step active"
+                            data-pipeline="0">
+                            <span>01</span>
+                            <strong>IMAGE</strong>
+                            <small>Input pixels</small>
+                        </div>
+
+                        <div class="stego-pipeline-connector"></div>
+
+                        <div class="stego-pipeline-step"
+                            data-pipeline="1">
+                            <span>02</span>
+                            <strong>BINARY</strong>
+                            <small>Message conversion</small>
+                        </div>
+
+                        <div class="stego-pipeline-connector"></div>
+
+                        <div class="stego-pipeline-step"
+                            data-pipeline="2">
+                            <span>03</span>
+                            <strong>ENCODING</strong>
+                            <small>LSB replacement</small>
+                        </div>
+
+                        <div class="stego-pipeline-connector"></div>
+
+                        <div class="stego-pipeline-step"
+                            data-pipeline="3">
+                            <span>04</span>
+                            <strong>OUTPUT</strong>
+                            <small>Stego image</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MAIN SIMULATION WORKSPACE -->
+                <section class="stego-sim-workspace">
+
+                    <!-- LEFT: IMAGE PANEL -->
+                    <div class="stego-sim-panel stego-image-panel">
+
+                        <div class="stego-panel-heading">
+                            <div>
+                                <span class="stego-panel-index">A / INPUT</span>
+                                <h3>Cover Image</h3>
+                            </div>
+
+                            <span class="stego-panel-indicator">
+                                SOURCE
+                            </span>
+                        </div>
+
+
+                        <div class="stego-image-preview">
+
+                            <canvas id="stego-cover-canvas"
+                                    width="320"
+                                    height="200">
+                            </canvas>
+
+                            <div id="stego-image-placeholder"
+                                class="stego-image-placeholder"
+                                hidden>
+                                <span>NO IMAGE LOADED</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="stego-image-information">
+
+                            <div>
+                                <span>WIDTH</span>
+                                <strong id="stego-image-width">320 PX</strong>
+                            </div>
+
+                            <div>
+                                <span>HEIGHT</span>
+                                <strong id="stego-image-height">200 PX</strong>
+                            </div>
+
+                            <div>
+                                <span>FORMAT</span>
+                                <strong id="stego-image-format">RGBA</strong>
+                            </div>
+
+                        </div>
+
+
+                        <label class="stego-upload-button"
+                            for="stego-image-input">
+                            <span>+</span>
+                            LOAD YOUR OWN IMAGE
+                        </label>
+
+                        <input type="file"
+                            id="stego-image-input"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden>
+
+                        <p class="stego-image-note">
+                            Or use the automatically generated sample image.
+                            PNG is recommended.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CENTER: ALGORITHM PANEL -->
+                    <div class="stego-sim-panel stego-algorithm-panel">
+
+                        <div class="stego-panel-heading">
+                            <div>
+                                <span class="stego-panel-index">B / PROCESS</span>
+                                <h3>LSB Manipulation</h3>
+                            </div>
+
+                            <span class="stego-live-indicator">
+                                LIVE
+                            </span>
+                        </div>
+
+
+                        <!-- SECRET MESSAGE -->
+                        <div class="stego-message-input">
+
+                            <label for="stego-secret-message">
+                                SECRET MESSAGE
+                            </label>
+
+                            <textarea id="stego-secret-message"
+                                    maxlength="500"
+                                    rows="3"
+                                    placeholder="Enter a secret message...">HELLO CIPHER OS</textarea>
+
+                            <div class="stego-message-footer">
+                                <span>UTF-8 ENCODING</span>
+                                <span id="stego-character-count">15 / 500</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- BINARY REPRESENTATION -->
+                        <div class="stego-binary-container">
+
+                            <div class="stego-subheading">
+                                <span>MESSAGE IN BINARY</span>
+                                <span id="stego-binary-size">0 BITS</span>
+                            </div>
+
+                            <div id="stego-binary-output"
+                                class="stego-binary-output"
+                                aria-live="polite">
+                                01001000 01000101 01001100
+                            </div>
+
+                        </div>
+
+
+                        <!-- PIXEL CHANNEL INFORMATION -->
+                        <div class="stego-pixel-information">
+
+                            <div class="stego-subheading">
+                                <span>SELECTED PIXEL</span>
+                                <span id="stego-pixel-coordinate">
+                                    X: 0 / Y: 0
+                                </span>
+                            </div>
+
+                            <div class="stego-rgb-grid">
+
+                                <div class="stego-rgb-channel red">
+                                    <span>RED</span>
+                                    <strong id="stego-red-value">120</strong>
+                                    <small id="stego-red-binary">
+                                        01111000
+                                    </small>
+                                </div>
+
+                                <div class="stego-rgb-channel green">
+                                    <span>GREEN</span>
+                                    <strong id="stego-green-value">180</strong>
+                                    <small id="stego-green-binary">
+                                        10110100
+                                    </small>
+                                </div>
+
+                                <div class="stego-rgb-channel blue">
+                                    <span>BLUE</span>
+                                    <strong id="stego-blue-value">220</strong>
+                                    <small id="stego-blue-binary">
+                                        11011100
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- LSB COMPARISON -->
+                        <div class="stego-lsb-comparison">
+
+                            <div class="stego-subheading">
+                                <span>LEAST SIGNIFICANT BIT</span>
+                                <span>BIT POSITION 0</span>
+                            </div>
+
+                            <div class="stego-lsb-row">
+
+                                <span>ORIGINAL</span>
+
+                                <div id="stego-original-bits"
+                                    class="stego-bit-sequence">
+                                    0 1 1 1 1 0 0 <b>0</b>
+                                </div>
+
+                            </div>
+
+                            <div class="stego-lsb-row">
+
+                                <span>MODIFIED</span>
+
+                                <div id="stego-modified-bits"
+                                    class="stego-bit-sequence">
+                                    0 1 1 1 1 0 0 <b>1</b>
+                                </div>
+
+                            </div>
+
+                            <div class="stego-bit-explanation"
+                                id="stego-bit-explanation">
+                                The highlighted final bit represents the
+                                least significant bit.
+                            </div>
+
+                        </div>
+
+
+                        <!-- SIMULATION CONTROLS -->
+                        <div class="stego-simulation-controls">
+
+                            <button type="button"
+                                    id="stego-previous-step"
+                                    class="stego-control-button">
+                                &lt; PREVIOUS
+                            </button>
+
+                            <button type="button"
+                                    id="stego-next-step"
+                                    class="stego-control-button primary">
+                                NEXT STEP &gt;
+                            </button>
+
+                        </div>
+
+                        <div class="stego-step-progress">
+
+                            <div class="stego-step-progress-track">
+                                <div id="stego-step-progress-fill"></div>
+                            </div>
+
+                            <div>
+                                <span id="stego-step-label">
+                                    STEP 01 / 04
+                                </span>
+
+                                <span id="stego-step-description">
+                                    Loading image
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT: OUTPUT PANEL -->
+                    <div class="stego-sim-panel stego-output-panel">
+
+                        <div class="stego-panel-heading">
+                            <div>
+                                <span class="stego-panel-index">C / OUTPUT</span>
+                                <h3>Stego Image</h3>
+                            </div>
+
+                            <span class="stego-panel-indicator">
+                                RESULT
+                            </span>
+                        </div>
+
+
+                        <div class="stego-image-preview output-preview">
+
+                            <canvas id="stego-output-canvas"
+                                    width="320"
+                                    height="200">
+                            </canvas>
+
+                        </div>
+
+
+                        <div class="stego-output-status"
+                            id="stego-output-status">
+
+                            <span class="stego-output-status-dot"></span>
+
+                            WAITING FOR ENCODING
+
+                        </div>
+
+
+                        <div class="stego-output-statistics">
+
+                            <div>
+                                <span>MESSAGE SIZE</span>
+                                <strong id="stego-output-message-size">0 B</strong>
+                            </div>
+
+                            <div>
+                                <span>PIXELS MODIFIED</span>
+                                <strong id="stego-output-pixels">0</strong>
+                            </div>
+
+                            <div>
+                                <span>IMAGE CAPACITY</span>
+                                <strong id="stego-output-capacity">0 B</strong>
+                            </div>
+
+                        </div>
+
+
+                        <button type="button"
+                                id="stego-run-encoding"
+                                class="stego-run-button">
+                            <span>EXECUTE LSB ENCODING</span>
+                            <span>&gt;</span>
+                        </button>
+
+                        <button type="button"
+                                id="stego-reset-simulation"
+                                class="stego-reset-button">
+                            RESET SIMULATION
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ALGORITHM EXPLANATION -->
+                <section class="stego-sim-explanation">
+
+                    <div class="stego-sim-section-heading">
+                        <span>02</span>
+                        <h2>UNDERSTANDING THE PROCESS</h2>
+                        <small>TECHNICAL BREAKDOWN</small>
+                    </div>
+
+
+                    <div class="stego-explanation-grid">
+
+                        <article class="stego-explanation-card active"
+                                data-explanation="0">
+
+                            <span>01 // IMAGE PIXELS</span>
+
+                            <h3>RGB Channels</h3>
+
+                            <p>
+                                A digital image consists of pixels. Each pixel
+                                contains Red, Green and Blue channel values
+                                ranging from 0 to 255.
+                            </p>
+
+                        </article>
+
+
+                        <article class="stego-explanation-card"
+                                data-explanation="1">
+
+                            <span>02 // BINARY CONVERSION</span>
+
+                            <h3>Message to Bits</h3>
+
+                            <p>
+                                The secret message is converted into UTF-8
+                                bytes. Each byte is represented using eight
+                                binary bits.
+                            </p>
+
+                        </article>
+
+
+                        <article class="stego-explanation-card"
+                                data-explanation="2">
+
+                            <span>03 // LSB REPLACEMENT</span>
+
+                            <h3>Hide the Information</h3>
+
+                            <p>
+                                Each message bit replaces the least significant
+                                bit of a selected RGB channel. The alpha
+                                channel remains unchanged.
+                            </p>
+
+                        </article>
+
+
+                        <article class="stego-explanation-card"
+                                data-explanation="3">
+
+                            <span>04 // EXTRACTION</span>
+
+                            <h3>Recover the Message</h3>
+
+                            <p>
+                                The receiver reads the modified LSBs, rebuilds
+                                the payload and recovers the original
+                                UTF-8 message.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- TECHNICAL NOTE -->
+                <section class="stego-sim-technical-note">
+
+                    <div>
+                        <span>!</span>
+                    </div>
+
+                    <div>
+                        <strong>IMPORTANT TECHNICAL NOTE</strong>
+
+                        <p>
+                            LSB steganography hides information but does not
+                            encrypt it. Anyone who knows the embedding format
+                            can potentially extract the hidden message.
+                            Image transformations such as resizing or lossy
+                            JPEG compression may also destroy the embedded data.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="stego-sim-footer">
+
+                    <span>CIPHER OS // STEGANOGRAPHY MODULE</span>
+
+                    <span>LSB ALGORITHM SIMULATION</span>
+
+                    <span>BUILD 1.0.0</span>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    
+    <!-- =====================================================
+        STEGANOGRAPHY WEBASSEMBLY ENGINE
+    ====================================================== -->
+
+    <script src="../../wasm/steganography/steganography.js"></script>
+
+    <!-- =====================================================
+        STEGANOGRAPHY MODULES
+        ES Modules — dependency order handled by imports
+    ====================================================== -->
+
+    <script type="module"
+            src="../../js/steganography/stego-simulation.js">
+    </script>
+
+</body>
+</html>

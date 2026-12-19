@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/enigma.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace"
+                class="desktop-workspace enigma-simulation">
+
+            <!-- =====================================================
+                PAGE HEADER
+            ====================================================== -->
+
+            <header class="ens-page-header">
+
+                <div class="ens-breadcrumb">
+                    <span>CIPHER OS</span>
+                    <span>/</span>
+                    <span>CRYPTOGRAPHY</span>
+                    <span>/</span>
+                    <span>ENIGMA</span>
+                    <span>/</span>
+                    <strong>HOW IT WORKS</strong>
+                </div>
+
+                <div class="ens-status">
+                    <span class="ens-status-light"></span>
+                    <span id="ens-engine-status">INITIALIZING ENGINE</span>
+                </div>
+
+            </header>
+
+
+            <!-- =====================================================
+                INTRODUCTION
+            ====================================================== -->
+
+            <section class="ens-intro">
+
+                <div>
+                    <div class="ens-eyebrow">
+                        <span></span>
+                        HISTORICAL CRYPTOGRAPHY // INTERACTIVE SIMULATION
+                    </div>
+
+                    <h1>INSIDE THE <span>ENIGMA</span></h1>
+
+                    <p>
+                        Discover how an electrical signal travels through
+                        the plugboard, three rotating substitution wheels,
+                        reflector and back through the machine to produce
+                        an encrypted character.
+                    </p>
+                </div>
+
+                <div class="ens-intro-tag">
+                    <span>MODEL</span>
+                    <strong>ENIGMA I</strong>
+                    <small>3 ROTOR CONFIGURATION</small>
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                CONFIGURATION PANEL
+            ====================================================== -->
+
+            <section class="ens-configuration">
+
+                <div class="ens-section-heading">
+                    <div>
+                        <span class="ens-section-number">01</span>
+                        <h2>MACHINE CONFIGURATION</h2>
+                    </div>
+                    <span class="ens-section-note">SETUP PARAMETERS</span>
+                </div>
+
+
+                <div class="ens-config-grid">
+
+                    <!-- Rotor selection -->
+
+                    <div class="ens-config-card">
+
+                        <label>LEFT ROTOR</label>
+
+                        <select id="ens-rotor-left">
+                            <option value="I">ROTOR I</option>
+                            <option value="II">ROTOR II</option>
+                            <option value="III">ROTOR III</option>
+                            <option value="IV">ROTOR IV</option>
+                            <option value="V">ROTOR V</option>
+                        </select>
+
+                        <small>POSITION 1</small>
+
+                    </div>
+
+
+                    <div class="ens-config-card">
+
+                        <label>MIDDLE ROTOR</label>
+
+                        <select id="ens-rotor-middle">
+                            <option value="I">ROTOR I</option>
+                            <option value="II" selected>ROTOR II</option>
+                            <option value="III">ROTOR III</option>
+                            <option value="IV">ROTOR IV</option>
+                            <option value="V">ROTOR V</option>
+                        </select>
+
+                        <small>POSITION 2</small>
+
+                    </div>
+
+
+                    <div class="ens-config-card">
+
+                        <label>RIGHT ROTOR</label>
+
+                        <select id="ens-rotor-right">
+                            <option value="I">ROTOR I</option>
+                            <option value="II">ROTOR II</option>
+                            <option value="III" selected>ROTOR III</option>
+                            <option value="IV">ROTOR IV</option>
+                            <option value="V">ROTOR V</option>
+                        </select>
+
+                        <small>POSITION 3</small>
+
+                    </div>
+
+
+                    <!-- Reflector -->
+
+                    <div class="ens-config-card">
+
+                        <label>REFLECTOR</label>
+
+                        <select id="ens-reflector">
+                            <option value="B" selected>REFLECTOR B</option>
+                            <option value="C">REFLECTOR C</option>
+                        </select>
+
+                        <small>REFLECTOR TYPE</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ens-config-bottom">
+
+                    <div class="ens-setting-group">
+
+                        <label>RING SETTINGS</label>
+
+                        <div class="ens-number-inputs">
+
+                            <input id="ens-ring-left"
+                                type="number"
+                                min="1"
+                                max="26"
+                                value="1"
+                                aria-label="Left ring setting">
+
+                            <input id="ens-ring-middle"
+                                type="number"
+                                min="1"
+                                max="26"
+                                value="1"
+                                aria-label="Middle ring setting">
+
+                            <input id="ens-ring-right"
+                                type="number"
+                                min="1"
+                                max="26"
+                                value="1"
+                                aria-label="Right ring setting">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ens-setting-group">
+
+                        <label>INITIAL ROTOR POSITIONS</label>
+
+                        <div class="ens-position-inputs">
+
+                            <input id="ens-position-left"
+                                maxlength="1"
+                                value="A"
+                                aria-label="Left rotor position">
+
+                            <input id="ens-position-middle"
+                                maxlength="1"
+                                value="A"
+                                aria-label="Middle rotor position">
+
+                            <input id="ens-position-right"
+                                maxlength="1"
+                                value="A"
+                                aria-label="Right rotor position">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ens-setting-group ens-plugboard-setting">
+
+                        <label>PLUGBOARD CONNECTIONS</label>
+
+                        <input id="ens-plugboard"
+                            type="text"
+                            placeholder="AB CD EF"
+                            autocomplete="off">
+
+                        <small>Example: AB CD EF</small>
+
+                    </div>
+
+                </div>
+
+                <div id="ens-config-error"
+                    class="ens-error"
+                    role="alert"
+                    aria-live="polite"></div>
+
+                <div class="ens-config-actions">
+
+                    <button id="ens-apply-config" class="ens-button ens-button-primary">
+                        APPLY CONFIGURATION
+                    </button>
+
+                    <button id="ens-reset-config" class="ens-button">
+                        RESET DEFAULTS
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                INPUT / OUTPUT
+            ====================================================== -->
+
+            <section class="ens-message-panel">
+
+                <div class="ens-section-heading">
+                    <div>
+                        <span class="ens-section-number">02</span>
+                        <h2>MESSAGE INPUT</h2>
+                    </div>
+                    <span class="ens-section-note">CHARACTER PROCESSING</span>
+                </div>
+
+
+                <div class="ens-message-grid">
+
+                    <div class="ens-message-box">
+
+                        <label for="ens-input">
+                            <span>PLAINTEXT</span>
+                            <span id="ens-input-count">0 CHARACTERS</span>
+                        </label>
+
+                        <textarea id="ens-input"
+                                maxlength="100"
+                                placeholder="ENTER YOUR MESSAGE HERE..."
+                                spellcheck="false">HELLO ENIGMA</textarea>
+
+                    </div>
+
+
+                    <div class="ens-message-box ens-output-box">
+
+                        <label for="ens-output">
+                            <span>ENCRYPTED OUTPUT</span>
+                            <span>WEBASSEMBLY ENGINE</span>
+                        </label>
+
+                        <textarea id="ens-output"
+                                readonly
+                                placeholder="ENCRYPTED MESSAGE WILL APPEAR HERE..."
+                                spellcheck="false"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ens-message-actions">
+
+                    <button id="ens-start"
+                            class="ens-button ens-button-primary">
+                        <span>▶</span> START SIMULATION
+                    </button>
+
+                    <button id="ens-clear"
+                            class="ens-button">
+                        CLEAR MESSAGE
+                    </button>
+
+                </div>
+
+                <p class="ens-input-note">
+                    Only alphabetic characters are encrypted.
+                    Spaces, numbers and punctuation are preserved.
+                </p>
+
+            </section>
+
+
+            <!-- =====================================================
+                HISTORICAL ENIGMA MACHINE
+            ====================================================== -->
+
+            <section class="ens-machine-section">
+
+                <div class="ens-section-heading">
+                    <div>
+                        <span class="ens-section-number">03</span>
+                        <h2>ENIGMA MACHINE VISUALIZATION</h2>
+                    </div>
+                    <span class="ens-section-note">LIVE MACHINE STATE</span>
+                </div>
+
+
+                <div class="ens-machine-container">
+
+                    <div class="ens-machine-topline">
+
+                        <span>ENIGMA I // ELECTROMECHANICAL CIPHER MACHINE</span>
+
+                        <span id="ens-machine-state">
+                            SYSTEM READY
+                        </span>
+
+                    </div>
+
+
+                    <!-- Rotor display -->
+
+                    <div class="ens-rotor-display">
+
+                        <div class="ens-rotor-unit">
+
+                            <small>LEFT ROTOR</small>
+
+                            <div class="ens-rotor-wheel">
+                                <span class="ens-rotor-previous">Z</span>
+                                <strong id="ens-wheel-left">A</strong>
+                                <span class="ens-rotor-next">B</span>
+                            </div>
+
+                            <span id="ens-wheel-name-left">ROTOR I</span>
+
+                        </div>
+
+
+                        <div class="ens-rotor-unit">
+
+                            <small>MIDDLE ROTOR</small>
+
+                            <div class="ens-rotor-wheel">
+                                <span class="ens-rotor-previous">Z</span>
+                                <strong id="ens-wheel-middle">A</strong>
+                                <span class="ens-rotor-next">B</span>
+                            </div>
+
+                            <span id="ens-wheel-name-middle">ROTOR II</span>
+
+                        </div>
+
+
+                        <div class="ens-rotor-unit">
+
+                            <small>RIGHT ROTOR</small>
+
+                            <div class="ens-rotor-wheel">
+                                <span class="ens-rotor-previous">Z</span>
+                                <strong id="ens-wheel-right">A</strong>
+                                <span class="ens-rotor-next">B</span>
+                            </div>
+
+                            <span id="ens-wheel-name-right">ROTOR III</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Signal path -->
+
+                    <div class="ens-signal-container">
+
+                        <div class="ens-signal-heading">
+                            <span>SIGNAL PATH</span>
+                            <span id="ens-signal-character">INPUT: --</span>
+                        </div>
+
+
+                        <div class="ens-signal-path" id="ens-signal-path">
+
+                            <div class="ens-signal-node" data-stage="keyboard">
+                                <span class="ens-node-icon">K</span>
+                                <strong>KEYBOARD</strong>
+                                <small id="ens-path-input">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="plugboard-in">
+                                <span class="ens-node-icon">P</span>
+                                <strong>PLUGBOARD</strong>
+                                <small id="ens-path-plug-in">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="right-forward">
+                                <span class="ens-node-icon">R</span>
+                                <strong>ROTOR III</strong>
+                                <small id="ens-path-right-forward">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="middle-forward">
+                                <span class="ens-node-icon">R</span>
+                                <strong>ROTOR II</strong>
+                                <small id="ens-path-middle-forward">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="left-forward">
+                                <span class="ens-node-icon">R</span>
+                                <strong>ROTOR I</strong>
+                                <small id="ens-path-left-forward">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node ens-reflector-node" data-stage="reflector">
+                                <span class="ens-node-icon">↩</span>
+                                <strong>REFLECTOR</strong>
+                                <small id="ens-path-reflector">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="left-backward">
+                                <span class="ens-node-icon">R</span>
+                                <strong>ROTOR I</strong>
+                                <small id="ens-path-left-backward">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="middle-backward">
+                                <span class="ens-node-icon">R</span>
+                                <strong>ROTOR II</strong>
+                                <small id="ens-path-middle-backward">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="right-backward">
+                                <span class="ens-node-icon">R</span>
+                                <strong>ROTOR III</strong>
+                                <small id="ens-path-right-backward">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node" data-stage="plugboard-out">
+                                <span class="ens-node-icon">P</span>
+                                <strong>PLUGBOARD</strong>
+                                <small id="ens-path-plug-out">--</small>
+                            </div>
+
+                            <span class="ens-path-arrow">→</span>
+
+                            <div class="ens-signal-node ens-output-node" data-stage="lampboard">
+                                <span class="ens-node-icon">L</span>
+                                <strong>LAMPBOARD</strong>
+                                <small id="ens-path-output">--</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Lampboard -->
+
+                    <div class="ens-lampboard-section">
+
+                        <div class="ens-lampboard-heading">
+                            <span>LAMPBOARD</span>
+                            <span>OUTPUT INDICATOR</span>
+                        </div>
+
+                        <div id="ens-lampboard" class="ens-lampboard">
+
+                            <div class="ens-lamp-row">
+                                <span data-letter="Q">Q</span>
+                                <span data-letter="W">W</span>
+                                <span data-letter="E">E</span>
+                                <span data-letter="R">R</span>
+                                <span data-letter="T">T</span>
+                                <span data-letter="Z">Z</span>
+                                <span data-letter="U">U</span>
+                                <span data-letter="I">I</span>
+                                <span data-letter="O">O</span>
+                            </div>
+
+                            <div class="ens-lamp-row">
+                                <span data-letter="A">A</span>
+                                <span data-letter="S">S</span>
+                                <span data-letter="D">D</span>
+                                <span data-letter="F">F</span>
+                                <span data-letter="G">G</span>
+                                <span data-letter="H">H</span>
+                                <span data-letter="J">J</span>
+                                <span data-letter="K">K</span>
+                            </div>
+
+                            <div class="ens-lamp-row">
+                                <span data-letter="P">P</span>
+                                <span data-letter="Y">Y</span>
+                                <span data-letter="X">X</span>
+                                <span data-letter="C">C</span>
+                                <span data-letter="V">V</span>
+                                <span data-letter="B">B</span>
+                                <span data-letter="N">N</span>
+                                <span data-letter="M">M</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ens-machine-bottom">
+                        <span>HISTORICAL ENIGMA I SIMULATION</span>
+                        <span>EDUCATIONAL USE ONLY</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                ANIMATION CONTROLS
+            ====================================================== -->
+
+            <section class="ens-animation-panel">
+
+                <div class="ens-section-heading">
+                    <div>
+                        <span class="ens-section-number">04</span>
+                        <h2>STEP-BY-STEP EXECUTION</h2>
+                    </div>
+
+                    <span class="ens-section-note">
+                        CHARACTER-BY-CHARACTER ANIMATION
+                    </span>
+                </div>
+
+
+                <div class="ens-progress-info">
+
+                    <span id="ens-step-label">STEP 0 / 0</span>
+
+                    <span id="ens-step-character">WAITING FOR INPUT</span>
+
+                </div>
+
+                <div class="ens-progress-track">
+                    <div id="ens-progress-fill"></div>
+                </div>
+
+
+                <div class="ens-playback-controls">
+
+                    <button id="ens-previous" class="ens-control-button">
+                        ◀ PREVIOUS
+                    </button>
+
+                    <button id="ens-play" class="ens-control-button ens-play-button">
+                        ▶ PLAY
+                    </button>
+
+                    <button id="ens-pause" class="ens-control-button">
+                        ❚❚ PAUSE
+                    </button>
+
+                    <button id="ens-next" class="ens-control-button">
+                        NEXT ▶
+                    </button>
+
+                    <button id="ens-reset" class="ens-control-button">
+                        ↺ RESET
+                    </button>
+
+                </div>
+
+
+                <div class="ens-speed-control">
+
+                    <label for="ens-speed">ANIMATION SPEED</label>
+
+                    <select id="ens-speed">
+                        <option value="1800">SLOW</option>
+                        <option value="1000" selected>NORMAL</option>
+                        <option value="450">FAST</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                EXPLANATION PANEL
+            ====================================================== -->
+
+            <section class="ens-explanation">
+
+                <div class="ens-section-heading">
+                    <div>
+                        <span class="ens-section-number">05</span>
+                        <h2>UNDERSTANDING THE SIGNAL</h2>
+                    </div>
+                    <span class="ens-section-note">LIVE EXPLANATION</span>
+                </div>
+
+
+                <div class="ens-explanation-card">
+
+                    <div class="ens-explanation-index" id="ens-explanation-index">
+                        00
+                    </div>
+
+                    <div>
+
+                        <h3 id="ens-explanation-title">
+                            Waiting for simulation
+                        </h3>
+
+                        <p id="ens-explanation-text">
+                            Enter a message and start the simulation to
+                            understand how an electrical signal travels
+                            through the Enigma machine.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ens-principles-grid">
+
+                    <article>
+                        <span>01</span>
+                        <h3>RECIPROCAL ENCRYPTION</h3>
+                        <p>
+                            With the same machine configuration and initial
+                            settings, processing ciphertext again recovers
+                            the original plaintext.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>02</span>
+                        <h3>ROTOR STEPPING</h3>
+                        <p>
+                            The right rotor advances for every alphabetic
+                            character. The middle and left rotors advance
+                            when their notch conditions are met.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>03</span>
+                        <h3>REFLECTOR</h3>
+                        <p>
+                            The reflector sends the signal back through
+                            the rotors in reverse order, creating a
+                            reciprocal substitution.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>04</span>
+                        <h3>PLUGBOARD</h3>
+                        <p>
+                            The plugboard swaps connected pairs of letters
+                            before and after the rotor assembly.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                HISTORICAL DISCLAIMER
+            ====================================================== -->
+
+            <footer class="ens-footer">
+
+                <span>CIPHER OS // ENIGMA SIMULATION</span>
+
+                <span>
+                    HISTORICAL EDUCATIONAL MODEL — NOT MODERN ENCRYPTION
+                </span>
+
+            </footer>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+
+    <!-- =====================================================
+        ENIGMA WEBASSEMBLY ENGINE
+        Load before the JavaScript engine bridge.
+    ====================================================== -->
+
+    <script src="../../wasm/enigma/enigma.js"></script>
+
+
+    <!-- =====================================================
+        ENIGMA COMPONENTS
+        Load in dependency order.
+    ====================================================== -->
+
+    <script src="../../js/enigma/rotor.js"></script>
+
+    <script src="../../js/enigma/reflector.js"></script>
+
+    <script src="../../js/enigma/plugboard.js"></script>
+
+    <script src="../../js/enigma/stepping-mechanism.js"></script>
+
+    <script src="../../js/enigma/enigma-engine.js"></script>
+
+
+    <!-- =====================================================
+        ENIGMA SIMULATION CONTROLLER
+
+        Loaded as an ES module because it imports
+        AnimationController from the shared module.
+
+        Do not separately load animation-controller.js
+        using a classic script tag.
+    ====================================================== -->
+
+    <script type="module"
+            src="../../js/enigma/enigma-simulation.js"></script>
+
+</body>
+</html>

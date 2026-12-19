@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/enigma.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+        
+
+        <!-- =====================================================
+            DESKTOP WORKSPACE — ENIGMA INDEX
+        ====================================================== -->
+
+        <section id="desktop-workspace" class="desktop-workspace enigma-index">
+
+            <!-- PAGE HEADER -->
+            <div class="enigma-page-header">
+
+                <div class="enigma-breadcrumb">
+                    <span>CIPHER OS</span>
+                    <span>/</span>
+                    <span>CRYPTOGRAPHY</span>
+                    <span>/</span>
+                    <strong>ENIGMA MACHINE</strong>
+                </div>
+
+                <div class="enigma-system-status">
+                    <span class="enigma-status-light"></span>
+                    MODULE AVAILABLE
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                HERO SECTION
+            ================================================== -->
+
+            <section class="enigma-hero">
+
+                <div class="enigma-hero-content">
+
+                    <div class="enigma-eyebrow">
+                        <span></span>
+                        HISTORICAL CRYPTOGRAPHY SYSTEM
+                    </div>
+
+                    <h1>
+                        THE <span>ENIGMA</span><br>
+                        MACHINE
+                    </h1>
+
+                    <div class="enigma-tagline">
+                        DECIPHER THE MACHINE. UNDERSTAND THE ENCRYPTION.
+                    </div>
+
+                    <p class="enigma-description">
+                        Explore the legendary electromechanical cipher
+                        machine that transformed the history of cryptography.
+
+                        Configure its rotors, understand its signal path,
+                        and experience how electrical substitution creates
+                        encrypted messages.
+                    </p>
+
+                    <div class="enigma-specifications">
+
+                        <div>
+                            <small>MACHINE TYPE</small>
+                            <strong>ENIGMA I</strong>
+                        </div>
+
+                        <div>
+                            <small>MECHANISM</small>
+                            <strong>3 ROTORS</strong>
+                        </div>
+
+                        <div>
+                            <small>ENVIRONMENT</small>
+                            <strong>INTERACTIVE</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ENIGMA MACHINE ILLUSTRATION -->
+
+                <div class="enigma-machine-panel">
+
+                    <div class="enigma-panel-heading">
+                        <span>FIG. 01</span>
+                        <span>ENIGMA I / MACHINE OVERVIEW</span>
+                    </div>
+
+                    <div class="enigma-machine">
+
+                        <!-- Machine casing -->
+                        <div class="machine-casing">
+
+                            <div class="machine-header">
+
+                                <div class="machine-logo">
+                                    <span>E</span>
+                                    <div>
+                                        <strong>ENIGMA</strong>
+                                        <small>CHIFFRIERMASCHINE</small>
+                                    </div>
+                                </div>
+
+                                <div class="machine-power">
+                                    <i></i>
+                                    POWER
+                                </div>
+
+                            </div>
+
+
+                            <!-- Rotor assembly -->
+                            <div class="machine-rotor-section">
+
+                                <div class="machine-label">
+                                    ROTOR ASSEMBLY
+                                </div>
+
+                                <div class="machine-rotors">
+
+                                    <div class="machine-rotor">
+                                        <small>I</small>
+                                        <strong>A</strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="machine-rotor">
+                                        <small>II</small>
+                                        <strong>D</strong>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="machine-rotor">
+                                        <small>III</small>
+                                        <strong>Z</strong>
+                                        <span></span>
+                                    </div>
+
+                                </div>
+
+                                <div class="machine-rotor-labels">
+                                    <span>LEFT</span>
+                                    <span>MIDDLE</span>
+                                    <span>RIGHT</span>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Keyboard -->
+                            <div class="machine-keyboard">
+
+                                <div class="machine-key-row">
+                                    <span>Q</span><span>W</span><span>E</span>
+                                    <span>R</span><span>T</span><span>Z</span>
+                                    <span>U</span><span>I</span><span>O</span>
+                                </div>
+
+                                <div class="machine-key-row machine-key-offset">
+                                    <span>A</span><span>S</span><span>D</span>
+                                    <span>F</span><span>G</span><span>H</span>
+                                    <span>J</span><span>K</span>
+                                </div>
+
+                                <div class="machine-key-row">
+                                    <span>P</span><span>Y</span><span>X</span>
+                                    <span>C</span><span>V</span><span>B</span>
+                                    <span>N</span><span>M</span>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Lampboard -->
+                            <div class="machine-lampboard">
+
+                                <div class="machine-lamp-row">
+                                    <span>E</span><span>K</span><span>M</span>
+                                    <span>F</span><span>L</span><span>G</span>
+                                    <span>D</span><span>Q</span><span>V</span>
+                                </div>
+
+                                <div class="machine-lamp-row">
+                                    <span>Z</span><span>N</span><span>T</span>
+                                    <span>O</span><span>W</span><span>Y</span>
+                                    <span>H</span><span>X</span>
+                                </div>
+
+                                <div class="machine-lamp-row">
+                                    <span>U</span><span>S</span><span>P</span>
+                                    <span>A</span><span>I</span><span>B</span>
+                                    <span>R</span><span>C</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="machine-footer">
+                                <span>HISTORICAL ENIGMA SIMULATION</span>
+                                <span><i></i> READY</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="enigma-panel-caption">
+                        <span>THREE-ROTOR CONFIGURATION</span>
+                        <span>MODEL / 01</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                APPLICATION SELECTION
+            ================================================== -->
+
+            <section class="enigma-applications">
+
+                <div class="enigma-section-header">
+
+                    <div>
+                        <span class="enigma-section-index">
+                            01 / APPLICATION MODULES
+                        </span>
+
+                        <h2>
+                            SELECT YOUR <span>OPERATION</span>
+                        </h2>
+                    </div>
+
+                    <div class="enigma-module-count">
+                        02 MODULES AVAILABLE
+                    </div>
+
+                </div>
+
+
+                <div class="enigma-application-grid">
+
+
+                    <!-- HOW IT WORKS -->
+
+                    <article class="enigma-application-card simulation-card">
+
+                        <div class="application-topline">
+                            <span>MODULE_01</span>
+                            <span class="application-status">
+                                <i></i> INTERACTIVE
+                            </span>
+                        </div>
+
+                        <div class="application-icon">
+
+                            <svg viewBox="0 0 64 64"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <circle cx="32" cy="32" r="25"
+                                        stroke="currentColor" stroke-width="1.5"/>
+
+                                <circle cx="32" cy="32" r="17"
+                                        stroke="currentColor"
+                                        stroke-dasharray="3 3"/>
+
+                                <path d="M32 7V57M7 32H57"
+                                    stroke="currentColor" opacity=".5"/>
+
+                                <circle cx="32" cy="32" r="5"
+                                        fill="currentColor"/>
+
+                                <path d="M32 16L38 27L32 32L26 27L32 16Z"
+                                    stroke="currentColor"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="application-category">
+                            EDUCATIONAL ENVIRONMENT
+                        </div>
+
+                        <h3>HOW IT WORKS</h3>
+
+                        <p>
+                            Understand the internal working of the Enigma
+                            machine through a step-by-step interactive
+                            cryptographic simulation.
+                        </p>
+
+                        <ul class="application-features">
+                            <li>Rotor stepping mechanism</li>
+                            <li>Plugboard substitution</li>
+                            <li>Forward and reverse signal paths</li>
+                            <li>Reflector and lampboard visualization</li>
+                        </ul>
+
+                        <div class="application-bottom">
+
+                            <span>SIMULATION / VISUALIZATION</span>
+
+                            <a href="simulation.html" class="enigma-action">
+                                LAUNCH SIMULATION
+                                <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TRY IT YOURSELF -->
+
+                    <article class="enigma-application-card practical-card">
+
+                        <div class="application-topline">
+                            <span>MODULE_02</span>
+                            <span class="application-status">
+                                <i></i> FUNCTIONAL
+                            </span>
+                        </div>
+
+                        <div class="application-icon">
+
+                            <svg viewBox="0 0 64 64"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <rect x="10" y="13" width="44" height="38"
+                                    rx="2" stroke="currentColor"
+                                    stroke-width="1.5"/>
+
+                                <path d="M10 23H54"
+                                    stroke="currentColor"/>
+
+                                <circle cx="17" cy="18" r="1.5"
+                                        fill="currentColor"/>
+
+                                <circle cx="23" cy="18" r="1.5"
+                                        fill="currentColor"/>
+
+                                <circle cx="29" cy="18" r="1.5"
+                                        fill="currentColor"/>
+
+                                <path d="M19 34H25M31 34H37M43 34H45"
+                                    stroke="currentColor"
+                                    stroke-width="2"/>
+
+                                <path d="M19 42H25M31 42H37M43 42H45"
+                                    stroke="currentColor"
+                                    stroke-width="2"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="application-category">
+                            PRACTICAL ENVIRONMENT
+                        </div>
+
+                        <h3>TRY IT YOURSELF</h3>
+
+                        <p>
+                            Operate your own virtual Enigma machine.
+                            Configure its components and encrypt or
+                            decrypt messages using your chosen settings.
+                        </p>
+
+                        <ul class="application-features">
+                            <li>Encrypt plaintext messages</li>
+                            <li>Decrypt ciphertext messages</li>
+                            <li>Configure rotors and ring settings</li>
+                            <li>Customize plugboard connections</li>
+                        </ul>
+
+                        <div class="application-bottom">
+
+                            <span>APPLICATION / EXPERIMENTATION</span>
+
+                            <a href="application.html" class="enigma-action">
+                                OPEN APPLICATION
+                                <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                ENIGMA INTERNAL ARCHITECTURE
+            ================================================== -->
+
+            <section class="enigma-architecture">
+
+                <div class="enigma-section-header">
+
+                    <div>
+                        <span class="enigma-section-index">
+                            02 / INTERNAL ARCHITECTURE
+                        </span>
+
+                        <h2>
+                            INSIDE THE <span>MACHINE</span>
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="architecture-flow">
+
+                    <div class="architecture-node">
+                        <small>01</small>
+                        <strong>KEYBOARD</strong>
+                        <span>INPUT LETTER</span>
+                    </div>
+
+                    <div class="architecture-line"></div>
+
+                    <div class="architecture-node">
+                        <small>02</small>
+                        <strong>PLUGBOARD</strong>
+                        <span>SUBSTITUTION</span>
+                    </div>
+
+                    <div class="architecture-line"></div>
+
+                    <div class="architecture-node highlighted">
+                        <small>03</small>
+                        <strong>ROTORS</strong>
+                        <span>ENCODING PATH</span>
+                    </div>
+
+                    <div class="architecture-line"></div>
+
+                    <div class="architecture-node">
+                        <small>04</small>
+                        <strong>REFLECTOR</strong>
+                        <span>SIGNAL RETURN</span>
+                    </div>
+
+                    <div class="architecture-line"></div>
+
+                    <div class="architecture-node">
+                        <small>05</small>
+                        <strong>LAMPBOARD</strong>
+                        <span>OUTPUT LETTER</span>
+                    </div>
+
+                </div>
+
+                <p class="architecture-description">
+                    SIMPLIFIED SIGNAL FLOW. THE RETURN PATH TRAVERSES
+                    THE ROTORS IN REVERSE ORDER AND PASSES THROUGH
+                    THE PLUGBOARD AGAIN.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                HISTORICAL CONTEXT
+            ================================================== -->
+
+            <section class="enigma-history">
+
+                <div class="history-reference">
+                    ENIGMA / 01
+                </div>
+
+                <div class="history-main">
+
+                    <span class="enigma-section-index">
+                        03 / HISTORICAL CONTEXT
+                    </span>
+
+                    <h2>
+                        A MACHINE THAT
+                        <span>CHANGED HISTORY.</span>
+                    </h2>
+
+                    <p>
+                        The Enigma machine was an electromechanical
+                        cipher device used extensively by German
+                        military forces during World War II.
+
+                        Its combination of rotating substitution wheels,
+                        a reflector and a configurable plugboard created
+                        a complex encryption system.
+                    </p>
+
+                    <p>
+                        Its eventual cryptanalysis became one of the
+                        most significant chapters in the history of
+                        computing and cryptography.
+                    </p>
+
+                </div>
+
+                <div class="history-information">
+
+                    <div>
+                        <small>CLASSIFICATION</small>
+                        <strong>HISTORICAL CIPHER</strong>
+                    </div>
+
+                    <div>
+                        <small>SIMULATION MODEL</small>
+                        <strong>ENIGMA I</strong>
+                    </div>
+
+                    <div>
+                        <small>MODULE</small>
+                        <strong>ENCRYPTION / DECRYPTION</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                SECURITY NOTICE
+            ================================================== -->
+
+            <div class="enigma-security-notice">
+
+                <span class="security-symbol">!</span>
+
+                <div>
+                    <strong>EDUCATIONAL USE ONLY</strong>
+
+                    <p>
+                        The historical Enigma cipher is cryptographically
+                        insecure by modern standards. This application
+                        is designed for historical study, algorithm
+                        visualization and experimentation, not for
+                        protecting sensitive information.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                PAGE FOOTER
+            ================================================== -->
+
+            <footer class="enigma-footer">
+
+                <div>
+                    <strong>CIPHER OS</strong>
+                    <span>/</span>
+                    ENIGMA MODULE
+                </div>
+
+                <span>INTERACTIVE CRYPTOGRAPHY ENVIRONMENT</span>
+
+                <span>BUILD 1.0.0</span>
+
+            </footer>
+
+        </section>
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    <!-- =====================================================
+         Which JavaScripts file to put here from CIPHER-OS/js/enigma
+    ====================================================== -->
+</body>
+</html>

@@ -1,0 +1,4555 @@
+
+/* =========================================================
+   CIPHER OS — ENIGMA INDEX
+   File: assets/css/enigma.css
+   Page: 05 — Enigma Machine
+
+   All page-specific selectors are scoped under .enigma-index.
+   The global desktop and window-management styles are preserved.
+========================================================= */
+
+
+/* =========================================================
+   01. WORKSPACE LAYOUT FIX
+========================================================= */
+
+
+.enigma-index {
+    /*
+       Do not override position, top, left, right or bottom.
+       These are already managed by desktop.css through
+       the .desktop-workspace class.
+    */
+
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+
+    /* Scroll the page inside the existing desktop workspace. */
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 30px clamp(18px, 4vw, 55px);
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-primary) transparent;
+}
+
+
+.enigma-index *,
+.enigma-index *::before,
+.enigma-index *::after {
+    box-sizing: border-box;
+}
+
+.enigma-index::-webkit-scrollbar {
+    width: 6px;
+}
+
+.enigma-index::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.enigma-index::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.35);
+}
+
+
+/* =========================================================
+   02. PAGE HEADER
+========================================================= */
+
+.enigma-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.enigma-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.enigma-breadcrumb > span:nth-child(even) {
+    color: var(--text-dim);
+}
+
+.enigma-breadcrumb strong {
+    color: var(--accent-primary);
+    font-weight: 400;
+}
+
+.enigma-system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--status-success);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.enigma-status-light {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--status-success);
+
+    box-shadow: 0 0 9px var(--status-success);
+
+    animation: enigma-pulse 2s infinite;
+}
+
+@keyframes enigma-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+
+/* =========================================================
+   03. HERO SECTION
+========================================================= */
+
+.enigma-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(25px, 4vw, 55px);
+
+    padding: 55px 0 65px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.enigma-hero-content {
+    min-width: 0;
+}
+
+.enigma-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-bottom: 22px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.enigma-eyebrow > span {
+    width: 26px;
+    height: 1px;
+
+    background: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary);
+}
+
+.enigma-hero h1 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-display);
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.enigma-hero h1 span {
+    color: var(--accent-primary);
+    text-shadow: 0 0 22px rgba(0, 217, 255, 0.24);
+}
+
+.enigma-tagline {
+    margin-top: 19px;
+
+    color: var(--accent-magenta);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.enigma-description {
+    max-width: 540px;
+
+    margin: 19px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.enigma-specifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin-top: 32px;
+}
+
+.enigma-specifications > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.enigma-specifications small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.enigma-specifications strong {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   04. MACHINE VISUALIZATION PANEL
+========================================================= */
+
+.enigma-machine-panel {
+    position: relative;
+    min-width: 0;
+
+    padding: 17px;
+
+    border: 1px solid var(--border-color);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 217, 255, 0.065),
+            transparent 68%
+        ),
+        rgba(3, 9, 17, 0.5);
+}
+
+.enigma-machine-panel::before,
+.enigma-machine-panel::after {
+    content: "";
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    pointer-events: none;
+}
+
+.enigma-machine-panel::before {
+    top: -1px;
+    left: -1px;
+
+    border-top: 2px solid var(--accent-primary);
+    border-left: 2px solid var(--accent-primary);
+}
+
+.enigma-machine-panel::after {
+    right: -1px;
+    bottom: -1px;
+
+    border-right: 2px solid var(--accent-magenta);
+    border-bottom: 2px solid var(--accent-magenta);
+}
+
+.enigma-panel-heading,
+.enigma-panel-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.enigma-panel-heading {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.enigma-panel-caption {
+    padding-top: 13px;
+    border-top: 1px solid var(--border-color);
+}
+
+.enigma-machine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 3px;
+
+    perspective: 900px;
+}
+
+
+/* =========================================================
+   05. MACHINE CASING
+========================================================= */
+
+.machine-casing {
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+
+    padding: 17px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #273543,
+            #101a26 40%,
+            #080f19 75%,
+            #1a2938
+        );
+
+    border: 1px solid rgba(157, 183, 207, 0.32);
+    border-radius: 3px;
+
+    box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.4);
+
+    transform: rotateX(3deg);
+    transition: transform 300ms ease;
+}
+
+.machine-casing:hover {
+    transform: rotateX(0deg) translateY(-3px);
+}
+
+.machine-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid rgba(157, 183, 207, 0.18);
+}
+
+.machine-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.machine-logo > span {
+    width: 33px;
+    height: 33px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--accent-primary);
+
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+    font-size: 17px;
+
+    box-shadow: inset 0 0 12px rgba(0, 217, 255, 0.08);
+}
+
+.machine-logo div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.machine-logo strong {
+    color: #dce7f0;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.machine-logo small {
+    color: #7e92a5;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.machine-power {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #9aaab8;
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.machine-power i {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--status-success);
+    box-shadow: 0 0 7px var(--status-success);
+}
+
+
+/* =========================================================
+   06. ROTORS
+========================================================= */
+
+.machine-rotor-section {
+    margin-top: 18px;
+    padding: 13px;
+
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(157, 183, 207, 0.12);
+}
+
+.machine-label {
+    margin-bottom: 14px;
+
+    color: #8ea4b9;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.machine-rotors {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+}
+
+.machine-rotor {
+    width: 72px;
+    height: 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background: linear-gradient(
+        90deg,
+        #111923,
+        #354353,
+        #111923
+    );
+
+    border: 1px solid rgba(170, 191, 207, 0.35);
+
+    box-shadow:
+        inset 0 0 10px rgba(0, 0, 0, 0.8),
+        0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.machine-rotor small {
+    color: #91a3b5;
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.machine-rotor strong {
+    margin-top: 5px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+    font-size: 27px;
+
+    text-shadow: 0 0 12px rgba(0, 217, 255, 0.5);
+}
+
+.machine-rotor > span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: var(--accent-primary);
+    opacity: 0.6;
+    box-shadow: 0 0 8px var(--accent-primary);
+}
+
+.machine-rotor-labels {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+
+    margin-top: 12px;
+
+    color: #687d91;
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   07. MACHINE KEYBOARD
+========================================================= */
+
+.machine-keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 20px;
+    padding: 12px 4px;
+
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(157, 183, 207, 0.1);
+}
+
+.machine-key-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.machine-key-row span {
+    width: 27px;
+    height: 27px;
+
+    display: grid;
+    place-items: center;
+
+    color: #c5d1dd;
+
+    background: linear-gradient(
+        145deg,
+        #354250,
+        #151f2a
+    );
+
+    border: 1px solid rgba(173, 192, 210, 0.22);
+    border-radius: 2px;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.6);
+}
+
+.machine-key-offset {
+    margin-left: 15px;
+}
+
+
+/* =========================================================
+   08. LAMPBOARD
+========================================================= */
+
+.machine-lampboard {
+    margin-top: 15px;
+    padding: 12px 4px;
+
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(157, 183, 207, 0.12);
+}
+
+.machine-lamp-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+
+    margin-bottom: 7px;
+}
+
+.machine-lamp-row:last-child {
+    margin-bottom: 0;
+}
+
+.machine-lamp-row span {
+    width: 23px;
+    height: 23px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    border: 1px solid rgba(190, 204, 218, 0.2);
+
+    background: #17212d;
+    color: #91a4b8;
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+
+/* =========================================================
+   09. MACHINE FOOTER
+========================================================= */
+
+.machine-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-top: 15px;
+    padding-top: 11px;
+
+    border-top: 1px solid rgba(157, 183, 207, 0.16);
+
+    color: #708498;
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.6px;
+}
+
+.machine-footer > span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--status-success);
+}
+
+.machine-footer i {
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+    background: var(--status-success);
+    box-shadow: 0 0 6px var(--status-success);
+}
+
+
+/* =========================================================
+   10. SECTION HEADINGS
+========================================================= */
+
+.enigma-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.enigma-section-index {
+    display: block;
+    margin-bottom: 11px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.enigma-section-header h2 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(19px, 2.3vw, 27px);
+    line-height: 1.5;
+}
+
+.enigma-section-header h2 span {
+    color: var(--accent-primary);
+}
+
+.enigma-module-count {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   11. APPLICATION MODULES
+========================================================= */
+
+.enigma-applications {
+    padding: 48px 0 55px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.enigma-application-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.enigma-application-card {
+    position: relative;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 23px;
+
+    overflow: hidden;
+
+    background: rgba(7, 15, 27, 0.78);
+    border: 1px solid var(--border-color);
+
+    transition:
+        transform 250ms ease,
+        border-color 250ms ease,
+        background 250ms ease;
+}
+
+.enigma-application-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 55px;
+    height: 2px;
+
+    background: var(--accent-primary);
+    box-shadow: 0 0 10px var(--accent-primary);
+}
+
+.enigma-application-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--border-bright);
+    background: rgba(12, 24, 40, 0.85);
+}
+
+.practical-card::before {
+    background: var(--accent-magenta);
+    box-shadow: 0 0 10px var(--accent-magenta);
+}
+
+.practical-card:hover {
+    border-color: var(--border-magenta);
+}
+
+.application-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.application-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--status-success);
+    font-size: 8px;
+}
+
+.application-status i {
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+    background: var(--status-success);
+    box-shadow: 0 0 6px var(--status-success);
+}
+
+.application-icon {
+    width: 53px;
+    height: 53px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 25px 0 19px;
+
+    color: var(--accent-primary);
+
+    border: 1px solid rgba(0, 217, 255, 0.25);
+    background: rgba(0, 217, 255, 0.055);
+}
+
+.application-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.practical-card .application-icon {
+    color: var(--accent-magenta);
+    border-color: rgba(237, 75, 186, 0.25);
+    background: rgba(237, 75, 186, 0.055);
+}
+
+.application-category {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+.enigma-application-card h3 {
+    margin: 10px 0 13px;
+
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 19px;
+    letter-spacing: 0.5px;
+}
+
+.enigma-application-card > p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.application-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+
+    margin: 22px 0 25px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.application-features li {
+    position: relative;
+    padding-left: 13px;
+
+    color: #9aafc2;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.application-features li::before {
+    content: "";
+
+    position: absolute;
+    top: 5px;
+    left: 0;
+
+    width: 5px;
+    height: 5px;
+
+    background: var(--accent-primary);
+}
+
+.practical-card .application-features li::before {
+    background: var(--accent-magenta);
+}
+
+.application-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    margin-top: auto;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.application-bottom > span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.enigma-action {
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 0 14px;
+
+    color: var(--accent-primary);
+    background: rgba(0, 217, 255, 0.055);
+    border: 1px solid rgba(0, 217, 255, 0.4);
+
+    text-decoration: none;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.8px;
+
+    transition:
+        color 200ms ease,
+        background 200ms ease,
+        border-color 200ms ease;
+}
+
+.enigma-action:hover {
+    color: #041018;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.enigma-action > span {
+    font-size: 17px;
+    transition: transform 200ms ease;
+}
+
+.enigma-action:hover > span {
+    transform: translate(3px, -2px);
+}
+
+.practical-card .enigma-action {
+    color: var(--accent-magenta);
+    background: rgba(237, 75, 186, 0.05);
+    border-color: rgba(237, 75, 186, 0.4);
+}
+
+.practical-card .enigma-action:hover {
+    color: #160612;
+    background: var(--accent-magenta);
+    border-color: var(--accent-magenta);
+}
+
+
+/* =========================================================
+   12. ARCHITECTURE FLOW
+========================================================= */
+
+.enigma-architecture {
+    padding: 48px 0 50px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.architecture-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 25px 17px;
+
+    background: rgba(0, 0, 0, 0.19);
+    border: 1px solid var(--border-color);
+}
+
+.architecture-node {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    text-align: center;
+}
+
+.architecture-node small {
+    color: var(--accent-magenta);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.architecture-node strong {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(8px, 0.9vw, 11px);
+}
+
+.architecture-node span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 7px;
+}
+
+.architecture-node.highlighted strong {
+    color: var(--accent-primary);
+}
+
+.architecture-line {
+    flex: 0 0 22px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        var(--accent-primary),
+        var(--accent-magenta)
+    );
+
+    position: relative;
+}
+
+.architecture-line::after {
+    content: "";
+
+    position: absolute;
+    top: -3px;
+    right: 0;
+
+    width: 6px;
+    height: 6px;
+
+    border-top: 1px solid var(--accent-magenta);
+    border-right: 1px solid var(--accent-magenta);
+
+    transform: rotate(45deg);
+}
+
+.architecture-description {
+    margin: 16px 0 0;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   13. HISTORICAL CONTEXT
+========================================================= */
+
+.enigma-history {
+    display: grid;
+    grid-template-columns: 0.65fr 1.8fr 0.85fr;
+    align-items: start;
+    gap: 30px;
+
+    padding: 48px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.history-reference {
+    color: rgba(0, 217, 255, 0.65);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.history-main h2 {
+    margin: 0 0 18px;
+
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(17px, 2vw, 24px);
+    line-height: 1.5;
+}
+
+.history-main h2 span {
+    color: var(--accent-magenta);
+}
+
+.history-main p {
+    margin: 0 0 13px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.history-information {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    padding-left: 18px;
+
+    border-left: 1px solid var(--border-color);
+}
+
+.history-information div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.history-information small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.history-information strong {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   14. SECURITY NOTICE
+========================================================= */
+
+.enigma-security-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-top: 30px;
+    padding: 16px 18px;
+
+    background: rgba(255, 189, 89, 0.045);
+    border: 1px solid rgba(255, 189, 89, 0.2);
+}
+
+.security-symbol {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--status-warning);
+    border-radius: 50%;
+
+    color: var(--status-warning);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.enigma-security-notice strong {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--status-warning);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.enigma-security-notice p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   15. PAGE FOOTER
+========================================================= */
+
+.enigma-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 25px 0 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+.enigma-footer > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.enigma-footer strong {
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+}
+
+.enigma-footer > div > span {
+    color: var(--accent-magenta);
+}
+
+
+/* =========================================================
+   16. RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .enigma-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: 22px;
+    }
+
+    .machine-casing {
+        padding: 12px;
+    }
+
+    .machine-key-row {
+        gap: 3px;
+    }
+
+    .machine-key-row span {
+        width: 23px;
+        height: 24px;
+    }
+
+    .machine-lamp-row {
+        gap: 3px;
+    }
+
+    .machine-lamp-row span {
+        width: 20px;
+        height: 20px;
+    }
+
+    .enigma-history {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .history-information {
+        grid-column: 1 / -1;
+
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        padding: 18px 0 0;
+
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+
+/* =========================================================
+   17. RESPONSIVE — TABLETS AND SMALL LAPTOPS
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .enigma-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+
+        padding: 40px 0;
+    }
+
+    .enigma-hero-content {
+        max-width: 650px;
+    }
+
+    .enigma-machine-panel {
+        width: min(100%, 570px);
+        margin: auto;
+    }
+
+    .enigma-application-grid {
+        gap: 13px;
+    }
+
+    .enigma-application-card {
+        padding: 17px;
+    }
+
+    .application-features {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-flow {
+        flex-wrap: wrap;
+    }
+
+    .architecture-node {
+        flex-basis: 25%;
+        margin-bottom: 15px;
+    }
+
+    .architecture-line {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   18. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .enigma-index {
+        padding: 20px 14px 25px;
+    }
+
+    .enigma-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .enigma-breadcrumb {
+        gap: 6px;
+        font-size: 8px;
+    }
+
+    .enigma-hero {
+        padding: 35px 0;
+    }
+
+    .enigma-hero h1 {
+        font-size: clamp(32px, 9vw, 46px);
+        letter-spacing: -1px;
+    }
+
+    .enigma-tagline {
+        font-size: 8px;
+    }
+
+    .enigma-description {
+        font-size: 11px;
+    }
+
+    .enigma-specifications {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .enigma-specifications > div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .enigma-machine-panel {
+        padding: 11px;
+    }
+
+    .enigma-machine {
+        padding: 22px 0;
+    }
+
+    .machine-casing {
+        padding: 11px 7px;
+    }
+
+    .machine-rotors {
+        gap: 8px;
+    }
+
+    .machine-rotor {
+        width: 62px;
+        height: 72px;
+    }
+
+    .machine-key-row {
+        gap: 3px;
+    }
+
+    .machine-key-row span {
+        width: 23px;
+        height: 24px;
+        font-size: 8px;
+    }
+
+    .machine-lamp-row {
+        gap: 3px;
+    }
+
+    .machine-lamp-row span {
+        width: 19px;
+        height: 19px;
+        font-size: 7px;
+    }
+
+    .enigma-applications {
+        padding: 38px 0;
+    }
+
+    .enigma-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .enigma-application-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .enigma-application-card {
+        padding: 19px;
+    }
+
+    .application-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .architecture-flow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 10px;
+    }
+
+    .architecture-node {
+        margin: 0;
+    }
+
+    .architecture-node:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .enigma-history {
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        padding: 38px 0;
+    }
+
+    .history-information {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .enigma-security-notice {
+        padding: 13px;
+    }
+
+    .enigma-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* =========================================================
+   19. VERY SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .enigma-index {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .machine-key-row span {
+        width: 20px;
+        height: 22px;
+    }
+
+    .machine-lamp-row span {
+        width: 17px;
+        height: 17px;
+    }
+
+    .machine-rotor {
+        width: 55px;
+    }
+
+    .application-features {
+        grid-template-columns: 1fr;
+    }
+
+    .enigma-panel-heading,
+    .enigma-panel-caption {
+        font-size: 7px;
+    }
+}
+
+
+/* =========================================================
+   20. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enigma-index *,
+    .enigma-index *::before,
+    .enigma-index *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================================
+   CIPHER OS — ENIGMA SIMULATION
+   Page 06 — How It Works
+
+   All selectors are scoped under .enigma-simulation.
+   Existing Enigma index styles remain untouched.
+========================================================= */
+
+
+/* =========================================================
+   01. WORKSPACE
+========================================================= */
+
+.enigma-simulation {
+    --ens-cyan: #00d9ff;
+    --ens-magenta: #ff3cba;
+    --ens-green: #39ff9c;
+    --ens-orange: #ffb454;
+
+    --ens-panel: rgba(8, 16, 27, 0.94);
+    --ens-panel-light: rgba(15, 27, 42, 0.88);
+    --ens-border: rgba(0, 217, 255, 0.18);
+
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 26px clamp(15px, 3.5vw, 48px) 45px;
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--ens-cyan) transparent;
+}
+
+.enigma-simulation *,
+.enigma-simulation *::before,
+.enigma-simulation *::after {
+    box-sizing: border-box;
+}
+
+.enigma-simulation::-webkit-scrollbar {
+    width: 6px;
+}
+
+.enigma-simulation::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.35);
+    border-radius: 10px;
+}
+
+.enigma-simulation button,
+.enigma-simulation input,
+.enigma-simulation textarea,
+.enigma-simulation select {
+    font: inherit;
+}
+
+.enigma-simulation button:focus-visible,
+.enigma-simulation input:focus-visible,
+.enigma-simulation select:focus-visible,
+.enigma-simulation textarea:focus-visible {
+    outline: 1px solid var(--ens-cyan);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   02. PAGE HEADER
+========================================================= */
+
+.ens-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--ens-border);
+}
+
+.ens-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    color: var(--text-muted);
+}
+
+.ens-breadcrumb strong {
+    color: var(--ens-cyan);
+    font-weight: 400;
+}
+
+.ens-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--ens-green);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ens-status-light {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+
+    background: var(--ens-orange);
+
+    box-shadow: 0 0 8px var(--ens-orange);
+}
+
+.ens-status-light.ready {
+    background: var(--ens-green);
+    box-shadow: 0 0 9px var(--ens-green);
+}
+
+
+/* =========================================================
+   03. INTRODUCTION
+========================================================= */
+
+.ens-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 38px 0 35px;
+
+    border-bottom: 1px solid var(--ens-border);
+}
+
+.ens-intro > div:first-child {
+    max-width: 730px;
+}
+
+.ens-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.ens-eyebrow > span {
+    width: 24px;
+    height: 1px;
+    background: var(--ens-cyan);
+    box-shadow: 0 0 8px var(--ens-cyan);
+}
+
+.ens-intro h1 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(29px, 4vw, 47px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.ens-intro h1 span {
+    color: var(--ens-cyan);
+    text-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+}
+
+.ens-intro p {
+    max-width: 650px;
+    margin: 15px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.ens-intro-tag {
+    min-width: 155px;
+    padding: 17px;
+
+    border: 1px solid var(--ens-border);
+    background: var(--ens-panel);
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ens-intro-tag span,
+.ens-intro-tag small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ens-intro-tag strong {
+    color: var(--ens-cyan);
+    font-family: var(--font-display);
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   04. COMMON SECTION HEADINGS
+========================================================= */
+
+.ens-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 19px;
+}
+
+.ens-section-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ens-section-number {
+    color: var(--ens-cyan);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.ens-section-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.ens-section-note {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   05. CONFIGURATION
+========================================================= */
+
+.ens-configuration,
+.ens-message-panel,
+.ens-machine-section,
+.ens-animation-panel,
+.ens-explanation {
+    padding: 28px 0;
+
+    border-bottom: 1px solid var(--ens-border);
+}
+
+.ens-config-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ens-config-card {
+    min-width: 0;
+    padding: 15px;
+
+    background: var(--ens-panel);
+    border: 1px solid var(--ens-border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ens-config-card label,
+.ens-setting-group label {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ens-config-card select,
+.ens-number-inputs input,
+.ens-position-inputs input,
+.ens-plugboard-setting input,
+.ens-speed-control select {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+
+    padding: 0 10px;
+
+    background: #080f19;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 2px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.ens-config-card select option,
+.ens-speed-control select option {
+    background: #080f19;
+    color: white;
+}
+
+.ens-config-card small,
+.ens-setting-group small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.ens-config-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 20px;
+
+    margin-top: 20px;
+}
+
+.ens-setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ens-number-inputs,
+.ens-position-inputs {
+    display: flex;
+    gap: 9px;
+}
+
+.ens-number-inputs input,
+.ens-position-inputs input {
+    max-width: 65px;
+    text-align: center;
+}
+
+.ens-position-inputs input {
+    color: var(--ens-magenta);
+    text-transform: uppercase;
+    font-size: 16px;
+}
+
+.ens-plugboard-setting input {
+    max-width: 100%;
+}
+
+.ens-error {
+    min-height: 18px;
+    margin-top: 12px;
+
+    color: #ff657a;
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.ens-config-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   06. BUTTONS
+========================================================= */
+
+.ens-button {
+    min-height: 39px;
+    padding: 0 16px;
+
+    border: 1px solid rgba(0, 217, 255, 0.28);
+    border-radius: 2px;
+
+    background: rgba(0, 217, 255, 0.04);
+
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ens-button:hover {
+    border-color: var(--ens-cyan);
+    color: var(--ens-cyan);
+    background: rgba(0, 217, 255, 0.1);
+}
+
+.ens-button-primary {
+    color: #041018;
+    background: var(--ens-cyan);
+    border-color: var(--ens-cyan);
+}
+
+.ens-button-primary:hover {
+    color: #041018;
+    background: #70eaff;
+    box-shadow: 0 0 14px rgba(0, 217, 255, 0.25);
+}
+
+
+/* =========================================================
+   07. MESSAGE INPUT / OUTPUT
+========================================================= */
+
+.ens-message-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.ens-message-box {
+    min-width: 0;
+    padding: 15px;
+
+    background: var(--ens-panel);
+    border: 1px solid var(--ens-border);
+}
+
+.ens-message-box label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ens-message-box label span:last-child {
+    color: var(--text-muted);
+    font-size: 8px;
+}
+
+.ens-message-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+
+    padding: 12px;
+
+    border: 1px solid rgba(0, 217, 255, 0.12);
+    border-radius: 2px;
+
+    background: #050a12;
+
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ens-message-box textarea::placeholder {
+    color: #526173;
+    font-size: 10px;
+}
+
+.ens-output-box textarea {
+    color: var(--ens-green);
+}
+
+.ens-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.ens-input-note {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   08. MACHINE CONTAINER
+========================================================= */
+
+.ens-machine-container {
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13, 25, 40, 0.98),
+            rgba(5, 10, 18, 0.98)
+        );
+
+    border: 1px solid rgba(0, 217, 255, 0.23);
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 217, 255, 0.025),
+        0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.ens-machine-topline,
+.ens-machine-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 13px 17px;
+
+    background: rgba(0, 0, 0, 0.24);
+    border-bottom: 1px solid var(--ens-border);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ens-machine-topline span:last-child {
+    color: var(--ens-green);
+}
+
+
+/* =========================================================
+   09. ROTOR DISPLAY
+========================================================= */
+
+.ens-rotor-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(25px, 7vw, 85px);
+
+    padding: 34px 15px;
+
+    border-bottom: 1px solid var(--ens-border);
+}
+
+.ens-rotor-unit {
+    min-width: 95px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.ens-rotor-unit > small,
+.ens-rotor-unit > span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ens-rotor-wheel {
+    width: 77px;
+    height: 105px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    background:
+        linear-gradient(90deg, #101e2b, #1c3040, #101e2b);
+
+    border: 2px solid rgba(0, 217, 255, 0.35);
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 16px rgba(0, 217, 255, 0.07),
+        inset 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.ens-rotor-wheel strong {
+    width: 100%;
+    padding: 6px 0;
+
+    background: rgba(0, 217, 255, 0.09);
+
+    color: var(--ens-cyan);
+    font-family: var(--font-display);
+    font-size: 27px;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(0, 217, 255, 0.4);
+}
+
+.ens-rotor-wheel span {
+    color: #617487;
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.ens-rotor-wheel.rotor-stepped {
+    animation: ens-rotor-pulse 0.35s ease;
+}
+
+@keyframes ens-rotor-pulse {
+    0% {
+        box-shadow: 0 0 0 rgba(0, 217, 255, 0);
+    }
+    50% {
+        box-shadow: 0 0 24px rgba(0, 217, 255, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(0, 217, 255, 0);
+    }
+}
+
+
+/* =========================================================
+   10. SIGNAL PATH
+========================================================= */
+
+.ens-signal-container {
+    padding: 22px 17px;
+    border-bottom: 1px solid var(--ens-border);
+}
+
+.ens-signal-heading,
+.ens-lampboard-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ens-signal-heading span:last-child,
+.ens-lampboard-heading span:last-child {
+    color: var(--text-muted);
+}
+
+.ens-signal-path {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+
+    overflow-x: auto;
+    padding: 8px 3px 13px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--ens-cyan) transparent;
+}
+
+.ens-signal-node {
+    flex: 0 0 93px;
+    min-height: 88px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
+
+    border: 1px solid rgba(0, 217, 255, 0.13);
+    background: rgba(0, 0, 0, 0.22);
+
+    transition: 0.2s ease;
+}
+
+.ens-node-icon {
+    color: var(--ens-cyan);
+    font-family: var(--font-display);
+    font-size: 16px;
+}
+
+.ens-signal-node strong {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.4px;
+    text-align: center;
+}
+
+.ens-signal-node small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.ens-signal-node.active {
+    border-color: var(--ens-cyan);
+    background: rgba(0, 217, 255, 0.12);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+}
+
+.ens-signal-node.active .ens-node-icon,
+.ens-signal-node.active small {
+    color: var(--ens-green);
+}
+
+.ens-signal-node.completed {
+    border-color: rgba(57, 255, 156, 0.35);
+}
+
+.ens-reflector-node.active {
+    border-color: var(--ens-magenta);
+    background: rgba(255, 60, 186, 0.1);
+}
+
+.ens-reflector-node.active .ens-node-icon {
+    color: var(--ens-magenta);
+}
+
+.ens-output-node.active {
+    border-color: var(--ens-green);
+    background: rgba(57, 255, 156, 0.1);
+}
+
+.ens-path-arrow {
+    flex: 0 0 12px;
+    align-self: center;
+
+    color: #53687a;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   11. LAMPBOARD
+========================================================= */
+
+.ens-lampboard-section {
+    padding: 24px 17px;
+}
+
+.ens-lampboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.ens-lamp-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ens-lamp-row span {
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(0, 217, 255, 0.19);
+    border-radius: 50%;
+
+    background: #0b1723;
+
+    color: #718294;
+    font-family: var(--font-mono);
+    font-size: 11px;
+
+    transition: 0.2s ease;
+}
+
+.ens-lamp-row span.lit {
+    color: #07110d;
+    background: var(--ens-green);
+    border-color: var(--ens-green);
+
+    box-shadow:
+        0 0 8px rgba(57, 255, 156, 0.6),
+        0 0 20px rgba(57, 255, 156, 0.25);
+}
+
+
+/* =========================================================
+   12. PLAYBACK CONTROLS
+========================================================= */
+
+.ens-progress-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.ens-progress-info span:last-child {
+    color: var(--text-muted);
+}
+
+.ens-progress-track {
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#ens-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--ens-cyan);
+    box-shadow: 0 0 10px var(--ens-cyan);
+
+    transition: width 0.2s ease;
+}
+
+.ens-playback-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 20px;
+}
+
+.ens-control-button {
+    min-height: 37px;
+    padding: 0 14px;
+
+    border: 1px solid rgba(0, 217, 255, 0.22);
+    border-radius: 2px;
+
+    background: rgba(0, 217, 255, 0.035);
+
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ens-control-button:hover:not(:disabled) {
+    color: var(--ens-cyan);
+    border-color: var(--ens-cyan);
+    background: rgba(0, 217, 255, 0.1);
+}
+
+.ens-play-button {
+    color: var(--ens-green);
+    border-color: rgba(57, 255, 156, 0.4);
+}
+
+.ens-control-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ens-speed-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 17px;
+}
+
+.ens-speed-control label {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.ens-speed-control select {
+    width: 110px;
+}
+
+
+/* =========================================================
+   13. EXPLANATION
+========================================================= */
+
+.ens-explanation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 19px;
+
+    padding: 22px;
+
+    border: 1px solid var(--ens-border);
+    background: var(--ens-panel);
+}
+
+.ens-explanation-index {
+    flex: 0 0 45px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-display);
+    font-size: 24px;
+}
+
+.ens-explanation-card h3 {
+    margin: 2px 0 10px;
+
+    color: var(--ens-green);
+    font-family: var(--font-display);
+    font-size: 13px;
+}
+
+.ens-explanation-card p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.ens-principles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 17px;
+}
+
+.ens-principles-grid article {
+    padding: 16px;
+
+    border: 1px solid var(--ens-border);
+    background: var(--ens-panel);
+}
+
+.ens-principles-grid article > span {
+    color: var(--ens-magenta);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.ens-principles-grid h3 {
+    margin: 12px 0 8px;
+
+    color: var(--ens-cyan);
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.ens-principles-grid p {
+    margin: 0;
+
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   14. FOOTER
+========================================================= */
+
+.ens-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 20px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   15. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .ens-config-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ens-principles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .enigma-simulation {
+        padding: 18px 13px 30px;
+    }
+
+    .ens-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ens-intro-tag {
+        width: 100%;
+    }
+
+    .ens-config-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ens-config-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .ens-message-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ens-principles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ens-machine-topline,
+    .ens-machine-bottom {
+        flex-direction: column;
+    }
+
+    .ens-playback-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ens-control-button {
+        padding: 0 8px;
+    }
+
+    .ens-footer {
+        flex-direction: column;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enigma-simulation *,
+    .enigma-simulation *::before,
+    .enigma-simulation *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   CIPHER OS — ENIGMA APPLICATION
+   File: assets/css/enigma.css
+   Page: 07 — Enigma Application
+
+   All selectors are scoped under .enigma-application.
+   Existing Enigma Home and Simulation styles are preserved.
+========================================================= */
+
+
+/* =========================================================
+   01. APPLICATION WORKSPACE
+========================================================= */
+
+.enigma-application {
+
+    position: relative;
+
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 26px clamp(15px, 3.5vw, 48px) 45px;
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--ens-cyan) transparent;
+
+}
+
+.enigma-application *,
+.enigma-application *::before,
+.enigma-application *::after {
+
+    box-sizing: border-box;
+
+}
+
+.enigma-application button,
+.enigma-application input,
+.enigma-application textarea,
+.enigma-application select {
+
+    font: inherit;
+
+}
+
+.enigma-application button:focus-visible,
+.enigma-application input:focus-visible,
+.enigma-application textarea:focus-visible,
+.enigma-application select:focus-visible {
+
+    outline: 1px solid var(--ens-cyan);
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   02. HEADER
+========================================================= */
+
+.ena-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--ens-border);
+
+}
+
+.ena-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+}
+
+.ena-breadcrumb strong {
+
+    color: var(--ens-cyan);
+    font-weight: 400;
+
+}
+
+.ena-status {
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+}
+
+.ena-status-light {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--ens-orange);
+    box-shadow: 0 0 8px var(--ens-orange);
+
+}
+
+.ena-status-light.ready {
+
+    background: var(--ens-green);
+    box-shadow: 0 0 9px var(--ens-green);
+
+}
+
+.ena-status-light.error {
+
+    background: #ff657a;
+    box-shadow: 0 0 9px #ff657a;
+
+}
+
+
+/* =========================================================
+   03. INTRODUCTION
+========================================================= */
+
+.ena-intro {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 38px 0 35px;
+
+    border-bottom: 1px solid var(--ens-border);
+
+}
+
+.ena-intro-content {
+
+    max-width: 730px;
+
+}
+
+.ena-eyebrow {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+
+}
+
+.ena-eyebrow > span {
+
+    width: 24px;
+    height: 1px;
+
+    background: var(--ens-cyan);
+    box-shadow: 0 0 8px var(--ens-cyan);
+
+}
+
+.ena-intro h1 {
+
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(29px, 4vw, 47px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+
+}
+
+.ena-intro h1 span {
+
+    color: var(--ens-cyan);
+
+    text-shadow:
+        0 0 18px rgba(0, 217, 255, 0.25);
+
+}
+
+.ena-intro p {
+
+    max-width: 650px;
+
+    margin: 15px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    line-height: 1.9;
+
+}
+
+.ena-machine-tag {
+
+    min-width: 180px;
+
+    padding: 17px;
+
+    border: 1px solid var(--ens-border);
+    background: var(--ens-panel);
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+}
+
+.ena-machine-tag span,
+.ena-machine-tag small {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+
+}
+
+.ena-machine-tag strong {
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-display);
+    font-size: 19px;
+
+}
+
+
+/* =========================================================
+   04. SECTION HEADINGS
+========================================================= */
+
+.ena-section {
+
+    padding: 28px 0;
+
+    border-bottom: 1px solid var(--ens-border);
+
+}
+
+.ena-section-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 19px;
+
+}
+
+.ena-section-heading > div {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.ena-section-number {
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+
+}
+
+.ena-section-heading h2 {
+
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 1px;
+
+}
+
+.ena-section-note {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================================
+   05. CONFIGURATION GRID
+========================================================= */
+
+.ena-config-grid {
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+}
+
+.ena-config-card {
+
+    min-width: 0;
+
+    padding: 15px;
+
+    background: var(--ens-panel);
+    border: 1px solid var(--ens-border);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.ena-config-card label,
+.ena-setting-group label {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+}
+
+.ena-config-card select,
+.ena-input-triple input,
+.ena-setting-group > input {
+
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+
+    padding: 0 10px;
+
+    background: #080f19;
+
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 2px;
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+
+}
+
+.ena-config-card select option {
+
+    background: #080f19;
+    color: white;
+
+}
+
+.ena-config-card small,
+.ena-setting-group small {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+
+}
+
+.ena-config-bottom {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr;
+    gap: 20px;
+
+    margin-top: 20px;
+
+}
+
+.ena-setting-group {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+.ena-input-triple {
+
+    display: flex;
+    gap: 9px;
+
+}
+
+.ena-input-triple input {
+
+    max-width: 65px;
+    text-align: center;
+
+}
+
+#ena-position-left,
+#ena-position-middle,
+#ena-position-right {
+
+    color: var(--ens-magenta);
+
+    font-size: 16px;
+    text-transform: uppercase;
+
+}
+
+#ena-plugboard {
+
+    max-width: 100%;
+
+}
+
+
+/* =========================================================
+   06. BUTTONS
+========================================================= */
+
+.ena-config-actions,
+.ena-operation-controls {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+.ena-button {
+
+    min-height: 39px;
+
+    padding: 0 16px;
+
+    border: 1px solid rgba(0, 217, 255, 0.28);
+    border-radius: 2px;
+
+    background: rgba(0, 217, 255, 0.04);
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+}
+
+.ena-button:hover:not(:disabled) {
+
+    border-color: var(--ens-cyan);
+
+    color: var(--ens-cyan);
+
+    background: rgba(0, 217, 255, 0.1);
+
+}
+
+.ena-button-primary {
+
+    color: #041018;
+
+    background: var(--ens-cyan);
+    border-color: var(--ens-cyan);
+
+}
+
+.ena-button-primary:hover:not(:disabled) {
+
+    color: #041018;
+    background: #70eaff;
+
+    box-shadow:
+        0 0 14px rgba(0, 217, 255, 0.25);
+
+}
+
+.ena-button-secondary {
+
+    color: var(--ens-green);
+
+    border-color: rgba(57, 255, 156, 0.35);
+
+}
+
+.ena-button-secondary:hover:not(:disabled) {
+
+    color: var(--ens-green);
+
+    border-color: var(--ens-green);
+
+    background: rgba(57, 255, 156, 0.08);
+
+}
+
+.ena-button:disabled {
+
+    opacity: 0.45;
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================================
+   07. ERROR MESSAGES
+========================================================= */
+
+.ena-error,
+.ena-operation-error {
+
+    min-height: 18px;
+
+    margin-top: 12px;
+
+    color: #ff657a;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+
+}
+
+.ena-error:empty,
+.ena-operation-error:empty {
+
+    margin-top: 0;
+
+}
+
+
+/* =========================================================
+   08. MESSAGE INPUT AND OUTPUT
+========================================================= */
+
+.ena-message-grid {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+}
+
+.ena-message-card {
+
+    min-width: 0;
+
+    padding: 15px;
+
+    background: var(--ens-panel);
+    border: 1px solid var(--ens-border);
+
+}
+
+.ena-message-heading {
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+}
+
+.ena-message-heading label {
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+}
+
+.ena-message-heading span {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+
+}
+
+.ena-message-card textarea {
+
+    display: block;
+
+    width: 100%;
+    min-height: 160px;
+
+    resize: vertical;
+
+    padding: 12px;
+
+    border: 1px solid rgba(0, 217, 255, 0.12);
+    border-radius: 2px;
+
+    background: #050a12;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.8;
+
+}
+
+.ena-message-card textarea::placeholder {
+
+    color: #526173;
+    font-size: 10px;
+
+}
+
+.ena-message-card textarea:focus {
+
+    outline: none;
+
+    border-color: rgba(0, 217, 255, 0.5);
+
+}
+
+.ena-output-card textarea {
+
+    color: var(--ens-green);
+
+}
+
+.ena-message-hint {
+
+    margin-top: 10px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+
+}
+
+
+/* =========================================================
+   09. MACHINE MONITOR
+========================================================= */
+
+.ena-machine-panel {
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13, 25, 40, 0.98),
+            rgba(5, 10, 18, 0.98)
+        );
+
+    border: 1px solid rgba(0, 217, 255, 0.23);
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 217, 255, 0.025),
+        0 12px 35px rgba(0, 0, 0, 0.18);
+
+}
+
+.ena-machine-topline,
+.ena-machine-bottom {
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 13px 17px;
+
+    background: rgba(0, 0, 0, 0.24);
+
+    border-bottom: 1px solid var(--ens-border);
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+
+}
+
+.ena-machine-topline span:last-child {
+
+    color: var(--ens-green);
+
+}
+
+.ena-rotor-display {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: clamp(25px, 7vw, 85px);
+
+    padding: 34px 15px;
+
+    border-bottom: 1px solid var(--ens-border);
+
+}
+
+.ena-rotor-unit {
+
+    min-width: 95px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 11px;
+
+}
+
+.ena-rotor-unit > small,
+.ena-rotor-unit > span {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+
+}
+
+.ena-rotor-wheel {
+
+    width: 77px;
+    height: 85px;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            #101e2b,
+            #1c3040,
+            #101e2b
+        );
+
+    border: 2px solid rgba(0, 217, 255, 0.35);
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 16px rgba(0, 217, 255, 0.07),
+        inset 0 0 12px rgba(0, 0, 0, 0.5);
+
+}
+
+.ena-rotor-wheel strong {
+
+    width: 100%;
+
+    padding: 10px 0;
+
+    background: rgba(0, 217, 255, 0.09);
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-display);
+    font-size: 29px;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 12px rgba(0, 217, 255, 0.4);
+
+}
+
+.ena-machine-summary {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    padding: 22px 17px;
+
+    border-bottom: 1px solid var(--ens-border);
+
+}
+
+.ena-machine-summary > div {
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+}
+
+.ena-machine-summary span {
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+
+}
+
+.ena-machine-summary strong {
+
+    color: var(--ens-green);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+}
+
+.ena-machine-bottom {
+
+    border-bottom: none;
+
+}
+
+.ena-machine-bottom span:last-child {
+
+    color: var(--ens-cyan);
+
+}
+
+
+/* =========================================================
+   10. INFORMATION CARDS
+========================================================= */
+
+.ena-info-grid {
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+}
+
+.ena-info-grid article {
+
+    padding: 17px;
+
+    border: 1px solid var(--ens-border);
+    background: var(--ens-panel);
+
+}
+
+.ena-info-grid article > span {
+
+    color: var(--ens-magenta);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+
+}
+
+.ena-info-grid h3 {
+
+    margin: 12px 0 9px;
+
+    color: var(--ens-cyan);
+
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+
+}
+
+.ena-info-grid p {
+
+    margin: 0;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   11. FOOTER
+========================================================= */
+
+.ena-footer {
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 20px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .ena-config-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .ena-info-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .enigma-application {
+
+        padding: 18px 13px 30px;
+
+    }
+
+    .ena-intro {
+
+        align-items: flex-start;
+        flex-direction: column;
+
+    }
+
+    .ena-machine-tag {
+
+        width: 100%;
+
+    }
+
+    .ena-config-grid,
+    .ena-config-bottom,
+    .ena-message-grid,
+    .ena-info-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .ena-input-triple input {
+
+        max-width: none;
+
+    }
+
+    .ena-operation-controls {
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .ena-button {
+
+        padding: 0 8px;
+
+    }
+
+    .ena-machine-summary {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .ena-machine-topline,
+    .ena-machine-bottom,
+    .ena-footer {
+
+        flex-direction: column;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enigma-application *,
+    .enigma-application *::before,
+    .enigma-application *::after {
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   CIPHER OS — ENIGMA PRACTICAL APPLICATION
+   File: assets/css/enigma.css
+
+   Scope: .ena-app
+
+   This stylesheet is isolated from the existing Enigma
+   index and simulation styles.
+========================================================= */
+
+
+/* =========================================================
+   01. APPLICATION CONTAINER
+========================================================= */
+
+.ena-app {
+    --ena-cyan: #00d9ff;
+    --ena-green: #39ff9c;
+    --ena-magenta: #ff3cac;
+    --ena-red: #ff5268;
+
+    --ena-panel: rgba(5, 13, 23, 0.88);
+    --ena-border: rgba(0, 217, 255, 0.20);
+
+    width: 100%;
+    min-height: 100%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+    padding: 35px 30px 55px;
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+
+    box-sizing: border-box;
+}
+
+.ena-app *,
+.ena-app *::before,
+.ena-app *::after {
+    box-sizing: border-box;
+}
+
+.ena-app button,
+.ena-app input,
+.ena-app textarea,
+.ena-app select {
+    font: inherit;
+}
+
+
+/* =========================================================
+   02. HEADER
+========================================================= */
+
+.ena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.ena-eyebrow {
+    margin-bottom: 12px;
+
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.ena-header h1 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 38px);
+    letter-spacing: 2px;
+}
+
+.ena-header h1 span {
+    color: var(--ena-cyan);
+}
+
+.ena-header p {
+    margin: 12px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ena-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 15px;
+
+    border: 1px solid rgba(57, 255, 156, 0.25);
+    background: rgba(57, 255, 156, 0.045);
+
+    color: var(--ena-green);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.ena-status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--ena-green);
+    box-shadow: 0 0 9px var(--ena-green);
+}
+
+
+/* =========================================================
+   03. HISTORICAL WARNING
+========================================================= */
+
+.ena-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 16px 19px;
+    margin-bottom: 22px;
+
+    border: 1px solid rgba(255, 82, 104, 0.25);
+    border-left: 3px solid var(--ena-red);
+
+    background: rgba(255, 82, 104, 0.045);
+}
+
+.ena-warning-icon {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 24px;
+    height: 24px;
+
+    border: 1px solid var(--ena-red);
+    border-radius: 50%;
+
+    color: var(--ena-red);
+    font-family: var(--font-display);
+    font-size: 13px;
+}
+
+.ena-warning strong {
+    color: var(--ena-red);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.ena-warning p {
+    margin: 6px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   04. PANELS
+========================================================= */
+
+.ena-panel {
+    padding: 24px;
+    margin-bottom: 22px;
+
+    border: 1px solid var(--ena-border);
+
+    background: var(--ena-panel);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+}
+
+.ena-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-bottom: 18px;
+    margin-bottom: 23px;
+
+    border-bottom: 1px solid rgba(0, 217, 255, 0.12);
+}
+
+.ena-section-index {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ena-panel-heading h2 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.6px;
+}
+
+.ena-panel-tag {
+    padding: 7px 10px;
+
+    border: 1px solid rgba(0, 217, 255, 0.2);
+
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   05. CONFIGURATION GRID
+========================================================= */
+
+.ena-config-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ena-three-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ena-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.ena-field label {
+    color: var(--text-secondary);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.8px;
+}
+
+.ena-field input,
+.ena-field select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+
+    padding: 0 12px;
+
+    border: 1px solid rgba(0, 217, 255, 0.22);
+    border-radius: 2px;
+
+    outline: none;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.ena-field select option {
+    background: #07111c;
+    color: #00d9ff;
+}
+
+.ena-field input:focus,
+.ena-field select:focus,
+.ena-app textarea:focus {
+    border-color: var(--ena-cyan);
+
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.12);
+}
+
+.ena-field small {
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+.ena-subheading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 19px 0 13px;
+    margin-top: 12px;
+}
+
+.ena-subheading span:first-child {
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ena-subheading span:last-child {
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   06. ROTOR POSITION SETTINGS
+========================================================= */
+
+.ena-position-settings {
+    display: flex;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+.ena-position-settings .ena-field {
+    width: 190px;
+}
+
+.ena-position-settings input {
+    text-align: center;
+
+    font-size: 20px;
+    letter-spacing: 9px;
+    text-transform: uppercase;
+}
+
+.ena-position-hint {
+    display: flex;
+    gap: 17px;
+
+    padding-bottom: 13px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   07. BUTTONS
+========================================================= */
+
+.ena-config-actions,
+.ena-operation-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+
+    margin-top: 24px;
+}
+
+.ena-button {
+    min-height: 42px;
+
+    padding: 0 18px;
+
+    border: 1px solid transparent;
+    border-radius: 2px;
+
+    background: transparent;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.ena-button-primary {
+    border-color: var(--ena-cyan);
+
+    background: rgba(0, 217, 255, 0.10);
+
+    color: var(--ena-cyan);
+}
+
+.ena-button-primary:hover {
+    background: rgba(0, 217, 255, 0.20);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.15);
+}
+
+.ena-button-secondary {
+    border-color: rgba(0, 217, 255, 0.24);
+
+    color: var(--text-secondary);
+}
+
+.ena-button-secondary:hover {
+    border-color: var(--ena-cyan);
+    color: var(--ena-cyan);
+}
+
+.ena-button-danger {
+    border-color: rgba(255, 82, 104, 0.35);
+
+    color: var(--ena-red);
+}
+
+.ena-button-danger:hover {
+    background: rgba(255, 82, 104, 0.09);
+}
+
+.ena-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   08. MACHINE VISUALIZATION
+========================================================= */
+
+.ena-machine {
+    padding: 20px;
+
+    border: 1px solid rgba(0, 217, 255, 0.17);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 217, 255, 0.075),
+            transparent 65%
+        ),
+        rgba(0, 0, 0, 0.25);
+}
+
+.ena-machine-top,
+.ena-machine-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.ena-machine-top {
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid rgba(0, 217, 255, 0.13);
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+#ena-machine-state {
+    color: var(--ena-green);
+}
+
+.ena-rotor-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    max-width: 650px;
+
+    margin: 28px auto;
+}
+
+.ena-rotor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.ena-rotor-name {
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ena-rotor-wheel {
+    display: grid;
+    place-items: center;
+
+    width: clamp(75px, 12vw, 112px);
+    aspect-ratio: 1;
+
+    border: 2px solid rgba(0, 217, 255, 0.45);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 217, 255, 0.14),
+            rgba(0, 0, 0, 0.9) 70%
+        );
+
+    box-shadow:
+        0 0 18px rgba(0, 217, 255, 0.08),
+        inset 0 0 15px rgba(0, 217, 255, 0.08);
+
+    transition: 0.2s ease;
+}
+
+.ena-rotor-wheel.active {
+    border-color: var(--ena-green);
+    box-shadow: 0 0 22px rgba(57, 255, 156, 0.24);
+}
+
+.ena-rotor-letter {
+    color: var(--ena-green);
+
+    font-family: var(--font-display);
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 700;
+}
+
+.ena-rotor-label {
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ena-machine-bottom {
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(0, 217, 255, 0.13);
+}
+
+.ena-machine-bottom > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ena-machine-bottom span {
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.ena-machine-bottom strong {
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   09. MESSAGE CONSOLE
+========================================================= */
+
+.ena-message-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.ena-message-card {
+    min-width: 0;
+
+    padding: 15px;
+
+    border: 1px solid rgba(0, 217, 255, 0.16);
+
+    background: rgba(0, 0, 0, 0.24);
+}
+
+.ena-message-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-bottom: 13px;
+}
+
+.ena-message-heading label {
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.ena-message-heading span {
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.ena-app textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 145px;
+    max-height: 350px;
+
+    padding: 14px;
+
+    resize: vertical;
+
+    border: 1px solid rgba(0, 217, 255, 0.18);
+    border-radius: 2px;
+
+    outline: none;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    color: var(--ena-green);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ena-app textarea::placeholder {
+    color: rgba(150, 170, 190, 0.35);
+}
+
+.ena-message-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding-top: 12px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.ena-text-button {
+    border: none;
+    background: none;
+
+    color: var(--ena-cyan);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+
+    cursor: pointer;
+}
+
+.ena-text-button:hover {
+    color: var(--ena-green);
+}
+
+
+/* =========================================================
+   10. OPERATION STATUS
+========================================================= */
+
+.ena-operation-controls {
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(0, 217, 255, 0.12);
+}
+
+.ena-message-status {
+    margin-top: 17px;
+    padding: 13px 15px;
+
+    border: 1px solid rgba(57, 255, 156, 0.25);
+
+    background: rgba(57, 255, 156, 0.05);
+
+    color: var(--ena-green);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.ena-message-status.error {
+    border-color: rgba(255, 82, 104, 0.35);
+
+    background: rgba(255, 82, 104, 0.05);
+
+    color: var(--ena-red);
+}
+
+
+/* =========================================================
+   11. PLUGBOARD DISPLAY
+========================================================= */
+
+.ena-plugboard-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ena-plug-pair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 15px;
+
+    border: 1px solid rgba(0, 217, 255, 0.24);
+
+    background: rgba(0, 217, 255, 0.045);
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.ena-plug-pair span:first-child {
+    color: var(--ena-cyan);
+}
+
+.ena-plug-pair span:last-child {
+    color: var(--ena-green);
+}
+
+.ena-plug-arrow {
+    color: var(--text-muted);
+}
+
+.ena-empty-state {
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.6px;
+}
+
+
+/* =========================================================
+   12. FOOTER
+========================================================= */
+
+.ena-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 20px 2px;
+
+    color: var(--text-muted);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   13. RESPONSIVE LAYOUT
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .ena-config-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ena-message-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .ena-app {
+        padding: 23px 13px 40px;
+    }
+
+    .ena-panel {
+        padding: 17px 13px;
+    }
+
+    .ena-config-grid,
+    .ena-three-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ena-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ena-position-settings {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ena-position-settings .ena-field {
+        width: 100%;
+    }
+
+    .ena-position-hint {
+        display: none;
+    }
+
+    .ena-rotor-container {
+        gap: 8px;
+    }
+
+    .ena-machine {
+        padding: 13px 9px;
+    }
+
+    .ena-machine-bottom {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ena-config-actions,
+    .ena-operation-controls {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .ena-button {
+        width: 100%;
+    }
+
+    .ena-footer {
+        flex-direction: column;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ena-app *,
+    .ena-app *::before,
+    .ena-app *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================================
+   ENIGMA APPLICATION — DESKTOP WORKSPACE SCROLLING
+
+   Only activates when the Enigma practical application
+   is present. Does not modify other desktop pages.
+========================================================= */
+
+.desktop-workspace:has(.ena-app) {
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 217, 255, 0.45) transparent;
+}
+
+.desktop-workspace:has(.ena-app)::-webkit-scrollbar {
+    width: 6px;
+}
+
+.desktop-workspace:has(.ena-app)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.desktop-workspace:has(.ena-app)::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.4);
+    border-radius: 5px;
+}
+
+.desktop-workspace:has(.ena-app)::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 217, 255, 0.75);
+}

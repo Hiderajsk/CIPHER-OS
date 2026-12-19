@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/digital-signature.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+        
+        <section id="desktop-workspace"
+                class="desktop-workspace ds-simulation-workspace">
+
+            <div class="dss-interface">
+
+                <!-- =================================================
+                    PAGE HEADER
+                ================================================== -->
+
+                <header class="dss-header">
+
+                    <div>
+                        <div class="dss-breadcrumb">
+                            CIPHER OS <span>/</span>
+                            DIGITAL SIGNATURE <span>/</span>
+                            <strong>HOW IT WORKS</strong>
+                        </div>
+
+                        <h1>Digital Signature <span>Simulation</span></h1>
+
+                        <p>
+                            Explore how cryptographic signatures establish
+                            document integrity and verify authenticity.
+                        </p>
+                    </div>
+
+                    <div class="dss-live-status">
+                        <span></span> CRYPTO ENGINE READY
+                    </div>
+
+                </header>
+
+
+                <!-- =================================================
+                    SIMULATION OVERVIEW
+                ================================================== -->
+
+                <section class="dss-overview">
+
+                    <div class="dss-overview-card">
+                        <small>HASH ALGORITHM</small>
+                        <strong>SHA-256</strong>
+                    </div>
+
+                    <div class="dss-overview-card">
+                        <small>SIGNATURE ALGORITHM</small>
+                        <strong>RSA-PSS</strong>
+                    </div>
+
+                    <div class="dss-overview-card">
+                        <small>KEY LENGTH</small>
+                        <strong>2048 BITS</strong>
+                    </div>
+
+                    <div class="dss-overview-card">
+                        <small>VERIFICATION</small>
+                        <strong>PUBLIC KEY</strong>
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    MAIN DOCUMENT INPUT
+                ================================================== -->
+
+                <section class="dss-panel dss-document-panel">
+
+                    <div class="dss-panel-heading">
+                        <div>
+                            <span class="dss-index">01 // INPUT</span>
+                            <h2>Original Document</h2>
+                        </div>
+
+                        <span class="dss-tag">SOURCE DATA</span>
+                    </div>
+
+                    <label for="dss-document">DOCUMENT CONTENT</label>
+
+                    <textarea id="dss-document"
+                            spellcheck="false"
+                            maxlength="10000"
+                            placeholder="Enter your document or message here...">CIPHER OS demonstrates the working of digital signatures using cryptographic algorithms.</textarea>
+
+                    <div class="dss-input-footer">
+                        <span id="dss-character-count">86 CHARACTERS</span>
+                        <span>UTF-8 ENCODING</span>
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    CRYPTOGRAPHIC WORKFLOW
+                ================================================== -->
+
+                <section class="dss-workflow-section">
+
+                    <div class="dss-section-heading">
+                        <div>
+                            <span class="dss-index">02 // PROCESS</span>
+                            <h2>Signature Generation Workflow</h2>
+                        </div>
+
+                        <span id="dss-progress-label">STEP 00 / 05</span>
+                    </div>
+
+
+                    <div class="dss-workflow">
+
+                        <div class="dss-workflow-node active"
+                            data-flow-step="0">
+
+                            <div class="dss-node-icon">01</div>
+                            <strong>DOCUMENT</strong>
+                            <small>Original Data</small>
+
+                        </div>
+
+                        <div class="dss-flow-line"></div>
+
+                        <div class="dss-workflow-node"
+                            data-flow-step="1">
+
+                            <div class="dss-node-icon">02</div>
+                            <strong>HASHING</strong>
+                            <small>SHA-256</small>
+
+                        </div>
+
+                        <div class="dss-flow-line"></div>
+
+                        <div class="dss-workflow-node"
+                            data-flow-step="2">
+
+                            <div class="dss-node-icon">03</div>
+                            <strong>SIGNING</strong>
+                            <small>Private Key</small>
+
+                        </div>
+
+                        <div class="dss-flow-line"></div>
+
+                        <div class="dss-workflow-node"
+                            data-flow-step="3">
+
+                            <div class="dss-node-icon">04</div>
+                            <strong>VERIFY</strong>
+                            <small>Public Key</small>
+
+                        </div>
+
+                        <div class="dss-flow-line"></div>
+
+                        <div class="dss-workflow-node"
+                            data-flow-step="4">
+
+                            <div class="dss-node-icon">05</div>
+                            <strong>RESULT</strong>
+                            <small>Validation</small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    STEP VISUALIZATION
+                ================================================== -->
+
+                <section class="dss-panel dss-visualization">
+
+                    <div class="dss-panel-heading">
+
+                        <div>
+                            <span class="dss-index">03 // LIVE EXECUTION</span>
+                            <h2 id="dss-step-title">Document Input</h2>
+                        </div>
+
+                        <span class="dss-tag" id="dss-step-status">
+                            WAITING
+                        </span>
+
+                    </div>
+
+
+                    <div class="dss-step-description"
+                        id="dss-step-description">
+
+                        The original document is supplied as input.
+                        Its contents will be converted into UTF-8 bytes
+                        before cryptographic processing.
+
+                    </div>
+
+
+                    <!-- Dynamic technical visualization -->
+
+                    <div id="dss-visual-content"
+                        class="dss-visual-content"
+                        aria-live="polite">
+
+                        <div class="dss-document-visual">
+
+                            <div class="dss-document-symbol">DOC</div>
+
+                            <div>
+                                <strong>ORIGINAL DOCUMENT</strong>
+                                <small>Waiting for processing...</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Technical output -->
+
+                    <div class="dss-technical-output">
+
+                        <div class="dss-output-heading">
+                            <span>TECHNICAL OUTPUT</span>
+                            <span id="dss-output-type">INPUT BUFFER</span>
+                        </div>
+
+                        <pre id="dss-technical-data">Document is ready for processing.</pre>
+
+                    </div>
+
+
+                    <!-- Animation controls -->
+
+                    <div class="dss-controls">
+
+                        <button type="button"
+                                id="dss-previous"
+                                class="dss-control-button">
+                            &#8592; PREVIOUS
+                        </button>
+
+                        <button type="button"
+                                id="dss-play"
+                                class="dss-control-button dss-play-button">
+                            &#9654; PLAY
+                        </button>
+
+                        <button type="button"
+                                id="dss-next"
+                                class="dss-control-button">
+                            NEXT &#8594;
+                        </button>
+
+                        <button type="button"
+                                id="dss-reset"
+                                class="dss-control-button dss-reset-button">
+                            RESET
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    KEY INFORMATION
+                ================================================== -->
+
+                <section class="dss-key-grid">
+
+                    <article class="dss-panel dss-key-card">
+
+                        <span class="dss-index">PRIVATE KEY</span>
+
+                        <div class="dss-key-symbol">K<sub>PR</sub></div>
+
+                        <h3>Signing Key</h3>
+
+                        <p>
+                            Used by the document owner to generate
+                            a cryptographic signature.
+                        </p>
+
+                        <span class="dss-key-status">CONFIDENTIAL</span>
+
+                    </article>
+
+
+                    <article class="dss-panel dss-key-card">
+
+                        <span class="dss-index">PUBLIC KEY</span>
+
+                        <div class="dss-key-symbol">K<sub>PU</sub></div>
+
+                        <h3>Verification Key</h3>
+
+                        <p>
+                            Shared with recipients to verify the
+                            authenticity of a digital signature.
+                        </p>
+
+                        <span class="dss-key-status public">SHAREABLE</span>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================================
+                    TAMPERING DEMONSTRATION
+                ================================================== -->
+
+                <section class="dss-panel dss-tamper-panel">
+
+                    <div class="dss-panel-heading">
+
+                        <div>
+                            <span class="dss-index">04 // SECURITY TEST</span>
+                            <h2>Document Tampering Demonstration</h2>
+                        </div>
+
+                        <span class="dss-tag dss-warning-tag">
+                            INTEGRITY TEST
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        Modify the original document after signing.
+                        The verification engine will check whether
+                        the existing signature is still valid.
+                    </p>
+
+
+                    <div class="dss-tamper-actions">
+
+                        <button type="button"
+                                id="dss-tamper"
+                                class="dss-control-button dss-tamper-button">
+                            MODIFY DOCUMENT
+                        </button>
+
+                        <button type="button"
+                                id="dss-restore"
+                                class="dss-control-button">
+                            RESTORE ORIGINAL
+                        </button>
+
+                    </div>
+
+
+                    <div id="dss-verification-result"
+                        class="dss-result"
+                        aria-live="polite">
+
+                        <span class="dss-result-icon">?</span>
+
+                        <div>
+                            <strong>AWAITING VERIFICATION</strong>
+                            <p>
+                                Generate a signature to begin the
+                                document integrity test.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    EXPLANATION
+                ================================================== -->
+
+                <section class="dss-panel dss-explanation">
+
+                    <span class="dss-index">05 // CONCEPT</span>
+
+                    <h2>Why Digital Signatures Matter</h2>
+
+                    <div class="dss-concept-grid">
+
+                        <div>
+                            <strong>AUTHENTICITY</strong>
+                            <p>
+                                Provides evidence that a signature
+                                was produced using the corresponding
+                                private key.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong>INTEGRITY</strong>
+                            <p>
+                                Detects changes made to the signed
+                                document after signing.
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong>NON-REPUDIATION</strong>
+                            <p>
+                                Supports accountability when private
+                                keys are securely controlled and
+                                correctly attributed.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    FOOTER
+                ================================================== -->
+
+                <footer class="dss-footer">
+                    CIPHER OS // DIGITAL SIGNATURE SIMULATION
+                    <span>RSA-PSS + SHA-256</span>
+                </footer>
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    
+    <!-- =====================================================
+        DIGITAL SIGNATURE SIMULATION
+        Load order is important.
+
+        1. Hash Engine
+        2. Signing Engine
+        3. Verification Engine
+        4. Simulation Controller
+    ====================================================== -->
+
+    <script src="../../js/digital-signature/hash-engine.js"></script>
+
+    <script src="../../js/digital-signature/signing-engine.js"></script>
+
+    <script src="../../js/digital-signature/verification-engine.js"></script>
+
+    <script src="../../js/digital-signature/signature-simulation.js"></script>
+
+</body>
+</html>

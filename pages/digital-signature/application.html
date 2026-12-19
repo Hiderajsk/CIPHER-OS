@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="../../assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="../../assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/digital-signature.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace"
+                class="desktop-workspace dsa-workspace">
+
+            <div class="dsa-interface">
+
+                <!-- =================================================
+                    PAGE HEADER
+                ================================================== -->
+
+                <header class="dsa-header">
+
+                    <div>
+                        <div class="dsa-breadcrumb">
+                            CIPHER OS <span>/</span>
+                            DIGITAL SIGNATURE <span>/</span>
+                            <strong>APPLICATION</strong>
+                        </div>
+
+                        <h1>
+                            Digital Signature
+                            <span>Application</span>
+                        </h1>
+
+                        <p>
+                            Generate cryptographic signatures, protect
+                            document integrity and verify authenticity.
+                        </p>
+                    </div>
+
+                    <div class="dsa-live-status">
+                        <span></span>
+                        CRYPTO ENGINE READY
+                    </div>
+
+                </header>
+
+
+                <!-- =================================================
+                    SYSTEM OVERVIEW
+                ================================================== -->
+
+                <section class="dsa-overview">
+
+                    <div class="dsa-overview-card">
+                        <small>SIGNATURE ALGORITHM</small>
+                        <strong>RSA-PSS</strong>
+                    </div>
+
+                    <div class="dsa-overview-card">
+                        <small>HASH ALGORITHM</small>
+                        <strong>SHA-256</strong>
+                    </div>
+
+                    <div class="dsa-overview-card">
+                        <small>KEY LENGTH</small>
+                        <strong>2048 BITS</strong>
+                    </div>
+
+                    <div class="dsa-overview-card">
+                        <small>CRYPTOGRAPHY</small>
+                        <strong>WEB CRYPTO API</strong>
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    NOTIFICATION / ERROR AREA
+                ================================================== -->
+
+                <div id="dsa-notification"
+                    class="dsa-notification"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+
+                <!-- =================================================
+                    SECTION 01 — KEY GENERATION
+                ================================================== -->
+
+                <section class="dsa-panel">
+
+                    <div class="dsa-panel-heading">
+
+                        <div>
+                            <span class="dsa-index">01 // KEY MANAGEMENT</span>
+                            <h2>Cryptographic Key Pair</h2>
+                        </div>
+
+                        <span class="dsa-tag">RSA-PSS / 2048</span>
+
+                    </div>
+
+
+                    <p class="dsa-description">
+                        Generate a mathematically related public and private
+                        key pair. The private key signs documents, while the
+                        public key verifies their signatures.
+                    </p>
+
+
+                    <div class="dsa-key-grid">
+
+                        <!-- Private Key -->
+
+                        <article class="dsa-key-card">
+
+                            <div class="dsa-key-symbol private">
+                                <span>SK</span>
+                            </div>
+
+                            <div>
+                                <h3>Private Key</h3>
+
+                                <p>
+                                    Used to generate digital signatures.
+                                    Remains inside this browser session.
+                                </p>
+
+                                <span id="dsa-private-status"
+                                    class="dsa-key-status">
+                                    NOT GENERATED
+                                </span>
+                            </div>
+
+                        </article>
+
+
+                        <!-- Public Key -->
+
+                        <article class="dsa-key-card">
+
+                            <div class="dsa-key-symbol public">
+                                <span>PK</span>
+                            </div>
+
+                            <div>
+                                <h3>Public Key</h3>
+
+                                <p>
+                                    Used by recipients to verify the
+                                    authenticity of signed documents.
+                                </p>
+
+                                <span id="dsa-public-status"
+                                    class="dsa-key-status">
+                                    NOT GENERATED
+                                </span>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="dsa-controls">
+
+                        <button type="button"
+                                id="dsa-generate-keys"
+                                class="dsa-button primary">
+                            GENERATE KEY PAIR
+                        </button>
+
+                        <button type="button"
+                                id="dsa-export-public"
+                                class="dsa-button secondary"
+                                disabled>
+                            EXPORT PUBLIC KEY
+                        </button>
+
+                        <button type="button"
+                                id="dsa-reset-keys"
+                                class="dsa-button danger">
+                            RESET KEYS
+                        </button>
+
+                    </div>
+
+
+                    <div class="dsa-security-note">
+                        <span>!</span>
+
+                        <p>
+                            <strong>SECURITY NOTICE:</strong>
+                            Your private key is kept in browser memory.
+                            Do not refresh the page before signing your
+                            document. Generate a new key pair if you lose it.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    SECTION 02 — DOCUMENT SIGNING
+                ================================================== -->
+
+                <section class="dsa-panel">
+
+                    <div class="dsa-panel-heading">
+
+                        <div>
+                            <span class="dsa-index">02 // SIGNING PROCESS</span>
+                            <h2>Sign a Document</h2>
+                        </div>
+
+                        <span class="dsa-tag">PRIVATE KEY OPERATION</span>
+
+                    </div>
+
+
+                    <p class="dsa-description">
+                        Select a document to calculate its SHA-256 digest
+                        and generate a cryptographic signature using
+                        your private key.
+                    </p>
+
+
+                    <!-- Document Upload -->
+
+                    <div class="dsa-upload-area"
+                        id="dsa-sign-dropzone">
+
+                        <input type="file"
+                            id="dsa-sign-file"
+                            hidden>
+
+                        <div class="dsa-upload-icon">
+                            +
+                        </div>
+
+                        <h3>Upload Document</h3>
+
+                        <p>
+                            Select a document from your device.
+                        </p>
+
+                        <button type="button"
+                                id="dsa-browse-sign"
+                                class="dsa-button secondary">
+                            BROWSE FILES
+                        </button>
+
+                        <span class="dsa-upload-hint">
+                            Maximum file size: 50 MB
+                        </span>
+
+                    </div>
+
+
+                    <!-- Selected File Information -->
+
+                    <div id="dsa-sign-file-info"
+                        class="dsa-file-info"
+                        hidden>
+
+                        <div class="dsa-file-icon">
+                            DOC
+                        </div>
+
+                        <div class="dsa-file-details">
+
+                            <strong id="dsa-sign-file-name">
+                                document.pdf
+                            </strong>
+
+                            <span id="dsa-sign-file-size">
+                                0 KB
+                            </span>
+
+                        </div>
+
+                        <button type="button"
+                                id="dsa-remove-sign-file"
+                                class="dsa-icon-button"
+                                title="Remove selected file"
+                                aria-label="Remove selected file">
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <!-- Signing Workflow -->
+
+                    <div class="dsa-workflow">
+
+                        <div class="dsa-workflow-node active"
+                            id="dsa-step-document">
+
+                            <span>01</span>
+                            <strong>DOCUMENT</strong>
+
+                        </div>
+
+                        <div class="dsa-flow-line"></div>
+
+                        <div class="dsa-workflow-node"
+                            id="dsa-step-hash">
+
+                            <span>02</span>
+                            <strong>SHA-256</strong>
+
+                        </div>
+
+                        <div class="dsa-flow-line"></div>
+
+                        <div class="dsa-workflow-node"
+                            id="dsa-step-sign">
+
+                            <span>03</span>
+                            <strong>SIGN</strong>
+
+                        </div>
+
+                        <div class="dsa-flow-line"></div>
+
+                        <div class="dsa-workflow-node"
+                            id="dsa-step-export">
+
+                            <span>04</span>
+                            <strong>EXPORT</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Hash Output -->
+
+                    <div class="dsa-output-card">
+
+                        <div class="dsa-output-heading">
+                            <span>SHA-256 DOCUMENT DIGEST</span>
+
+                            <span id="dsa-hash-status">
+                                WAITING
+                            </span>
+                        </div>
+
+                        <code id="dsa-hash-output">
+                            No document processed.
+                        </code>
+
+                    </div>
+
+
+                    <!-- Sign Button -->
+
+                    <div class="dsa-controls">
+
+                        <button type="button"
+                                id="dsa-sign-document"
+                                class="dsa-button primary"
+                                disabled>
+                            GENERATE DIGITAL SIGNATURE
+                        </button>
+
+                    </div>
+
+
+                    <!-- Signature Result -->
+
+                    <div id="dsa-sign-result"
+                        class="dsa-result"
+                        hidden>
+
+                        <div class="dsa-result-icon">
+                            ✓
+                        </div>
+
+                        <div class="dsa-result-content">
+
+                            <strong id="dsa-sign-result-title">
+                                SIGNATURE GENERATED
+                            </strong>
+
+                            <p id="dsa-sign-result-message">
+                                The document has been successfully signed.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Signature Export -->
+
+                    <div id="dsa-signature-export"
+                        class="dsa-export-panel"
+                        hidden>
+
+                        <div class="dsa-output-heading">
+                            <span>GENERATED SIGNATURE</span>
+                            <span>BASE64</span>
+                        </div>
+
+                        <textarea id="dsa-signature-preview"
+                                readonly
+                                spellcheck="false"
+                                aria-label="Generated signature preview">
+                        </textarea>
+
+                        <div class="dsa-controls">
+
+                            <button type="button"
+                                    id="dsa-download-signature"
+                                    class="dsa-button primary">
+                                DOWNLOAD SIGNATURE PACKAGE
+                            </button>
+
+                            <button type="button"
+                                    id="dsa-copy-signature"
+                                    class="dsa-button secondary">
+                                COPY SIGNATURE
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    SECTION 03 — SIGNATURE VERIFICATION
+                ================================================== -->
+
+                <section class="dsa-panel">
+
+                    <div class="dsa-panel-heading">
+
+                        <div>
+                            <span class="dsa-index">03 // VERIFICATION</span>
+                            <h2>Verify a Digital Signature</h2>
+                        </div>
+
+                        <span class="dsa-tag">PUBLIC KEY OPERATION</span>
+
+                    </div>
+
+
+                    <p class="dsa-description">
+                        Upload the original document and its corresponding
+                        signature package. The system will verify whether
+                        the signature matches the document.
+                    </p>
+
+
+                    <div class="dsa-verification-grid">
+
+
+                        <!-- Original Document -->
+
+                        <div class="dsa-input-card">
+
+                            <div class="dsa-input-card-heading">
+                                <span>01</span>
+
+                                <div>
+                                    <strong>Original Document</strong>
+
+                                    <small>
+                                        File to be verified
+                                    </small>
+                                </div>
+                            </div>
+
+                            <input type="file"
+                                id="dsa-verify-file"
+                                hidden>
+
+                            <button type="button"
+                                    id="dsa-browse-verify"
+                                    class="dsa-button secondary block">
+                                SELECT DOCUMENT
+                            </button>
+
+                            <div id="dsa-verify-file-name"
+                                class="dsa-selected-name">
+                                No document selected.
+                            </div>
+
+                        </div>
+
+
+                        <!-- Signature Package -->
+
+                        <div class="dsa-input-card">
+
+                            <div class="dsa-input-card-heading">
+                                <span>02</span>
+
+                                <div>
+                                    <strong>Signature Package</strong>
+
+                                    <small>
+                                        Generated .json signature file
+                                    </small>
+                                </div>
+                            </div>
+
+                            <input type="file"
+                                id="dsa-verify-signature"
+                                accept=".json,application/json"
+                                hidden>
+
+                            <button type="button"
+                                    id="dsa-browse-signature"
+                                    class="dsa-button secondary block">
+                                SELECT SIGNATURE
+                            </button>
+
+                            <div id="dsa-verify-signature-name"
+                                class="dsa-selected-name">
+                                No signature selected.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Verification Button -->
+
+                    <div class="dsa-controls">
+
+                        <button type="button"
+                                id="dsa-verify-button"
+                                class="dsa-button primary"
+                                disabled>
+                            VERIFY SIGNATURE
+                        </button>
+
+                        <button type="button"
+                                id="dsa-clear-verification"
+                                class="dsa-button danger">
+                            CLEAR
+                        </button>
+
+                    </div>
+
+
+                    <!-- Verification Result -->
+
+                    <div id="dsa-verify-result"
+                        class="dsa-verify-result"
+                        hidden>
+
+                        <div id="dsa-verify-result-icon"
+                            class="dsa-verify-icon">
+                            ?
+                        </div>
+
+                        <div>
+
+                            <strong id="dsa-verify-result-title">
+                                VERIFICATION PENDING
+                            </strong>
+
+                            <p id="dsa-verify-result-message">
+                                Select the required files.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Verification Technical Details -->
+
+                    <div id="dsa-verification-details"
+                        class="dsa-verification-details"
+                        hidden>
+
+                        <div class="dsa-output-heading">
+                            <span>VERIFICATION REPORT</span>
+                            <span>TECHNICAL DATA</span>
+                        </div>
+
+                        <pre id="dsa-verification-report"></pre>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    SECTION 04 — HOW IT WORKS
+                ================================================== -->
+
+                <section class="dsa-explanation">
+
+                    <h2>
+                        Understanding Digital Signatures
+                    </h2>
+
+                    <div class="dsa-concept-grid">
+
+                        <article>
+                            <strong>01 // AUTHENTICITY</strong>
+
+                            <p>
+                                A valid signature demonstrates that the
+                                document was signed using the private key
+                                corresponding to the verification public key.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>02 // INTEGRITY</strong>
+
+                            <p>
+                                If document content changes after signing,
+                                signature verification will fail.
+                            </p>
+                        </article>
+
+                        <article>
+                            <strong>03 // NON-REPUDIATION</strong>
+
+                            <p>
+                                Digital signatures can support
+                                non-repudiation when private key ownership
+                                and identity are properly established.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                    FOOTER
+                ================================================== -->
+
+                <footer class="dsa-footer">
+
+                    <span>CIPHER OS // DIGITAL SIGNATURE MODULE</span>
+
+                    <span>
+                        RSA-PSS / SHA-256
+                    </span>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+
+    <!-- =====================================================
+        DIGITAL SIGNATURE APPLICATION MODULES
+
+        Load order is important:
+        1. Hash Engine
+        2. Signing Engine
+        3. Verification Engine
+        4. Key Generator
+        5. Signature Format
+        6. Signature UI
+
+        All modules use the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/digital-signature/hash-engine.js"></script>
+
+    <script src="../../js/digital-signature/signing-engine.js"></script>
+
+    <script src="../../js/digital-signature/verification-engine.js"></script>
+
+    <script src="../../js/digital-signature/key-generator.js"></script>
+
+    <script src="../../js/digital-signature/signature-format.js"></script>
+
+    <script src="../../js/digital-signature/signature-ui.js"></script>
+
+</body>
+</html>

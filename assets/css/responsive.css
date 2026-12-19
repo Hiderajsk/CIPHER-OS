@@ -1,0 +1,465 @@
+
+/* =========================================================
+   CIPHER OS — RESPONSIVE DESIGN
+   File: assets/css/responsive.css
+========================================================= */
+
+/* Laptop and smaller desktops */
+
+@media (max-width: 1100px) {
+
+    .desktop-widget {
+        width: 235px;
+        right: 20px;
+    }
+
+    .desktop-welcome {
+        left: 5%;
+        max-width: 470px;
+    }
+
+    .developer-grid {
+        gap: 15px;
+    }
+
+    .developer-panel {
+        padding: 30px 15px;
+    }
+
+    .footer-main {
+        gap: 25px;
+    }
+}
+
+/* Tablets */
+
+@media (max-width: 850px) {
+
+    :root {
+        --launcher-width: 68px;
+    }
+
+    .desktop-header {
+        padding: 0 14px;
+    }
+
+    .desktop-header-center {
+        display: none;
+    }
+
+    .launcher-item {
+        min-height: 56px;
+        font-size: 8px;
+    }
+
+    .desktop-widget {
+        top: 22px;
+        right: 15px;
+        width: 205px;
+    }
+
+    .desktop-welcome {
+        top: 38%;
+        left: 5%;
+        max-width: 380px;
+    }
+
+    .desktop-welcome h1 {
+        font-size: 36px;
+    }
+
+    .desktop-welcome p {
+        font-size: 11px;
+    }
+
+    .developer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .developer-panel:last-child {
+        grid-column: 1 / -1;
+        width: min(100%, 400px);
+        justify-self: center;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile devices */
+
+@media (max-width: 600px) {
+
+    :root {
+        --header-height: 50px;
+        --taskbar-height: 58px;
+        --launcher-width: 0px;
+    }
+
+    .cipher-desktop {
+        min-height: 100svh;
+        height: 100svh;
+    }
+
+    .desktop-header {
+        padding: 0 12px;
+    }
+
+    .desktop-brand-name {
+        font-size: 10px;
+    }
+
+    .desktop-brand-subtitle {
+        font-size: 7px;
+    }
+
+    .header-version {
+        display: none;
+    }
+
+    .desktop-header-right {
+        font-size: 10px;
+    }
+
+    /* Replace desktop launcher with a compact dock */
+
+    .application-launcher {
+        top: auto;
+        bottom: var(--taskbar-height);
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 63px;
+
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 5px;
+
+        padding: 5px 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        border-top: 1px solid var(--border-color);
+        border-right: none;
+        background: rgba(4, 9, 17, 0.95);
+    }
+
+    .launcher-heading,
+    .launcher-divider {
+        display: none;
+    }
+
+    .launcher-item {
+        flex: 0 0 58px;
+        min-height: 52px;
+        gap: 3px;
+        font-size: 7px;
+    }
+
+    .launcher-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .launcher-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .desktop-workspace {
+        left: 0;
+        bottom: calc(var(--taskbar-height) + 63px);
+    }
+
+    .desktop-widget {
+        top: 15px;
+        right: 12px;
+        width: 165px;
+        padding: 10px;
+    }
+
+    .widget-topline {
+        font-size: 7px;
+    }
+
+    .widget-main {
+        padding: 12px 0;
+    }
+
+    .widget-main h2 {
+        font-size: 12px;
+    }
+
+    .widget-main p {
+        font-size: 9px;
+    }
+
+    .widget-stats {
+        gap: 4px;
+    }
+
+    .widget-stats div span {
+        font-size: 6px;
+    }
+
+    .widget-stats div strong {
+        font-size: 8px;
+    }
+
+    .desktop-welcome {
+        top: 38%;
+        left: 8%;
+        right: 8%;
+        max-width: none;
+    }
+
+    .welcome-overline {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .desktop-welcome h1 {
+        margin-top: 14px;
+        font-size: clamp(26px, 8vw, 39px);
+    }
+
+    .desktop-welcome p {
+        max-width: 290px;
+        font-size: 10px;
+    }
+
+    .welcome-line {
+        margin-top: 20px;
+        font-size: 8px;
+    }
+
+    .desktop-shortcuts {
+        bottom: 12px;
+        left: 10px;
+        gap: 8px;
+    }
+
+    .desktop-shortcut {
+        width: 65px;
+        font-size: 8px;
+    }
+
+    .shortcut-symbol {
+        width: 34px;
+        height: 34px;
+    }
+
+    .taskbar {
+        padding: 0 8px;
+        gap: 6px;
+    }
+
+    .start-button {
+        height: 33px;
+        padding: 0 7px;
+        font-size: 8px;
+    }
+
+    .start-button .start-logo {
+        width: 19px;
+        height: 19px;
+    }
+
+    .taskbar-app {
+        min-width: 72px;
+        max-width: 95px;
+        height: 30px;
+        font-size: 8px;
+        padding: 0 6px;
+    }
+
+    .taskbar-right {
+        gap: 9px;
+    }
+
+    .taskbar-system-status {
+        display: none;
+    }
+
+    .taskbar-clock {
+        min-width: 48px;
+    }
+
+    .taskbar-clock span:first-child {
+        font-size: 9px;
+    }
+
+    .taskbar-clock span:last-child {
+        font-size: 7px;
+    }
+
+    /* Mobile windows */
+
+    .os-window {
+        max-width: calc(100% - 12px);
+        min-width: 0;
+        width: calc(100% - 12px);
+    }
+
+    .window-body {
+        padding: 12px;
+    }
+
+    .window-title {
+        font-size: 9px;
+    }
+
+    /* Developers */
+
+    .developers-section {
+        padding: 75px 18px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+    }
+
+    .developer-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .developer-panel,
+    .developer-panel:last-child {
+        width: 100%;
+        min-height: 395px;
+        grid-column: auto;
+    }
+
+    /* Footer */
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+        padding: 45px 22px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 8px;
+    }
+
+    .start-menu {
+        left: 7px;
+        width: min(310px, calc(100vw - 14px));
+    }
+
+    .notification-panel {
+        right: 7px;
+        bottom: calc(var(--taskbar-height) + 72px);
+    }
+
+    .toast-container {
+        right: 10px;
+    }
+}
+
+/* Very small screens */
+
+@media (max-width: 360px) {
+
+    .desktop-widget {
+        width: 145px;
+    }
+
+    .desktop-welcome h1 {
+        font-size: 25px;
+    }
+
+    .desktop-welcome {
+        top: 42%;
+    }
+
+    .taskbar-app {
+        min-width: 60px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   LAYOUT FIX — RESPONSIVE DESKTOP
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .desktop-widget {
+        top: 22px;
+        right: 20px;
+        left: auto;
+        width: 220px;
+    }
+
+    .desktop-welcome {
+        top: 52%;
+        left: 5%;
+        width: min(480px, calc(100% - 40px));
+        transform: translateY(-35%);
+    }
+}
+
+@media (max-width: 850px) {
+
+    .desktop-widget {
+        top: 18px;
+        right: 15px;
+        left: auto;
+        width: 195px;
+    }
+
+    .desktop-welcome {
+        top: 55%;
+        left: 5%;
+        width: calc(100% - 40px);
+        transform: translateY(-35%);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .desktop-workspace {
+        left: 0;
+        right: 0;
+        width: auto;
+    }
+
+    .desktop-widget {
+        top: 15px;
+        right: 12px;
+        left: auto;
+        width: 165px;
+        max-width: calc(100% - 24px);
+    }
+
+    .desktop-welcome {
+        top: 53%;
+        left: 7%;
+        right: 7%;
+        width: auto;
+        transform: translateY(-30%);
+    }
+}
+

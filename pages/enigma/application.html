@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="../../assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="../../assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/enigma.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace" class="desktop-workspace">
+
+            <!-- =====================================================
+                ENIGMA APPLICATION WORKSPACE
+                Historical Enigma Machine — Practical Mode
+            ====================================================== -->
+
+            <div class="ena-app">
+
+                <!-- Application heading -->
+                <header class="ena-header">
+
+                    <div>
+                        <div class="ena-eyebrow">
+                            CIPHER OS / CRYPTOGRAPHY / ENIGMA
+                        </div>
+
+                        <h1>ENIGMA <span>APPLICATION</span></h1>
+
+                        <p>
+                            Configure the historical rotor machine and
+                            perform message encryption or decryption.
+                        </p>
+                    </div>
+
+                    <div class="ena-status">
+                        <span class="ena-status-dot"></span>
+                        <span id="ena-system-status">INITIALIZING</span>
+                    </div>
+
+                </header>
+
+
+                <!-- Historical machine notice -->
+                <div class="ena-warning">
+                    <span class="ena-warning-icon">!</span>
+
+                    <div>
+                        <strong>HISTORICAL SIMULATION</strong>
+                        <p>
+                            The Enigma machine is historically significant
+                            but is not suitable for modern secure communication.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- Machine configuration -->
+                <section class="ena-panel">
+
+                    <div class="ena-panel-heading">
+                        <div>
+                            <span class="ena-section-index">01 / CONFIGURATION</span>
+                            <h2>Machine Settings</h2>
+                        </div>
+
+                        <span class="ena-panel-tag">MACHINE CONTROL</span>
+                    </div>
+
+
+                    <div class="ena-config-grid">
+
+                        <!-- Rotor selection -->
+                        <div class="ena-field">
+                            <label for="ena-left-rotor">LEFT ROTOR</label>
+
+                            <select id="ena-left-rotor">
+                                <option value="I">ROTOR I</option>
+                                <option value="II">ROTOR II</option>
+                                <option value="III" selected>ROTOR III</option>
+                                <option value="IV">ROTOR IV</option>
+                                <option value="V">ROTOR V</option>
+                            </select>
+                        </div>
+
+
+                        <div class="ena-field">
+                            <label for="ena-middle-rotor">MIDDLE ROTOR</label>
+
+                            <select id="ena-middle-rotor">
+                                <option value="I" selected>ROTOR I</option>
+                                <option value="II">ROTOR II</option>
+                                <option value="III">ROTOR III</option>
+                                <option value="IV">ROTOR IV</option>
+                                <option value="V">ROTOR V</option>
+                            </select>
+                        </div>
+
+
+                        <div class="ena-field">
+                            <label for="ena-right-rotor">RIGHT ROTOR</label>
+
+                            <select id="ena-right-rotor">
+                                <option value="I">ROTOR I</option>
+                                <option value="II" selected>ROTOR II</option>
+                                <option value="III">ROTOR III</option>
+                                <option value="IV">ROTOR IV</option>
+                                <option value="V">ROTOR V</option>
+                            </select>
+                        </div>
+
+
+                        <div class="ena-field">
+                            <label for="ena-reflector">REFLECTOR</label>
+
+                            <select id="ena-reflector">
+                                <option value="B" selected>REFLECTOR B</option>
+                                <option value="C">REFLECTOR C</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Ring settings -->
+                    <div class="ena-subheading">
+                        <span>RING SETTINGS</span>
+                        <span>01 — 26</span>
+                    </div>
+
+                    <div class="ena-config-grid ena-three-grid">
+
+                        <div class="ena-field">
+                            <label for="ena-ring-left">LEFT RING</label>
+                            <input id="ena-ring-left"
+                                type="number"
+                                min="1"
+                                max="26"
+                                value="1">
+                        </div>
+
+                        <div class="ena-field">
+                            <label for="ena-ring-middle">MIDDLE RING</label>
+                            <input id="ena-ring-middle"
+                                type="number"
+                                min="1"
+                                max="26"
+                                value="1">
+                        </div>
+
+                        <div class="ena-field">
+                            <label for="ena-ring-right">RIGHT RING</label>
+                            <input id="ena-ring-right"
+                                type="number"
+                                min="1"
+                                max="26"
+                                value="1">
+                        </div>
+
+                    </div>
+
+
+                    <!-- Initial rotor positions -->
+                    <div class="ena-subheading">
+                        <span>INITIAL ROTOR POSITIONS</span>
+                        <span>THREE LETTERS</span>
+                    </div>
+
+                    <div class="ena-position-settings">
+
+                        <div class="ena-field">
+                            <label for="ena-positions">STARTING POSITION</label>
+
+                            <input id="ena-positions"
+                                type="text"
+                                value="AAA"
+                                maxlength="3"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="AAA">
+                        </div>
+
+                        <div class="ena-position-hint">
+                            <span>LEFT</span>
+                            <span>MIDDLE</span>
+                            <span>RIGHT</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Plugboard -->
+                    <div class="ena-subheading">
+                        <span>PLUGBOARD CONNECTIONS</span>
+                        <span>MAXIMUM 10 PAIRS</span>
+                    </div>
+
+                    <div class="ena-field">
+                        <label for="ena-plugboard">LETTER PAIRS</label>
+
+                        <input id="ena-plugboard"
+                            type="text"
+                            maxlength="29"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="AB CD EF GH">
+
+                        <small>
+                            Separate each pair using a space.
+                            Example: AB CD EF
+                        </small>
+                    </div>
+
+
+                    <div class="ena-config-actions">
+
+                        <button type="button"
+                                class="ena-button ena-button-secondary"
+                                id="ena-reset-config">
+                            RESET CONFIGURATION
+                        </button>
+
+                        <button type="button"
+                                class="ena-button ena-button-primary"
+                                id="ena-apply-config">
+                            APPLY CONFIGURATION
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Machine visualization -->
+                <section class="ena-panel">
+
+                    <div class="ena-panel-heading">
+                        <div>
+                            <span class="ena-section-index">02 / MACHINE STATUS</span>
+                            <h2>Enigma Rotor Assembly</h2>
+                        </div>
+
+                        <span class="ena-panel-tag">LIVE POSITIONS</span>
+                    </div>
+
+
+                    <div class="ena-machine">
+
+                        <div class="ena-machine-top">
+                            <span>ENIGMA M3 / THREE ROTOR CONFIGURATION</span>
+                            <span id="ena-machine-state">READY</span>
+                        </div>
+
+
+                        <div class="ena-rotor-container">
+
+                            <div class="ena-rotor">
+                                <span class="ena-rotor-name" id="ena-left-name">
+                                    ROTOR III
+                                </span>
+
+                                <div class="ena-rotor-wheel">
+                                    <span class="ena-rotor-letter"
+                                        id="ena-left-position">A</span>
+                                </div>
+
+                                <span class="ena-rotor-label">LEFT</span>
+                            </div>
+
+
+                            <div class="ena-rotor">
+                                <span class="ena-rotor-name" id="ena-middle-name">
+                                    ROTOR I
+                                </span>
+
+                                <div class="ena-rotor-wheel">
+                                    <span class="ena-rotor-letter"
+                                        id="ena-middle-position">A</span>
+                                </div>
+
+                                <span class="ena-rotor-label">MIDDLE</span>
+                            </div>
+
+
+                            <div class="ena-rotor">
+                                <span class="ena-rotor-name" id="ena-right-name">
+                                    ROTOR III
+                                </span>
+
+                                <div class="ena-rotor-wheel">
+                                    <span class="ena-rotor-letter"
+                                        id="ena-right-position">A</span>
+                                </div>
+
+                                <span class="ena-rotor-label">RIGHT</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="ena-machine-bottom">
+
+                            <div>
+                                <span>REFLECTOR</span>
+                                <strong id="ena-active-reflector">B</strong>
+                            </div>
+
+                            <div>
+                                <span>PLUGBOARD PAIRS</span>
+                                <strong id="ena-active-plugboard">00</strong>
+                            </div>
+
+                            <div>
+                                <span>CHARACTERS PROCESSED</span>
+                                <strong id="ena-character-count">00</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Message processing -->
+                <section class="ena-panel">
+
+                    <div class="ena-panel-heading">
+                        <div>
+                            <span class="ena-section-index">03 / MESSAGE PROCESSING</span>
+                            <h2>Message Console</h2>
+                        </div>
+
+                        <span class="ena-panel-tag">INPUT / OUTPUT</span>
+                    </div>
+
+
+                    <div class="ena-message-grid">
+
+                        <!-- Input -->
+                        <div class="ena-message-card">
+
+                            <div class="ena-message-heading">
+                                <label for="ena-input">INPUT MESSAGE</label>
+                                <span>PLAINTEXT / CIPHERTEXT</span>
+                            </div>
+
+                            <textarea id="ena-input"
+                                    rows="7"
+                                    maxlength="10000"
+                                    spellcheck="false"
+                                    placeholder="ENTER YOUR MESSAGE HERE..."></textarea>
+
+                            <div class="ena-message-footer">
+                                <span id="ena-input-count">0 CHARACTERS</span>
+
+                                <button type="button"
+                                        id="ena-clear-input"
+                                        class="ena-text-button">
+                                    CLEAR
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Output -->
+                        <div class="ena-message-card">
+
+                            <div class="ena-message-heading">
+                                <label for="ena-output">PROCESSED MESSAGE</label>
+                                <span>ENIGMA OUTPUT</span>
+                            </div>
+
+                            <textarea id="ena-output"
+                                    rows="7"
+                                    readonly
+                                    placeholder="YOUR RESULT WILL APPEAR HERE..."></textarea>
+
+                            <div class="ena-message-footer">
+                                <span id="ena-output-count">0 CHARACTERS</span>
+
+                                <button type="button"
+                                        id="ena-copy-output"
+                                        class="ena-text-button">
+                                    COPY OUTPUT
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Operations -->
+                    <div class="ena-operation-controls">
+
+                        <button type="button"
+                                class="ena-button ena-button-primary"
+                                id="ena-encrypt">
+                            ENCRYPT MESSAGE
+                        </button>
+
+                        <button type="button"
+                                class="ena-button ena-button-secondary"
+                                id="ena-decrypt">
+                            DECRYPT MESSAGE
+                        </button>
+
+                        <button type="button"
+                                class="ena-button ena-button-danger"
+                                id="ena-clear-all">
+                            CLEAR ALL
+                        </button>
+
+                    </div>
+
+
+                    <!-- Operation result -->
+                    <div id="ena-message-status"
+                        class="ena-message-status"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </div>
+
+                </section>
+
+
+                <!-- Plugboard connection summary -->
+                <section class="ena-panel">
+
+                    <div class="ena-panel-heading">
+                        <div>
+                            <span class="ena-section-index">04 / CONNECTIONS</span>
+                            <h2>Plugboard Mapping</h2>
+                        </div>
+                    </div>
+
+                    <div id="ena-plugboard-display"
+                        class="ena-plugboard-display">
+                        <span class="ena-empty-state">
+                            NO PLUGBOARD CONNECTIONS CONFIGURED
+                        </span>
+                    </div>
+
+                </section>
+
+
+                <!-- Footer -->
+                <footer class="ena-footer">
+
+                    <span>CIPHER OS // ENIGMA APPLICATION</span>
+
+                    <span>HISTORICAL CRYPTOGRAPHY SIMULATOR</span>
+
+                    <span>POWERED BY C++ / WEBASSEMBLY</span>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+
+    <!-- =====================================================
+        ENIGMA APPLICATION — JAVASCRIPT MODULES
+
+        Load order:
+        1. WebAssembly loader
+        2. Core Enigma engine
+        3. Supporting Enigma components
+        4. Application UI controller
+    ====================================================== -->
+
+    <!-- C++ / WebAssembly loader -->
+    <script src="../../wasm/enigma/enigma.js"></script>
+
+    <!-- Main JavaScript engine -->
+    <script src="../../js/enigma/enigma-engine.js"></script>
+
+    <!-- Supporting Enigma components -->
+    <script src="../../js/enigma/rotor.js"></script>
+    <script src="../../js/enigma/reflector.js"></script>
+    <script src="../../js/enigma/plugboard.js"></script>
+    <script src="../../js/enigma/stepping-mechanism.js"></script>
+
+    <!-- Practical application controller -->
+    <script src="../../js/enigma/enigma-ui.js"></script>
+    
+
+</body>
+</html>

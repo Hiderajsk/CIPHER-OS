@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/qr-inspector.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace" class="desktop-workspace">
+
+            <!-- =====================================================
+                QR INSPECTOR — SIMULATION WORKSPACE
+                Page 15: How It Works
+            ====================================================== -->
+
+            <main class="qrsim-shell">
+
+                <!-- Background decorations -->
+                <div class="qrsim-grid" aria-hidden="true"></div>
+                <div class="qrsim-glow" aria-hidden="true"></div>
+
+                <!-- PAGE HEADER -->
+                <header class="qrsim-header">
+
+                    <div class="qrsim-breadcrumb">
+                        <a href="../../index.html">CIPHER OS</a>
+                        <span>/</span>
+                        <a href="index.html">QR INSPECTOR</a>
+                        <span>/</span>
+                        <span class="active">HOW IT WORKS</span>
+                    </div>
+
+                    <div class="qrsim-header-status">
+                        <span class="qrsim-status-dot"></span>
+                        SIMULATION ENVIRONMENT
+                    </div>
+
+                </header>
+
+
+                <!-- INTRODUCTION -->
+                <section class="qrsim-intro">
+
+                    <div>
+                        <span class="qrsim-eyebrow">
+                            MODULE 05 // SECURITY ANALYSIS
+                        </span>
+
+                        <h1>
+                            HOW QR CODE
+                            <span>INSPECTION WORKS</span>
+                        </h1>
+
+                        <p>
+                            Follow the complete journey of a QR code, from
+                            decoding its contents to identifying potentially
+                            suspicious characteristics and calculating its
+                            security risk.
+                        </p>
+                    </div>
+
+                    <div class="qrsim-intro-meta">
+                        <span>PROCESSING ENGINE</span>
+                        <strong>QR-SEC / 1.0</strong>
+                        <span>CLIENT-SIDE ANALYSIS</span>
+                    </div>
+
+                </section>
+
+
+                <!-- PIPELINE OVERVIEW -->
+                <section class="qrsim-pipeline-panel">
+
+                    <div class="qrsim-section-heading">
+                        <div>
+                            <span class="qrsim-index">01 // SYSTEM OVERVIEW</span>
+                            <h2>INSPECTION <span>PIPELINE</span></h2>
+                        </div>
+
+                        <span class="qrsim-pipeline-label">
+                            07 PROCESSING STAGES
+                        </span>
+                    </div>
+
+                    <div class="qrsim-pipeline" id="qrsim-pipeline">
+
+                        <div class="qrsim-pipeline-node active"
+                            data-stage="0">
+                            <span>01</span>
+                            <strong>DECODE</strong>
+                            <small>QR DATA</small>
+                        </div>
+
+                        <i></i>
+
+                        <div class="qrsim-pipeline-node"
+                            data-stage="1">
+                            <span>02</span>
+                            <strong>CLASSIFY</strong>
+                            <small>CONTENT</small>
+                        </div>
+
+                        <i></i>
+
+                        <div class="qrsim-pipeline-node"
+                            data-stage="2">
+                            <span>03</span>
+                            <strong>PARSE</strong>
+                            <small>URL DATA</small>
+                        </div>
+
+                        <i></i>
+
+                        <div class="qrsim-pipeline-node"
+                            data-stage="3">
+                            <span>04</span>
+                            <strong>NORMALIZE</strong>
+                            <small>DOMAIN</small>
+                        </div>
+
+                        <i></i>
+
+                        <div class="qrsim-pipeline-node"
+                            data-stage="4">
+                            <span>05</span>
+                            <strong>DETECT</strong>
+                            <small>THREATS</small>
+                        </div>
+
+                        <i></i>
+
+                        <div class="qrsim-pipeline-node"
+                            data-stage="5">
+                            <span>06</span>
+                            <strong>ASSESS</strong>
+                            <small>RISK</small>
+                        </div>
+
+                        <i></i>
+
+                        <div class="qrsim-pipeline-node"
+                            data-stage="6">
+                            <span>07</span>
+                            <strong>REPORT</strong>
+                            <small>RESULT</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SIMULATION CONTROLS -->
+                <section class="qrsim-control-panel">
+
+                    <div class="qrsim-section-heading">
+                        <div>
+                            <span class="qrsim-index">02 // INTERACTIVE LAB</span>
+                            <h2>RUN A <span>SIMULATION</span></h2>
+                        </div>
+
+                        <span class="qrsim-live-label">
+                            <span></span> READY
+                        </span>
+                    </div>
+
+
+                    <div class="qrsim-lab-grid">
+
+                        <!-- INPUT PANEL -->
+                        <div class="qrsim-input-card">
+
+                            <div class="qrsim-card-heading">
+                                <span>01 / INPUT SOURCE</span>
+                                <span>QR TERMINAL</span>
+                            </div>
+
+                            <div class="qrsim-qr-preview">
+
+                                <div class="qrsim-qr-frame">
+
+                                    <div class="qrsim-qr-pattern"
+                                        aria-label="Illustrative QR pattern">
+
+                                        <div class="qrsim-finder finder-a">
+                                            <span></span>
+                                        </div>
+
+                                        <div class="qrsim-finder finder-b">
+                                            <span></span>
+                                        </div>
+
+                                        <div class="qrsim-finder finder-c">
+                                            <span></span>
+                                        </div>
+
+                                        <div class="qrsim-qr-noise"></div>
+
+                                    </div>
+
+                                    <div class="qrsim-corner tl"></div>
+                                    <div class="qrsim-corner tr"></div>
+                                    <div class="qrsim-corner bl"></div>
+                                    <div class="qrsim-corner br"></div>
+
+                                </div>
+
+                                <span class="qrsim-qr-caption">
+                                    QR MATRIX VISUALIZATION
+                                </span>
+
+                            </div>
+
+
+                            <label for="qrsim-scenario">
+                                SELECT TEST SCENARIO
+                            </label>
+
+                            <select id="qrsim-scenario">
+
+                                <option value="safe">
+                                    Scenario 01 — Normal Website
+                                </option>
+
+                                <option value="suspicious">
+                                    Scenario 02 — Suspicious URL
+                                </option>
+
+                                <option value="phishing">
+                                    Scenario 03 — Phishing Pattern
+                                </option>
+
+                                <option value="text">
+                                    Scenario 04 — Plain Text
+                                </option>
+
+                                <option value="email">
+                                    Scenario 05 — Email Payload
+                                </option>
+
+                            </select>
+
+
+                            <div class="qrsim-scenario-description"
+                                id="qrsim-scenario-description">
+                                A conventional HTTPS website with no obvious
+                                suspicious indicators.
+                            </div>
+
+
+                            <button class="qrsim-primary-button"
+                                    id="qrsim-run"
+                                    type="button">
+                                <span>▶</span>
+                                START INSPECTION
+                            </button>
+
+
+                            <div class="qrsim-upload-divider">
+                                <span>OR TEST AN IMAGE</span>
+                            </div>
+
+                            <button class="qrsim-upload-button"
+                                    id="qrsim-upload-trigger"
+                                    type="button">
+                                + UPLOAD QR IMAGE
+                            </button>
+
+                            <input type="file"
+                                id="qrsim-image-input"
+                                accept="image/png,image/jpeg,image/webp"
+                                hidden>
+
+                            <p class="qrsim-upload-note">
+                                Image decoding requires browser support for
+                                the Barcode Detection API.
+                            </p>
+
+                            <div id="qrsim-upload-status"
+                                class="qrsim-upload-status"
+                                aria-live="polite">
+                                NO IMAGE SELECTED
+                            </div>
+
+                        </div>
+
+
+                        <!-- LIVE PROCESSING PANEL -->
+                        <div class="qrsim-process-card">
+
+                            <div class="qrsim-card-heading">
+                                <span>02 / PROCESSING TERMINAL</span>
+                                <span id="qrsim-engine-status">STANDBY</span>
+                            </div>
+
+
+                            <div class="qrsim-terminal">
+
+                                <div class="qrsim-terminal-header">
+                                    <div>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <small>qr_inspector.exe</small>
+
+                                    <small>LOCAL</small>
+                                </div>
+
+
+                                <div class="qrsim-terminal-body"
+                                    id="qrsim-terminal"
+                                    aria-live="polite">
+
+                                    <p class="terminal-muted">
+                                        CIPHER OS // QR INSPECTION ENGINE
+                                    </p>
+
+                                    <p>
+                                        <span class="terminal-green">[OK]</span>
+                                        Engine initialized.
+                                    </p>
+
+                                    <p>
+                                        <span class="terminal-green">[OK]</span>
+                                        Waiting for input.
+                                    </p>
+
+                                    <p class="terminal-muted">
+                                        Select a scenario and start inspection.
+                                    </p>
+
+                                    <div class="qrsim-terminal-cursor">
+                                        _
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="qrsim-extracted-data">
+
+                                <div class="qrsim-data-heading">
+                                    <span>DECODED PAYLOAD</span>
+                                    <span id="qrsim-payload-type">
+                                        NOT AVAILABLE
+                                    </span>
+                                </div>
+
+                                <div class="qrsim-payload"
+                                    id="qrsim-payload">
+                                    Awaiting QR decoding...
+                                </div>
+
+                            </div>
+
+
+                            <div class="qrsim-playback">
+
+                                <button id="qrsim-prev"
+                                        type="button"
+                                        disabled>
+                                    ◀
+                                </button>
+
+                                <button id="qrsim-play"
+                                        type="button"
+                                        disabled>
+                                    ▶ PLAY
+                                </button>
+
+                                <button id="qrsim-next"
+                                        type="button"
+                                        disabled>
+                                    NEXT ▶
+                                </button>
+
+                                <button id="qrsim-reset"
+                                        type="button">
+                                    ↺ RESET
+                                </button>
+
+                            </div>
+
+                            <div class="qrsim-progress-track">
+                                <div id="qrsim-progress-fill"></div>
+                            </div>
+
+                            <div class="qrsim-step-counter">
+                                <span id="qrsim-step-label">STEP 00 / 07</span>
+                                <span id="qrsim-step-name">WAITING</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CURRENT STEP EXPLANATION -->
+                <section class="qrsim-explanation">
+
+                    <div class="qrsim-section-heading">
+                        <div>
+                            <span class="qrsim-index">03 // PROCESS EXPLANATION</span>
+                            <h2>UNDERSTANDING THE <span>OPERATION</span></h2>
+                        </div>
+                    </div>
+
+
+                    <div class="qrsim-explanation-card">
+
+                        <div class="qrsim-step-number"
+                            id="qrsim-explanation-number">
+                            00
+                        </div>
+
+                        <div class="qrsim-explanation-content">
+
+                            <span id="qrsim-explanation-category">
+                                SYSTEM INITIALIZATION
+                            </span>
+
+                            <h3 id="qrsim-explanation-title">
+                                Waiting for Inspection
+                            </h3>
+
+                            <p id="qrsim-explanation-text">
+                                Start a simulation to understand how QR
+                                code inspection works, step by step.
+                            </p>
+
+                            <div class="qrsim-explanation-detail"
+                                id="qrsim-explanation-detail">
+                                Each stage will display its intermediate
+                                output and explain its purpose.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ANALYSIS RESULT -->
+                <section class="qrsim-results">
+
+                    <div class="qrsim-section-heading">
+                        <div>
+                            <span class="qrsim-index">04 // ANALYSIS OUTPUT</span>
+                            <h2>SECURITY <span>ASSESSMENT</span></h2>
+                        </div>
+
+                        <span class="qrsim-result-status"
+                            id="qrsim-result-status">
+                            PENDING
+                        </span>
+                    </div>
+
+
+                    <div class="qrsim-result-grid">
+
+                        <!-- RISK SCORE -->
+                        <div class="qrsim-risk-card">
+
+                            <span>HEURISTIC RISK SCORE</span>
+
+                            <div class="qrsim-risk-gauge">
+
+                                <strong id="qrsim-risk-score">--</strong>
+
+                                <small>/100</small>
+
+                            </div>
+
+                            <div class="qrsim-risk-track">
+                                <div id="qrsim-risk-fill"></div>
+                            </div>
+
+                            <strong class="qrsim-risk-label"
+                                    id="qrsim-risk-label">
+                                NOT ANALYZED
+                            </strong>
+
+                            <p>
+                                Higher scores indicate more suspicious
+                                characteristics.
+                            </p>
+
+                        </div>
+
+
+                        <!-- FINDINGS -->
+                        <div class="qrsim-findings-card">
+
+                            <div class="qrsim-card-heading">
+                                <span>DETECTION FINDINGS</span>
+                                <span id="qrsim-finding-count">0 FOUND</span>
+                            </div>
+
+                            <div id="qrsim-findings">
+
+                                <p class="qrsim-empty">
+                                    No analysis has been performed.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DOMAIN INFORMATION -->
+                    <div class="qrsim-domain-card">
+
+                        <div class="qrsim-card-heading">
+                            <span>URL / DOMAIN INFORMATION</span>
+                            <span>EXTRACTED METADATA</span>
+                        </div>
+
+                        <div class="qrsim-domain-grid">
+
+                            <div>
+                                <span>PROTOCOL</span>
+                                <strong id="qrsim-protocol">--</strong>
+                            </div>
+
+                            <div>
+                                <span>HOSTNAME</span>
+                                <strong id="qrsim-hostname">--</strong>
+                            </div>
+
+                            <div>
+                                <span>DOMAIN</span>
+                                <strong id="qrsim-domain">--</strong>
+                            </div>
+
+                            <div>
+                                <span>CONTENT TYPE</span>
+                                <strong id="qrsim-content-type">--</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FINAL RECOMMENDATION -->
+                    <div class="qrsim-recommendation"
+                        id="qrsim-recommendation">
+
+                        <span>FINAL SECURITY RECOMMENDATION</span>
+
+                        <p>
+                            Run an inspection to generate a security
+                            recommendation.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- IMPORTANT SECURITY NOTE -->
+                <section class="qrsim-security-note">
+
+                    <span>!</span>
+
+                    <div>
+                        <strong>IMPORTANT SECURITY NOTICE</strong>
+
+                        <p>
+                            QR Inspector uses heuristic analysis to identify
+                            suspicious patterns. It does not verify website
+                            ownership, scan website contents, or query live
+                            threat-intelligence databases. Never open an
+                            unknown URL simply because its risk score is low.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="qrsim-footer">
+
+                    <span>CIPHER OS // QR SECURITY MODULE</span>
+
+                    <span>EDUCATIONAL SIMULATION ENVIRONMENT</span>
+
+                    <span>BUILD 1.0.0</span>
+
+                </footer>
+
+            </main>
+
+        </section>
+
+
+
+
+
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>  
+ 
+    
+    <!-- =====================================================
+        QR INSPECTOR — SIMULATION JAVASCRIPT
+        
+        Load order is important:
+        Each module depends on the modules above it.
+    ====================================================== -->
+
+    <!-- QR image decoding library -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+    <!-- QR Inspector modules -->
+    <script src="../../js/qr-inspector/qr-decoder.js"></script>
+
+    <!-- Stage 1: QR decoding -->
+    <script src="../../js/qr-inspector/qr-decoder.js"></script>
+
+    <!-- Stage 2: Content classification -->
+    <script src="../../js/qr-inspector/content-classifier.js"></script>
+
+    <!-- Stage 3: URL parsing -->
+    <script src="../../js/qr-inspector/url-parser.js"></script>
+
+    <!-- Stage 4: URL normalization -->
+    <script src="../../js/qr-inspector/url-normalizer.js"></script>
+
+    <!-- Stage 5: Suspicious indicator detection -->
+    <script src="../../js/qr-inspector/threat-detector.js"></script>
+
+    <!-- Stage 6: Risk calculation -->
+    <script src="../../js/qr-inspector/risk-engine.js"></script>
+
+    <!-- Stage 7: Main simulation engine -->
+    <script src="../../js/qr-inspector/qr-simulation.js"></script>
+
+    <!-- Stage 8: User interface and controls -->
+    <script src="../../js/qr-inspector/qr-ui.js"></script>
+
+
+</body>
+</html>

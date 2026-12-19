@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/qr-inspector.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        
+    <section id="desktop-workspace" class="desktop-workspace">
+
+        <!-- =====================================================
+            QR INSPECTOR — APPLICATION LANDING INTERFACE
+            Page: 14
+            Purpose: Introduce the QR security inspection system
+        ====================================================== -->
+
+        <div class="qr-index-shell">
+
+            <!-- Background decorative elements -->
+            <div class="qr-index-grid" aria-hidden="true"></div>
+            <div class="qr-index-glow" aria-hidden="true"></div>
+
+            <!-- =================================================
+                PAGE HEADER
+            ================================================== -->
+
+            <header class="qr-page-header">
+
+                <div class="qr-breadcrumb">
+                    <span>CIPHER OS</span>
+                    <span class="qr-breadcrumb-separator">/</span>
+                    <span>APPLICATIONS</span>
+                    <span class="qr-breadcrumb-separator">/</span>
+                    <span class="active">QR INSPECTOR</span>
+                </div>
+
+                <div class="qr-header-status">
+                    <span class="qr-status-dot"></span>
+                    INSPECTION MODULE AVAILABLE
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                MAIN INTRODUCTION
+            ================================================== -->
+
+            <section class="qr-hero">
+
+                <div class="qr-hero-content">
+
+                    <div class="qr-module-label">
+                        <span class="qr-label-line"></span>
+                        SECURITY APPLICATION // MODULE 05
+                    </div>
+
+                    <h1>
+                        QR CODE
+                        <span>INSPECTOR</span>
+                    </h1>
+
+                    <p class="qr-hero-description">
+                        Decode. Examine. Investigate.
+
+                        Analyze QR code contents, inspect embedded URLs,
+                        identify suspicious indicators, and understand
+                        the potential security risks hidden behind
+                        seemingly harmless QR codes.
+                    </p>
+
+                    <div class="qr-hero-tags">
+                        <span>QR DECODING</span>
+                        <span>URL ANALYSIS</span>
+                        <span>THREAT DETECTION</span>
+                    </div>
+
+                    <div class="qr-hero-reference">
+                        <span class="reference-icon">[ QR ]</span>
+                        <span>UNTRUSTED INPUT DETECTION SYSTEM</span>
+                    </div>
+
+                </div>
+
+
+                <!-- QR visual illustration -->
+
+                <div class="qr-hero-visual">
+
+                    <div class="qr-visual-orbit orbit-outer"></div>
+                    <div class="qr-visual-orbit orbit-inner"></div>
+
+                    <div class="qr-visual-crosshair crosshair-horizontal"></div>
+                    <div class="qr-visual-crosshair crosshair-vertical"></div>
+
+                    <div class="qr-visual-frame">
+
+                        <div class="qr-corner corner-top-left"></div>
+                        <div class="qr-corner corner-top-right"></div>
+                        <div class="qr-corner corner-bottom-left"></div>
+                        <div class="qr-corner corner-bottom-right"></div>
+
+                        <!-- Decorative QR matrix -->
+                        <div class="qr-matrix" aria-hidden="true">
+
+                            <div class="qr-finder finder-one">
+                                <span></span>
+                            </div>
+
+                            <div class="qr-finder finder-two">
+                                <span></span>
+                            </div>
+
+                            <div class="qr-finder finder-three">
+                                <span></span>
+                            </div>
+
+                            <div class="qr-matrix-pattern">
+                                <i></i><i></i><i></i><i></i><i></i>
+                                <i></i><i></i><i></i><i></i><i></i>
+                                <i></i><i></i><i></i><i></i><i></i>
+                                <i></i><i></i><i></i><i></i><i></i>
+                                <i></i><i></i><i></i><i></i><i></i>
+                            </div>
+
+                        </div>
+
+                        <div class="qr-scan-beam"></div>
+
+                    </div>
+
+                    <div class="qr-visual-caption">
+                        <span class="qr-caption-dot"></span>
+                        SCANNING INTERFACE // STANDBY
+                    </div>
+
+                    <div class="qr-coordinate coordinate-top">
+                        X: 024.08 // Y: 119.42
+                    </div>
+
+                    <div class="qr-coordinate coordinate-bottom">
+                        CIPHER SECURITY DIVISION
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                SYSTEM CAPABILITIES
+            ================================================== -->
+
+            <section class="qr-capabilities">
+
+                <div class="qr-section-heading">
+
+                    <div>
+                        <span class="qr-section-index">01 // SYSTEM CAPABILITIES</span>
+                        <h2>WHAT CAN IT <span>INSPECT?</span></h2>
+                    </div>
+
+                    <p>
+                        Multiple inspection layers designed to examine
+                        QR-encoded content and expose suspicious patterns.
+                    </p>
+
+                </div>
+
+
+                <div class="qr-capability-grid">
+
+                    <!-- Capability 1 -->
+
+                    <article class="qr-capability">
+
+                        <div class="qr-capability-number">01</div>
+
+                        <div class="qr-capability-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <rect x="14" y="3" width="7" height="7"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <rect x="3" y="14" width="7" height="7"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <path d="M14 14h3v3h-3z M19 14v7h-5"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                            </svg>
+                        </div>
+
+                        <h3>QR DECODING</h3>
+
+                        <p>
+                            Extract encoded information from QR code
+                            images and identify their content type.
+                        </p>
+
+                        <span class="qr-capability-status">
+                            CORE FUNCTION
+                        </span>
+
+                    </article>
+
+
+                    <!-- Capability 2 -->
+
+                    <article class="qr-capability">
+
+                        <div class="qr-capability-number">02</div>
+
+                        <div class="qr-capability-icon magenta">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10" cy="10" r="6"
+                                        fill="none" stroke="currentColor"
+                                        stroke-width="1.5"/>
+                                <path d="m14.5 14.5 5 5 M7 10h6 M10 7v6"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                            </svg>
+                        </div>
+
+                        <h3>URL INSPECTION</h3>
+
+                        <p>
+                            Examine embedded URLs, hostnames, protocols,
+                            redirects, and suspicious URL structures.
+                        </p>
+
+                        <span class="qr-capability-status">
+                            CONTENT ANALYSIS
+                        </span>
+
+                    </article>
+
+
+                    <!-- Capability 3 -->
+
+                    <article class="qr-capability">
+
+                        <div class="qr-capability-number">03</div>
+
+                        <div class="qr-capability-icon amber">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3 22 20H2L12 3Z"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <path d="M12 9v5 M12 17v.1"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.8"/>
+                            </svg>
+                        </div>
+
+                        <h3>THREAT DETECTION</h3>
+
+                        <p>
+                            Identify potentially malicious indicators,
+                            including IP-based URLs and lookalike domains.
+                        </p>
+
+                        <span class="qr-capability-status">
+                            SECURITY ANALYSIS
+                        </span>
+
+                    </article>
+
+
+                    <!-- Capability 4 -->
+
+                    <article class="qr-capability">
+
+                        <div class="qr-capability-number">04</div>
+
+                        <div class="qr-capability-icon green">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 19V5 M4 19h17"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <path d="m7 15 4-4 3 2 6-7"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                            </svg>
+                        </div>
+
+                        <h3>RISK ASSESSMENT</h3>
+
+                        <p>
+                            Evaluate detected indicators and produce
+                            an explainable heuristic risk classification.
+                        </p>
+
+                        <span class="qr-capability-status">
+                            RISK EVALUATION
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                APPLICATION MODES
+            ================================================== -->
+
+            <section class="qr-modes">
+
+                <div class="qr-section-heading">
+
+                    <div>
+                        <span class="qr-section-index">02 // SELECT OPERATION MODE</span>
+                        <h2>CHOOSE YOUR <span>WORKSPACE</span></h2>
+                    </div>
+
+                    <p>
+                        Learn the inspection process or perform
+                        an independent QR security analysis.
+                    </p>
+
+                </div>
+
+
+                <div class="qr-mode-grid">
+
+                    <!-- =========================================
+                        MODE A — HOW IT WORKS
+                    ========================================== -->
+
+                    <article class="qr-mode-panel simulation-mode">
+
+                        <div class="qr-mode-topline">
+                            <span>MODE 01</span>
+                            <span class="mode-indicator cyan-indicator"></span>
+                        </div>
+
+                        <div class="qr-mode-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 4h16v16H4z"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.4"/>
+                                <path d="m9 8 7 4-7 4V8Z"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.4"/>
+                            </svg>
+                        </div>
+
+                        <span class="qr-mode-category">
+                            INTERACTIVE EDUCATION
+                        </span>
+
+                        <h3>HOW IT WORKS</h3>
+
+                        <p class="qr-mode-description">
+                            Explore the internal working of the QR
+                            inspection system through an interactive,
+                            step-by-step simulation.
+                        </p>
+
+                        <ul class="qr-mode-features">
+
+                            <li>
+                                <span>01</span>
+                                QR decoding visualization
+                            </li>
+
+                            <li>
+                                <span>02</span>
+                                Content extraction process
+                            </li>
+
+                            <li>
+                                <span>03</span>
+                                URL and domain examination
+                            </li>
+
+                            <li>
+                                <span>04</span>
+                                Threat detection and risk analysis
+                            </li>
+
+                            <li>
+                                <span>05</span>
+                                Security report generation
+                            </li>
+
+                        </ul>
+
+                        <a href="simulation.html"
+                        class="qr-mode-button cyan-button">
+
+                            <span>LAUNCH SIMULATION</span>
+
+                            <span class="qr-button-arrow">→</span>
+
+                        </a>
+
+                        <div class="qr-mode-footer">
+                            <span>LEARN THE ALGORITHM</span>
+                            <span>SIMULATION ENVIRONMENT</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- =========================================
+                        MODE B — TRY IT YOURSELF
+                    ========================================== -->
+
+                    <article class="qr-mode-panel application-mode">
+
+                        <div class="qr-mode-topline">
+                            <span>MODE 02</span>
+                            <span class="mode-indicator magenta-indicator"></span>
+                        </div>
+
+                        <div class="qr-mode-icon magenta">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 4h16v16H4z"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.4"/>
+                                <path d="M8 8h3v3H8z M14 8h2v2h-2z
+                                        M8 14h3v3H8z M14 14h3v3h-3z"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="1.4"/>
+                            </svg>
+                        </div>
+
+                        <span class="qr-mode-category magenta-text">
+                            PRACTICAL APPLICATION
+                        </span>
+
+                        <h3>TRY IT YOURSELF</h3>
+
+                        <p class="qr-mode-description">
+                            Upload your own QR code, decode its contents,
+                            inspect embedded URLs, and generate a
+                            security analysis report.
+                        </p>
+
+                        <ul class="qr-mode-features">
+
+                            <li>
+                                <span>01</span>
+                                Upload or drag and drop QR images
+                            </li>
+
+                            <li>
+                                <span>02</span>
+                                Decode and extract encoded content
+                            </li>
+
+                            <li>
+                                <span>03</span>
+                                Inspect URLs and hostnames
+                            </li>
+
+                            <li>
+                                <span>04</span>
+                                Identify suspicious indicators
+                            </li>
+
+                            <li>
+                                <span>05</span>
+                                Generate downloadable reports
+                            </li>
+
+                        </ul>
+
+                        <a href="application.html"
+                        class="qr-mode-button magenta-button">
+
+                            <span>OPEN QR INSPECTOR</span>
+
+                            <span class="qr-button-arrow">→</span>
+
+                        </a>
+
+                        <div class="qr-mode-footer">
+                            <span>ANALYZE YOUR QR CODE</span>
+                            <span>INSPECTION ENVIRONMENT</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                SECURITY NOTICE
+            ================================================== -->
+
+            <section class="qr-security-notice">
+
+                <div class="qr-notice-symbol">!</div>
+
+                <div class="qr-notice-content">
+
+                    <span>SECURITY NOTICE // IMPORTANT</span>
+
+                    <p>
+                        QR codes can contain malicious URLs and
+                        misleading content. CIPHER OS analyzes
+                        suspicious indicators using heuristic checks.
+                        It does not guarantee that a QR code or URL
+                        is safe. Never open an untrusted URL automatically.
+                    </p>
+
+                </div>
+
+                <div class="qr-notice-classification">
+                    <span>ANALYSIS TYPE</span>
+                    <strong>HEURISTIC</strong>
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                PAGE FOOTER
+            ================================================== -->
+
+            <footer class="qr-page-footer">
+
+                <span>CIPHER OS // QR INSPECTOR</span>
+
+                <span>
+                    MODULE 05
+                    <span class="qr-footer-separator">|</span>
+                    SECURITY OPERATIONS
+                </span>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    <!-- =====================================================
+         Which JavaScripts file to put here from CIPHER-OS/js/qr-inspector
+    ====================================================== -->
+</body>
+</html>

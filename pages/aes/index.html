@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/aes.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+
+        <!-- =====================================================
+            AES ENCRYPTION — APPLICATION WORKSPACE
+            Page 11: AES Encryption Index
+
+            Purpose:
+            Introduces AES and provides access to:
+            1. AES educational simulation.
+            2. AES practical file encryption application.
+        ====================================================== -->
+
+        <section id="desktop-workspace" class="desktop-workspace aes-workspace">
+
+            <div class="aes-interface">
+
+                <!-- =================================================
+                    AES APPLICATION HEADER
+                ================================================== -->
+
+                <header class="aes-topbar">
+
+                    <div class="aes-topbar-left">
+
+                        <div class="aes-app-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="11"
+                                    rx="1.5" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <path d="M8 10V7a4 4 0 1 1 8 0v3"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <circle cx="12" cy="15" r="1.3"
+                                        fill="currentColor"/>
+                                <path d="M12 16.5V18"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"/>
+                            </svg>
+                        </div>
+
+                        <div class="aes-brand-info">
+                            <span class="aes-brand-name">
+                                AES <span>ENCRYPTION</span>
+                            </span>
+
+                            <span class="aes-brand-subtitle">
+                                ADVANCED ENCRYPTION STANDARD
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="aes-topbar-right">
+
+                        <span class="aes-system-indicator">
+                            <span class="aes-status-dot"></span>
+                            SYSTEM READY
+                        </span>
+
+                        <span class="aes-topbar-divider"></span>
+
+                        <span class="aes-version">
+                            MODULE 04 / 05
+                        </span>
+
+                    </div>
+
+                </header>
+
+
+                <!-- =================================================
+                    MAIN AES CONTENT
+                ================================================== -->
+
+                <main class="aes-main-content">
+
+                    <!-- =============================================
+                        INTRODUCTION / ALGORITHM IDENTITY
+                    ============================================== -->
+
+                    <section class="aes-intro">
+
+                        <div class="aes-intro-content">
+
+                            <div class="aes-eyebrow">
+                                <span class="aes-eyebrow-line"></span>
+                                CRYPTOGRAPHIC SECURITY MODULE
+                                <span class="aes-eyebrow-code">AES-001</span>
+                            </div>
+
+                            <h1>
+                                ADVANCED
+                                <span>ENCRYPTION</span>
+                                STANDARD
+                            </h1>
+
+                            <p class="aes-intro-description">
+                                Explore the architecture of one of the
+                                world's most widely adopted symmetric
+                                encryption standards. Understand its
+                                internal transformations and experiment
+                                with real file encryption.
+                            </p>
+
+                            <div class="aes-intro-tags">
+
+                                <span>SYMMETRIC CRYPTOGRAPHY</span>
+                                <span>BLOCK CIPHER</span>
+                                <span>FIPS 197</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- AES decorative technical visualization -->
+
+                        <div class="aes-visual">
+
+                            <div class="aes-visual-orbit orbit-one"></div>
+                            <div class="aes-visual-orbit orbit-two"></div>
+
+                            <div class="aes-visual-core">
+
+                                <div class="aes-core-top">
+                                    ENCRYPTION ENGINE
+                                </div>
+
+                                <div class="aes-core-symbol">
+                                    AES
+                                </div>
+
+                                <div class="aes-core-bottom">
+                                    <span></span>
+                                    256-BIT KEY
+                                </div>
+
+                            </div>
+
+                            <span class="aes-visual-coordinate coordinate-one">
+                                0x4F2A
+                            </span>
+
+                            <span class="aes-visual-coordinate coordinate-two">
+                                128-BIT BLOCK
+                            </span>
+
+                            <span class="aes-visual-coordinate coordinate-three">
+                                SECURE CHANNEL
+                            </span>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        ALGORITHM SPECIFICATIONS
+                    ============================================== -->
+
+                    <section class="aes-specifications">
+
+                        <div class="aes-section-heading">
+
+                            <div>
+                                <span class="aes-section-index">01 //</span>
+                                <h2>ALGORITHM SPECIFICATIONS</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                TECHNICAL OVERVIEW
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-spec-grid">
+
+                            <article class="aes-spec-item">
+
+                                <span class="aes-spec-label">
+                                    BLOCK SIZE
+                                </span>
+
+                                <strong>128<span> BIT</span></strong>
+
+                                <span class="aes-spec-detail">
+                                    Fixed block length
+                                </span>
+
+                            </article>
+
+
+                            <article class="aes-spec-item">
+
+                                <span class="aes-spec-label">
+                                    KEY LENGTHS
+                                </span>
+
+                                <strong>128 / 192 / 256</strong>
+
+                                <span class="aes-spec-detail">
+                                    Supported key sizes in bits
+                                </span>
+
+                            </article>
+
+
+                            <article class="aes-spec-item">
+
+                                <span class="aes-spec-label">
+                                    ENCRYPTION ROUNDS
+                                </span>
+
+                                <strong>10 / 12 / 14</strong>
+
+                                <span class="aes-spec-detail">
+                                    Based on selected key length
+                                </span>
+
+                            </article>
+
+
+                            <article class="aes-spec-item">
+
+                                <span class="aes-spec-label">
+                                    CIPHER TYPE
+                                </span>
+
+                                <strong>SYMMETRIC</strong>
+
+                                <span class="aes-spec-detail">
+                                    Same secret key for both operations
+                                </span>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        APPLICATION MODES
+                    ============================================== -->
+
+                    <section class="aes-modes">
+
+                        <div class="aes-section-heading">
+
+                            <div>
+                                <span class="aes-section-index">02 //</span>
+                                <h2>SELECT OPERATION MODE</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                CHOOSE YOUR WORKSPACE
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-mode-grid">
+
+                            <!-- HOW IT WORKS -->
+
+                            <article class="aes-mode-panel aes-simulation-panel">
+
+                                <div class="aes-mode-header">
+
+                                    <span class="aes-mode-number">
+                                        MODE_01
+                                    </span>
+
+                                    <span class="aes-mode-status">
+                                        EDUCATIONAL
+                                    </span>
+
+                                </div>
+
+
+                                <div class="aes-mode-illustration">
+
+                                    <div class="aes-state-matrix">
+
+                                        <span>2F</span>
+                                        <span>6A</span>
+                                        <span>91</span>
+                                        <span>BC</span>
+
+                                        <span>17</span>
+                                        <span>D4</span>
+                                        <span>3E</span>
+                                        <span>82</span>
+
+                                        <span>A5</span>
+                                        <span>09</span>
+                                        <span>EF</span>
+                                        <span>41</span>
+
+                                        <span>73</span>
+                                        <span>C8</span>
+                                        <span>20</span>
+                                        <span>5D</span>
+
+                                    </div>
+
+                                    <div class="aes-matrix-arrow">
+                                        <span>→</span>
+                                    </div>
+
+                                    <div class="aes-transformed-matrix">
+
+                                        <span>8B</span>
+                                        <span>31</span>
+                                        <span>CA</span>
+                                        <span>04</span>
+
+                                        <span>F2</span>
+                                        <span>76</span>
+                                        <span>19</span>
+                                        <span>AD</span>
+
+                                        <span>40</span>
+                                        <span>E3</span>
+                                        <span>57</span>
+                                        <span>92</span>
+
+                                        <span>1C</span>
+                                        <span>B5</span>
+                                        <span>6E</span>
+                                        <span>D8</span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="aes-mode-content">
+
+                                    <span class="aes-mode-category">
+                                        INTERACTIVE SIMULATION
+                                    </span>
+
+                                    <h3>HOW IT WORKS</h3>
+
+                                    <p>
+                                        Discover how AES transforms plaintext
+                                        into ciphertext through its internal
+                                        cryptographic operations.
+                                    </p>
+
+                                    <ul class="aes-feature-list">
+
+                                        <li>
+                                            <span>01</span>
+                                            4 × 4 State Matrix
+                                        </li>
+
+                                        <li>
+                                            <span>02</span>
+                                            Key Expansion
+                                        </li>
+
+                                        <li>
+                                            <span>03</span>
+                                            SubBytes & ShiftRows
+                                        </li>
+
+                                        <li>
+                                            <span>04</span>
+                                            MixColumns & AddRoundKey
+                                        </li>
+
+                                    </ul>
+
+
+                                    <a href="simulation.html"
+                                    class="aes-action-button aes-simulation-button">
+
+                                        <span>LAUNCH SIMULATION</span>
+
+                                        <svg viewBox="0 0 24 24"
+                                            fill="none"
+                                            aria-hidden="true">
+                                            <path d="M5 12h14m-6-6 6 6-6 6"
+                                                stroke="currentColor"
+                                                stroke-width="1.7"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"/>
+                                        </svg>
+
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- TRY IT YOURSELF -->
+
+                            <article class="aes-mode-panel aes-application-panel">
+
+                                <div class="aes-mode-header">
+
+                                    <span class="aes-mode-number">
+                                        MODE_02
+                                    </span>
+
+                                    <span class="aes-mode-status">
+                                        PRACTICAL APPLICATION
+                                    </span>
+
+                                </div>
+
+
+                                <div class="aes-mode-illustration aes-file-visual">
+
+                                    <div class="aes-file-object">
+
+                                        <div class="aes-file-fold"></div>
+
+                                        <div class="aes-file-lines">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+
+                                        <span class="aes-file-extension">
+                                            FILE
+                                        </span>
+
+                                    </div>
+
+                                    <div class="aes-file-lock">
+
+                                        <svg viewBox="0 0 24 24"
+                                            fill="none"
+                                            aria-hidden="true">
+
+                                            <rect x="4" y="10" width="16"
+                                                height="11" rx="1.5"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"/>
+
+                                            <path d="M8 10V7a4 4 0 1 1 8 0v3"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"/>
+
+                                            <circle cx="12" cy="15"
+                                                    r="1.2"
+                                                    fill="currentColor"/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <div class="aes-file-data">
+                                        <span>PLAINTEXT</span>
+                                        <span>ENCRYPTED</span>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="aes-mode-content">
+
+                                    <span class="aes-mode-category">
+                                        REAL CRYPTOGRAPHIC OPERATIONS
+                                    </span>
+
+                                    <h3>TRY IT YOURSELF</h3>
+
+                                    <p>
+                                        Encrypt and decrypt your own files
+                                        using AES-256-GCM with password-based
+                                        key derivation.
+                                    </p>
+
+                                    <ul class="aes-feature-list">
+
+                                        <li>
+                                            <span>01</span>
+                                            Upload Your Files
+                                        </li>
+
+                                        <li>
+                                            <span>02</span>
+                                            PBKDF2 Key Derivation
+                                        </li>
+
+                                        <li>
+                                            <span>03</span>
+                                            AES-256-GCM Encryption
+                                        </li>
+
+                                        <li>
+                                            <span>04</span>
+                                            Download Encrypted Files
+                                        </li>
+
+                                    </ul>
+
+
+                                    <a href="application.html"
+                                    class="aes-action-button aes-application-button">
+
+                                        <span>OPEN ENCRYPTION TOOL</span>
+
+                                        <svg viewBox="0 0 24 24"
+                                            fill="none"
+                                            aria-hidden="true">
+                                            <path d="M5 12h14m-6-6 6 6-6 6"
+                                                stroke="currentColor"
+                                                stroke-width="1.7"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"/>
+                                        </svg>
+
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        AES INTERNAL OPERATIONS
+                    ============================================== -->
+
+                    <section class="aes-operations">
+
+                        <div class="aes-section-heading">
+
+                            <div>
+                                <span class="aes-section-index">03 //</span>
+                                <h2>INTERNAL TRANSFORMATIONS</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                AES ENCRYPTION PIPELINE
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-operation-flow">
+
+                            <div class="aes-operation-step">
+                                <span>01</span>
+                                <strong>SUBBYTES</strong>
+                                <small>Non-linear substitution</small>
+                            </div>
+
+                            <span class="aes-flow-arrow">→</span>
+
+                            <div class="aes-operation-step">
+                                <span>02</span>
+                                <strong>SHIFTROWS</strong>
+                                <small>Row permutation</small>
+                            </div>
+
+                            <span class="aes-flow-arrow">→</span>
+
+                            <div class="aes-operation-step">
+                                <span>03</span>
+                                <strong>MIXCOLUMNS</strong>
+                                <small>Column transformation</small>
+                            </div>
+
+                            <span class="aes-flow-arrow">→</span>
+
+                            <div class="aes-operation-step">
+                                <span>04</span>
+                                <strong>ADDROUNDKEY</strong>
+                                <small>Round key addition</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="aes-operation-note">
+
+                            <span class="aes-note-symbol">i</span>
+
+                            <p>
+                                <strong>IMPORTANT:</strong>
+                                The final AES encryption round omits
+                                the MixColumns transformation.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        TECHNICAL INFORMATION
+                    ============================================== -->
+
+                    <section class="aes-system-info">
+
+                        <div class="aes-section-heading">
+
+                            <div>
+                                <span class="aes-section-index">04 //</span>
+                                <h2>SECURITY ENVIRONMENT</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                EXECUTION INFORMATION
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-info-grid">
+
+                            <div class="aes-info-item">
+
+                                <span class="aes-info-icon">01</span>
+
+                                <div>
+                                    <strong>WEB CRYPTO API</strong>
+
+                                    <p>
+                                        Browser-native cryptographic
+                                        operations for practical encryption.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="aes-info-item">
+
+                                <span class="aes-info-icon">02</span>
+
+                                <div>
+                                    <strong>PBKDF2</strong>
+
+                                    <p>
+                                        Password-based key derivation
+                                        using a fresh random salt.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="aes-info-item">
+
+                                <span class="aes-info-icon">03</span>
+
+                                <div>
+                                    <strong>GCM AUTHENTICATION</strong>
+
+                                    <p>
+                                        Authenticated encryption with
+                                        integrity verification.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="aes-info-item">
+
+                                <span class="aes-info-icon">04</span>
+
+                                <div>
+                                    <strong>LOCAL PROCESSING</strong>
+
+                                    <p>
+                                        File processing takes place
+                                        inside the user's browser.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        PAGE FOOTER
+                    ============================================== -->
+
+                    <footer class="aes-footer">
+
+                        <div class="aes-footer-brand">
+                            CIPHER<span> OS</span>
+                        </div>
+
+                        <p>
+                            ADVANCED ENCRYPTION STANDARD
+                            <span>//</span>
+                            CRYPTOGRAPHIC SECURITY MODULE
+                        </p>
+
+                        <span class="aes-footer-version">
+                            AES MODULE // BUILD 1.0.0
+                        </span>
+
+                    </footer>
+
+                </main>
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    <!-- =====================================================
+         Which JavaScripts file to put here from CIPHER-OS/js/qr-inspector
+    ====================================================== -->
+</body>
+</html>

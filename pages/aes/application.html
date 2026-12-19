@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="../../assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="../../assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/aes.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace" class="desktop-workspace aes-workspace">
+
+            <div class="aes-interface aes-application-interface">
+
+                <!-- =============================================
+                    APPLICATION HEADER
+                ============================================== -->
+
+                <header class="aes-topbar">
+
+                    <div class="aes-topbar-left">
+
+                        <div class="aes-app-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="11"
+                                    rx="1.5" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <path d="M8 10V7a4 4 0 1 1 8 0v3"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <circle cx="12" cy="15" r="1.3"
+                                        fill="currentColor"/>
+                                <path d="M12 16.5V18"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"/>
+                            </svg>
+                        </div>
+
+                        <div class="aes-brand-info">
+                            <span class="aes-brand-name">
+                                AES <span>ENCRYPTION</span>
+                            </span>
+
+                            <span class="aes-brand-subtitle">
+                                SECURE FILE ENCRYPTION APPLICATION
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="aes-topbar-right">
+
+                        <span class="aes-system-indicator">
+                            <span class="aes-status-dot"></span>
+                            CRYPTO ENGINE READY
+                        </span>
+
+                        <span class="aes-topbar-divider"></span>
+
+                        <span class="aes-version">
+                            AES-256-GCM / BUILD 1.0
+                        </span>
+
+                    </div>
+
+                </header>
+
+
+                <!-- =============================================
+                    MAIN APPLICATION CONTENT
+                ============================================== -->
+
+                <main class="aes-main-content aes-app-content">
+
+                    <!-- PAGE INTRODUCTION -->
+
+                    <section class="aes-app-hero">
+
+                        <div class="aes-eyebrow">
+                            <span class="aes-eyebrow-line"></span>
+                            CRYPTOGRAPHIC SECURITY MODULE
+                            <span class="aes-eyebrow-code">MODULE_13</span>
+                        </div>
+
+                        <h1>
+                            SECURE FILE
+                            <span>ENCRYPTION</span>
+                        </h1>
+
+                        <p>
+                            Protect your files using AES-256-GCM.
+                            Encrypt sensitive information with a password
+                            and recover your original files through
+                            authenticated decryption.
+                        </p>
+
+                        <div class="aes-app-tags">
+                            <span>AES-256-GCM</span>
+                            <span>PBKDF2 / SHA-256</span>
+                            <span>CLIENT-SIDE PROCESSING</span>
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        ENCRYPTION / DECRYPTION MODE SELECTOR
+                    ============================================== -->
+
+                    <section class="aes-operation-section">
+
+                        <div class="aes-section-heading">
+
+                            <div>
+                                <span class="aes-section-index">01 //</span>
+                                <h2>SELECT OPERATION</h2>
+                            </div>
+
+                            <span class="aes-section-description">
+                                CHOOSE CRYPTOGRAPHIC OPERATION
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-operation-selector">
+
+                            <button type="button"
+                                    class="aes-operation-card active"
+                                    id="aes-encrypt-mode"
+                                    data-mode="encrypt"
+                                    aria-pressed="true">
+
+                                <span class="aes-operation-icon">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <rect x="4" y="10" width="16" height="11"
+                                            rx="2" stroke="currentColor"
+                                            stroke-width="1.5"/>
+                                        <path d="M8 10V7a4 4 0 1 1 8 0v3"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"/>
+                                    </svg>
+                                </span>
+
+                                <span class="aes-operation-info">
+                                    <strong>ENCRYPT FILE</strong>
+                                    <small>
+                                        Convert original files into
+                                        protected encrypted packages.
+                                    </small>
+                                </span>
+
+                                <span class="aes-operation-arrow">→</span>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="aes-operation-card"
+                                    id="aes-decrypt-mode"
+                                    data-mode="decrypt"
+                                    aria-pressed="false">
+
+                                <span class="aes-operation-icon">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <rect x="4" y="10" width="16" height="11"
+                                            rx="2" stroke="currentColor"
+                                            stroke-width="1.5"/>
+                                        <path d="M8 10V7a4 4 0 1 1 8 0"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"/>
+                                        <path d="M12 14v3"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"/>
+                                    </svg>
+                                </span>
+
+                                <span class="aes-operation-info">
+                                    <strong>DECRYPT FILE</strong>
+                                    <small>
+                                        Restore an encrypted package
+                                        using its original password.
+                                    </small>
+                                </span>
+
+                                <span class="aes-operation-arrow">→</span>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        MAIN WORKING AREA
+                    ============================================== -->
+
+                    <section class="aes-workbench">
+
+                        <!-- LEFT: FILE AND PASSWORD INPUT -->
+
+                        <div class="aes-workbench-main">
+
+                            <!-- FILE UPLOAD -->
+
+                            <div class="aes-panel">
+
+                                <div class="aes-panel-heading">
+
+                                    <div>
+                                        <span class="aes-panel-index">02.01</span>
+                                        <h3 id="aes-file-heading">
+                                            SELECT SOURCE FILE
+                                        </h3>
+                                    </div>
+
+                                    <span class="aes-panel-status">
+                                        REQUIRED
+                                    </span>
+
+                                </div>
+
+
+                                <div class="aes-file-dropzone"
+                                    id="aes-file-dropzone"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Choose a file">
+
+                                    <input type="file"
+                                        id="aes-file-input"
+                                        hidden>
+
+                                    <div class="aes-upload-icon">
+
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 16V4m0 0L7 9m5-5 5 5"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"/>
+                                            <path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"
+                                                stroke="currentColor"
+                                                stroke-width="1.6"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <h4>DROP YOUR FILE HERE</h4>
+
+                                    <p>
+                                        or click to browse your device
+                                    </p>
+
+                                    <span class="aes-upload-limit">
+                                        MAXIMUM FILE SIZE: 50 MB
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Selected File Information -->
+
+                                <div class="aes-selected-file"
+                                    id="aes-selected-file"
+                                    hidden>
+
+                                    <div class="aes-file-symbol">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M6 2h8l5 5v15H6z"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"/>
+                                            <path d="M14 2v6h5"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"/>
+                                        </svg>
+                                    </div>
+
+                                    <div class="aes-file-details">
+
+                                        <strong id="aes-file-name">
+                                            filename.ext
+                                        </strong>
+
+                                        <span id="aes-file-size">
+                                            0 KB
+                                        </span>
+
+                                    </div>
+
+                                    <button type="button"
+                                            class="aes-remove-file"
+                                            id="aes-remove-file"
+                                            aria-label="Remove selected file">
+                                        ×
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PASSWORD INPUT -->
+
+                            <div class="aes-panel">
+
+                                <div class="aes-panel-heading">
+
+                                    <div>
+                                        <span class="aes-panel-index">02.02</span>
+                                        <h3>CRYPTOGRAPHIC PASSWORD</h3>
+                                    </div>
+
+                                    <span class="aes-panel-status">
+                                        REQUIRED
+                                    </span>
+
+                                </div>
+
+
+                                <div class="aes-password-field">
+
+                                    <label for="aes-password">
+                                        ENCRYPTION PASSWORD
+                                    </label>
+
+                                    <div class="aes-password-wrapper">
+
+                                        <input type="password"
+                                            id="aes-password"
+                                            placeholder="Enter a strong password"
+                                            autocomplete="new-password"
+                                            minlength="12"
+                                            maxlength="128">
+
+                                        <button type="button"
+                                                id="aes-toggle-password"
+                                                aria-label="Show password">
+                                            SHOW
+                                        </button>
+
+                                    </div>
+
+                                    <div class="aes-password-strength">
+
+                                        <div class="aes-strength-track">
+                                            <span id="aes-strength-fill"></span>
+                                        </div>
+
+                                        <span id="aes-strength-label">
+                                            PASSWORD STRENGTH: NOT SET
+                                        </span>
+
+                                    </div>
+
+                                    <p class="aes-field-hint">
+                                        Use at least 12 characters. A combination
+                                        of uppercase, lowercase, numbers and
+                                        symbols is recommended.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="aes-password-field aes-confirm-field"
+                                    id="aes-confirm-group">
+
+                                    <label for="aes-confirm-password">
+                                        CONFIRM PASSWORD
+                                    </label>
+
+                                    <input type="password"
+                                        id="aes-confirm-password"
+                                        placeholder="Re-enter your password"
+                                        autocomplete="new-password">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ENCRYPTION PARAMETERS -->
+
+                            <div class="aes-panel aes-parameters-panel">
+
+                                <div class="aes-panel-heading">
+
+                                    <div>
+                                        <span class="aes-panel-index">02.03</span>
+                                        <h3>ENCRYPTION PARAMETERS</h3>
+                                    </div>
+
+                                    <span class="aes-panel-status">
+                                        SYSTEM CONFIGURED
+                                    </span>
+
+                                </div>
+
+
+                                <div class="aes-parameter-grid">
+
+                                    <div class="aes-parameter">
+
+                                        <span>ALGORITHM</span>
+                                        <strong>AES-256-GCM</strong>
+
+                                    </div>
+
+                                    <div class="aes-parameter">
+
+                                        <span>KEY LENGTH</span>
+                                        <strong>256 BITS</strong>
+
+                                    </div>
+
+                                    <div class="aes-parameter">
+
+                                        <span>KEY DERIVATION</span>
+                                        <strong>PBKDF2</strong>
+
+                                    </div>
+
+                                    <div class="aes-parameter">
+
+                                        <span>HASH FUNCTION</span>
+                                        <strong>SHA-256</strong>
+
+                                    </div>
+
+                                    <div class="aes-parameter">
+
+                                        <span>ITERATIONS</span>
+                                        <strong>600,000</strong>
+
+                                    </div>
+
+                                    <div class="aes-parameter">
+
+                                        <span>AUTHENTICATION</span>
+                                        <strong>GCM / 128-BIT TAG</strong>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="aes-parameter-note">
+                                    Salt and initialization vector are generated
+                                    randomly for every encryption operation.
+                                </p>
+
+                            </div>
+
+
+                            <!-- EXECUTION BUTTON -->
+
+                            <div class="aes-execution-panel">
+
+                                <button type="button"
+                                        class="aes-execute-button"
+                                        id="aes-execute">
+
+                                    <span class="aes-execute-icon">◆</span>
+
+                                    <span id="aes-execute-label">
+                                        ENCRYPT FILE
+                                    </span>
+
+                                    <span class="aes-execute-arrow">→</span>
+
+                                </button>
+
+                                <p>
+                                    Processing happens locally in your browser.
+                                    Your file and password are not uploaded
+                                    to a server.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RIGHT: SECURITY INFORMATION -->
+
+                        <aside class="aes-workbench-sidebar">
+
+                            <!-- SECURITY STATUS -->
+
+                            <div class="aes-sidebar-card">
+
+                                <div class="aes-sidebar-heading">
+                                    <span class="aes-sidebar-indicator"></span>
+                                    SECURITY STATUS
+                                </div>
+
+                                <div class="aes-security-visual">
+
+                                    <div class="aes-security-ring">
+                                        <div class="aes-security-inner">
+                                            <span>256</span>
+                                            <small>BIT</small>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <h4>STRONG ENCRYPTION</h4>
+
+                                <p>
+                                    AES-256-GCM provides confidentiality
+                                    and authentication for encrypted data.
+                                </p>
+
+                            </div>
+
+
+                            <!-- PROCESS INFORMATION -->
+
+                            <div class="aes-sidebar-card">
+
+                                <div class="aes-sidebar-heading">
+                                    PROCESS OVERVIEW
+                                </div>
+
+                                <div class="aes-process-list">
+
+                                    <div class="aes-process-item">
+                                        <span>01</span>
+                                        <div>
+                                            <strong>FILE INPUT</strong>
+                                            <small>Read binary file data</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="aes-process-item">
+                                        <span>02</span>
+                                        <div>
+                                            <strong>KEY DERIVATION</strong>
+                                            <small>PBKDF2 generates AES key</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="aes-process-item">
+                                        <span>03</span>
+                                        <div>
+                                            <strong>CRYPTOGRAPHY</strong>
+                                            <small>AES-256-GCM processing</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="aes-process-item">
+                                        <span>04</span>
+                                        <div>
+                                            <strong>FILE PACKAGING</strong>
+                                            <small>Generate .cipher package</small>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- IMPORTANT NOTICE -->
+
+                            <div class="aes-security-notice">
+
+                                <span>! SECURITY NOTICE</span>
+
+                                <p>
+                                    Keep your encryption password safe.
+                                    It cannot be recovered if lost.
+                                    The encrypted file alone is not enough
+                                    to restore your original data.
+                                </p>
+
+                            </div>
+
+                        </aside>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        PROCESSING STATUS
+                    ============================================== -->
+
+                    <section class="aes-processing-section"
+                            id="aes-processing-section"
+                            hidden>
+
+                        <div class="aes-section-heading">
+                            <div>
+                                <span class="aes-section-index">03 //</span>
+                                <h2>CRYPTOGRAPHIC PROCESSING</h2>
+                            </div>
+                            <span id="aes-processing-status">
+                                INITIALIZING
+                            </span>
+                        </div>
+
+                        <div class="aes-processing-card">
+
+                            <div class="aes-processing-top">
+                                <span id="aes-processing-message">
+                                    Preparing cryptographic operation...
+                                </span>
+
+                                <span id="aes-processing-percent">
+                                    0%
+                                </span>
+                            </div>
+
+                            <div class="aes-progress-track">
+                                <span id="aes-progress-fill"></span>
+                            </div>
+
+                            <div class="aes-processing-details">
+                                <span id="aes-processing-stage">
+                                    WAITING
+                                </span>
+                                <span id="aes-processing-time">
+                                    --
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =============================================
+                        RESULT SECTION
+                    ============================================== -->
+
+                    <section class="aes-result-section"
+                            id="aes-result-section"
+                            hidden>
+
+                        <div class="aes-section-heading">
+
+                            <div>
+                                <span class="aes-section-index">04 //</span>
+                                <h2>OPERATION RESULT</h2>
+                            </div>
+
+                            <span id="aes-result-status">
+                                COMPLETED
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-result-card">
+
+                            <div class="aes-result-icon" id="aes-result-icon">
+                                ✓
+                            </div>
+
+                            <div class="aes-result-information">
+
+                                <h3 id="aes-result-title">
+                                    OPERATION SUCCESSFUL
+                                </h3>
+
+                                <p id="aes-result-description">
+                                    Your cryptographic operation has completed.
+                                </p>
+
+                            </div>
+
+                            <div class="aes-result-file">
+
+                                <span>GENERATED FILE</span>
+
+                                <strong id="aes-result-filename">
+                                    output.cipher
+                                </strong>
+
+                                <small id="aes-result-size">
+                                    0 KB
+                                </small>
+
+                            </div>
+
+
+                            <button type="button"
+                                    id="aes-download-result"
+                                    class="aes-download-button">
+
+                                <span>↓</span>
+                                DOWNLOAD FILE
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <div class="aes-error-message"
+                        id="aes-error-message"
+                        role="alert"
+                        hidden>
+                    </div>
+
+
+                    <!-- =============================================
+                        FOOTER
+                    ============================================== -->
+
+                    <footer class="aes-app-footer">
+
+                        <span>CIPHER OS // AES SECURITY MODULE</span>
+
+                        <span>
+                            CLIENT-SIDE CRYPTOGRAPHY
+                            <span class="aes-footer-dot"></span>
+                            SYSTEM OPERATIONAL
+                        </span>
+
+                    </footer>
+
+                </main>
+
+            </div>
+
+        </section>
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    <!-- =====================================================
+        PAGE 13 — AES PRACTICAL APPLICATION
+
+        AES modules are ES modules.
+        Their dependencies are imported internally.
+
+        aes-ui.js imports:
+        - encryption.js
+        - decryption.js
+        - shared/file-handler.js
+        - shared/download.js
+        - shared/validation.js
+        - shared/error-handler.js
+
+        encryption.js imports:
+        - key-derivation.js
+        - file-packager.js
+
+        decryption.js imports:
+        - key-derivation.js
+        - file-packager.js
+    ====================================================== -->
+
+    <script type="module" src="../../js/aes/aes-ui.js"></script>
+    
+</body>
+</html>

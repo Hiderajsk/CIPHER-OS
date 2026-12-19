@@ -1,0 +1,3501 @@
+
+/* =========================================================
+   CIPHER OS — DIGITAL SIGNATURE
+   File: assets/css/digital-signature.css
+   Page: 08 — Digital Signature Index
+
+   Purpose:
+   Styles the Digital Signature application selection page.
+
+   Design:
+   - Dark cybersecurity workstation
+   - Cyan and magenta accents
+   - Technical workflow visualization
+   - Cryptographic application panels
+
+   IMPORTANT:
+   All selectors use the ds- prefix to prevent conflicts
+   with shared CIPHER OS components and other applications.
+========================================================= */
+
+
+/* =========================================================
+   01. WORKSPACE AND MAIN INTERFACE
+========================================================= */
+
+.ds-workspace {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 217, 255, 0.35) transparent;
+}
+
+.ds-workspace::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ds-workspace::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ds-workspace::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.3);
+}
+
+.ds-interface {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    padding: 25px clamp(20px, 3.5vw, 52px) 30px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    box-sizing: border-box;
+}
+
+.ds-interface *,
+.ds-interface *::before,
+.ds-interface *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. APPLICATION HEADER
+========================================================= */
+
+.ds-app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ds-heading-group {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+
+.ds-app-icon {
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-primary);
+
+    border: 1px solid var(--border-bright);
+    background: rgba(0, 217, 255, 0.045);
+
+    box-shadow: var(--glow-cyan);
+}
+
+.ds-app-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.ds-breadcrumb {
+    margin-bottom: 7px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.1px;
+}
+
+.ds-breadcrumb span {
+    padding: 0 5px;
+    color: var(--accent-primary);
+}
+
+.ds-app-header h1 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(19px, 2.2vw, 27px);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ds-app-header h1 span {
+    color: var(--accent-primary);
+    text-shadow: var(--glow-cyan);
+}
+
+.ds-subtitle {
+    margin-top: 6px;
+
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.ds-header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    padding: 9px 12px;
+
+    border: 1px solid rgba(82, 224, 160, 0.22);
+    background: rgba(82, 224, 160, 0.045);
+
+    color: var(--status-success);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.ds-status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--status-success);
+
+    box-shadow: 0 0 9px var(--status-success);
+
+    animation: pulse 2s infinite;
+}
+
+
+/* =========================================================
+   03. OVERVIEW SECTION
+========================================================= */
+
+.ds-overview {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
+    align-items: center;
+
+    min-height: 245px;
+    margin-top: 20px;
+
+    border: 1px solid var(--border-color);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(0, 217, 255, 0.045),
+            rgba(7, 13, 23, 0.78) 55%,
+            rgba(237, 75, 186, 0.035)
+        );
+
+    overflow: hidden;
+}
+
+.ds-overview-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+    padding: 28px 32px;
+}
+
+.ds-section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.ds-label-line {
+    width: 23px;
+    height: 1px;
+    background: var(--accent-primary);
+    box-shadow: 0 0 7px var(--accent-primary);
+}
+
+.ds-overview h2 {
+    margin-top: 20px;
+
+    font-family: var(--font-display);
+    font-size: clamp(23px, 3vw, 37px);
+    line-height: 1.35;
+    letter-spacing: 1px;
+}
+
+.ds-overview h2 span {
+    color: var(--accent-primary);
+    text-shadow: var(--glow-cyan);
+}
+
+.ds-overview-content > p {
+    max-width: 590px;
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ds-overview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.ds-overview-tags span {
+    padding: 6px 9px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 217, 255, 0.035);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   04. CRYPTOGRAPHIC VISUAL
+========================================================= */
+
+.ds-crypto-visual {
+    position: relative;
+
+    min-height: 220px;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+}
+
+.ds-visual-center {
+    position: relative;
+    z-index: 2;
+
+    width: 112px;
+    height: 112px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border-bright);
+    background: rgba(0, 217, 255, 0.045);
+
+    box-shadow:
+        0 0 30px rgba(0, 217, 255, 0.09),
+        inset 0 0 25px rgba(0, 217, 255, 0.04);
+}
+
+.ds-visual-center svg {
+    width: 85px;
+    height: 85px;
+}
+
+.ds-orbit {
+    position: absolute;
+
+    width: 175px;
+    height: 175px;
+
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 50%;
+}
+
+.ds-orbit-one {
+    border-style: dashed;
+    animation: rotate-ring 24s linear infinite;
+}
+
+.ds-orbit-two {
+    width: 220px;
+    height: 220px;
+
+    border-color: rgba(237, 75, 186, 0.14);
+    animation: rotate-ring-reverse 32s linear infinite;
+}
+
+.ds-visual-code {
+    position: absolute;
+    z-index: 3;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ds-code-top {
+    top: 17%;
+    right: 10%;
+    color: var(--accent-primary);
+}
+
+.ds-code-bottom {
+    bottom: 14%;
+    left: 8%;
+    color: var(--accent-magenta);
+}
+
+.ds-crosshair {
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    border: 1px solid var(--accent-primary);
+}
+
+.ds-crosshair-one {
+    top: 22%;
+    left: 15%;
+}
+
+.ds-crosshair-two {
+    right: 13%;
+    bottom: 23%;
+    border-color: var(--accent-magenta);
+}
+
+
+/* =========================================================
+   05. SECTION HEADINGS
+========================================================= */
+
+.ds-workflow-section,
+.ds-modes-section {
+    margin-top: 32px;
+}
+
+.ds-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.ds-section-heading h2 {
+    margin-top: 9px;
+
+    font-family: var(--font-display);
+    font-size: clamp(14px, 1.5vw, 17px);
+    letter-spacing: 1px;
+}
+
+.ds-step-counter {
+    padding: 6px 9px;
+
+    border: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   06. DIGITAL SIGNATURE WORKFLOW
+========================================================= */
+
+.ds-workflow {
+    display: flex;
+    align-items: stretch;
+
+    padding: 18px 12px;
+
+    border: 1px solid var(--border-color);
+
+    background: rgba(5, 12, 22, 0.77);
+}
+
+.ds-workflow-node {
+    position: relative;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    padding: 8px 5px;
+    text-align: center;
+}
+
+.ds-node-number {
+    margin-bottom: 13px;
+
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.ds-node-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid currentColor;
+    background: rgba(0, 217, 255, 0.035);
+}
+
+.ds-node-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.ds-cyan {
+    color: var(--accent-primary);
+}
+
+.ds-magenta {
+    color: var(--accent-magenta);
+}
+
+.ds-green {
+    color: var(--status-success);
+}
+
+.ds-workflow-node h3 {
+    margin-top: 13px;
+
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.6px;
+}
+
+.ds-workflow-node p {
+    max-width: 125px;
+
+    min-height: 35px;
+    margin-top: 7px;
+
+    color: var(--text-muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.ds-node-tag {
+    margin-top: 8px;
+
+    padding: 4px 6px;
+
+    border: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.7px;
+}
+
+
+/* Workflow connectors */
+
+.ds-flow-connector {
+    position: relative;
+
+    width: 35px;
+    min-width: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-flow-connector span {
+    width: 100%;
+    height: 1px;
+
+    background: rgba(0, 217, 255, 0.3);
+}
+
+.ds-flow-connector i {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-top: 1px solid var(--accent-primary);
+    border-right: 1px solid var(--accent-primary);
+
+    right: 0;
+
+    transform: rotate(45deg);
+}
+
+
+/* =========================================================
+   07. APPLICATION MODE PANELS
+========================================================= */
+
+.ds-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.ds-mode-panel {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 345px;
+
+    padding: 21px 23px 19px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(6, 13, 23, 0.9);
+
+    overflow: hidden;
+
+    transition:
+        border-color var(--transition-normal),
+        background var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.ds-mode-panel:hover {
+    transform: translateY(-3px);
+}
+
+.ds-simulation-panel:hover {
+    border-color: var(--border-magenta);
+    background: rgba(237, 75, 186, 0.035);
+}
+
+.ds-practical-panel:hover {
+    border-color: var(--border-bright);
+    background: rgba(0, 217, 255, 0.035);
+}
+
+.ds-mode-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ds-mode-index {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.ds-mode-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--accent-magenta);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ds-mode-status > span {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--accent-magenta);
+
+    box-shadow: var(--glow-magenta);
+}
+
+.ds-practical-status {
+    color: var(--accent-primary);
+}
+
+.ds-practical-status > span {
+    background: var(--accent-primary);
+    box-shadow: var(--glow-cyan);
+}
+
+.ds-mode-icon {
+    width: 49px;
+    height: 49px;
+
+    display: grid;
+    place-items: center;
+
+    margin-top: 23px;
+
+    border: 1px solid var(--border-magenta);
+    background: rgba(237, 75, 186, 0.045);
+
+    color: var(--accent-magenta);
+}
+
+.ds-mode-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.ds-practical-icon {
+    border-color: var(--border-bright);
+    background: rgba(0, 217, 255, 0.045);
+    color: var(--accent-primary);
+}
+
+.ds-mode-panel h3 {
+    margin-top: 18px;
+
+    font-family: var(--font-display);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.ds-mode-panel h3 span {
+    color: var(--accent-primary);
+}
+
+.ds-simulation-panel h3 span {
+    color: var(--accent-magenta);
+}
+
+.ds-mode-panel > p {
+    max-width: 440px;
+
+    margin-top: 9px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* Feature list */
+
+.ds-feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 15px;
+
+    margin-top: 19px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.ds-feature-list li {
+    position: relative;
+
+    padding-left: 14px;
+
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.ds-feature-list li::before {
+    content: "";
+
+    position: absolute;
+    top: 4px;
+    left: 0;
+
+    width: 5px;
+    height: 5px;
+
+    background: var(--accent-primary);
+}
+
+.ds-simulation-panel .ds-feature-list li::before {
+    background: var(--accent-magenta);
+}
+
+
+/* Launch buttons */
+
+.ds-launch-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 43px;
+
+    margin-top: auto;
+    padding: 11px 13px;
+
+    border: 1px solid var(--border-bright);
+    background: rgba(0, 217, 255, 0.055);
+
+    color: var(--accent-primary);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+
+    text-decoration: none;
+
+    transition:
+        background var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.ds-launch-button svg {
+    width: 19px;
+    height: 19px;
+
+    transition: transform var(--transition-fast);
+}
+
+.ds-launch-button:hover {
+    background: rgba(0, 217, 255, 0.12);
+    box-shadow: var(--glow-cyan);
+}
+
+.ds-launch-button:hover svg {
+    transform: translateX(4px);
+}
+
+.ds-launch-simulation {
+    border-color: var(--border-magenta);
+    background: rgba(237, 75, 186, 0.045);
+    color: var(--accent-magenta);
+}
+
+.ds-launch-simulation:hover {
+    border-color: var(--accent-magenta);
+    background: rgba(237, 75, 186, 0.1);
+    box-shadow: var(--glow-magenta);
+}
+
+.ds-panel-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 23px;
+    height: 23px;
+
+    border-top: 1px solid var(--accent-primary);
+    border-right: 1px solid var(--accent-primary);
+
+    opacity: 0.6;
+}
+
+.ds-simulation-panel .ds-panel-corner {
+    border-color: var(--accent-magenta);
+}
+
+
+/* =========================================================
+   08. CRYPTOGRAPHIC INFORMATION
+========================================================= */
+
+.ds-information-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 23px;
+}
+
+.ds-info-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    min-width: 0;
+    padding: 14px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(6, 13, 23, 0.8);
+}
+
+.ds-info-icon {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border-bright);
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.ds-info-purple {
+    border-color: var(--border-magenta);
+    color: var(--accent-magenta);
+}
+
+.ds-info-green {
+    border-color: rgba(82, 224, 160, 0.4);
+    color: var(--status-success);
+}
+
+.ds-info-block h3 {
+    margin-top: 2px;
+
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.ds-info-block p {
+    margin-top: 7px;
+
+    color: var(--text-muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.ds-info-indicator {
+    display: none;
+}
+
+
+/* =========================================================
+   09. SECURITY FOOTER
+========================================================= */
+
+.ds-security-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    margin-top: 20px;
+    padding: 15px 16px;
+
+    border-left: 2px solid var(--status-warning);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+
+    background: rgba(255, 189, 89, 0.025);
+}
+
+.ds-security-symbol {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    color: var(--status-warning);
+}
+
+.ds-security-symbol svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ds-security-footer > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.ds-security-footer h3 {
+    color: var(--status-warning);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.ds-security-footer p {
+    margin-top: 7px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.ds-security-version {
+    flex-shrink: 0;
+
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   10. RESPONSIVE DESIGN — TABLETS
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .ds-interface {
+        padding: 22px 22px 28px;
+    }
+
+    .ds-overview {
+        grid-template-columns: minmax(0, 1.4fr) minmax(180px, 0.7fr);
+    }
+
+    .ds-flow-connector {
+        width: 20px;
+    }
+
+    .ds-workflow {
+        padding: 15px 7px;
+    }
+
+    .ds-workflow-node {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .ds-workflow-node h3 {
+        font-size: 9px;
+    }
+
+    .ds-feature-list {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .ds-mode-panel {
+        min-height: 390px;
+    }
+
+}
+
+
+/* =========================================================
+   11. RESPONSIVE DESIGN — SMALL TABLETS
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .ds-app-header {
+        align-items: flex-start;
+    }
+
+    .ds-header-status {
+        font-size: 8px;
+        padding: 8px;
+    }
+
+    .ds-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .ds-overview-content {
+        padding: 25px;
+    }
+
+    .ds-crypto-visual {
+        min-height: 175px;
+    }
+
+    .ds-workflow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px 8px;
+    }
+
+    .ds-flow-connector {
+        display: none;
+    }
+
+    .ds-workflow-node {
+        padding: 8px 4px;
+    }
+
+    .ds-mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ds-mode-panel {
+        min-height: 345px;
+    }
+
+    .ds-feature-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ds-information-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .ds-interface {
+        padding: 16px 12px 24px;
+    }
+
+    .ds-app-header {
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .ds-heading-group {
+        gap: 11px;
+    }
+
+    .ds-app-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .ds-app-icon svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .ds-app-header h1 {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .ds-breadcrumb {
+        font-size: 7px;
+    }
+
+    .ds-subtitle {
+        font-size: 7px;
+        line-height: 1.6;
+    }
+
+    .ds-header-status {
+        align-self: flex-start;
+    }
+
+    .ds-overview {
+        margin-top: 15px;
+    }
+
+    .ds-overview-content {
+        padding: 21px 17px;
+    }
+
+    .ds-overview h2 {
+        font-size: 23px;
+    }
+
+    .ds-overview-content > p {
+        font-size: 11px;
+    }
+
+    .ds-overview-tags span {
+        font-size: 7px;
+    }
+
+    .ds-crypto-visual {
+        min-height: 165px;
+    }
+
+    .ds-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ds-section-heading h2 {
+        font-size: 13px;
+    }
+
+    .ds-step-counter {
+        font-size: 7px;
+    }
+
+    .ds-workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 6px;
+        padding: 13px 5px;
+    }
+
+    .ds-workflow-node p {
+        font-size: 8px;
+    }
+
+    .ds-node-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .ds-workflow-node h3 {
+        font-size: 9px;
+    }
+
+    .ds-mode-panel {
+        padding: 18px 15px;
+        min-height: 370px;
+    }
+
+    .ds-mode-panel h3 {
+        font-size: 15px;
+    }
+
+    .ds-feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ds-feature-list li {
+        font-size: 8px;
+    }
+
+    .ds-information-section {
+        gap: 8px;
+    }
+
+    .ds-security-footer {
+        gap: 9px;
+        padding: 12px 10px;
+    }
+
+    .ds-security-footer p {
+        font-size: 9px;
+    }
+
+    .ds-security-version {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITY
+========================================================= */
+
+.ds-launch-button:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+.ds-launch-simulation:focus-visible {
+    outline-color: var(--accent-magenta);
+}
+
+
+/* =========================================================
+   END OF DIGITAL SIGNATURE STYLESHEET
+========================================================= */
+
+
+/* =========================================================
+   CIPHER OS — DIGITAL SIGNATURE SIMULATION
+   Additional styles for Page 09.
+
+   IMPORTANT:
+   All selectors are prefixed with dss- to prevent
+   interference with the existing Digital Signature index.
+========================================================= */
+
+
+/* =========================================================
+   01. WORKSPACE
+========================================================= */
+
+.ds-simulation-workspace {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-width: 0;
+    min-height: 0;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 217, 255, 0.35) transparent;
+}
+
+.ds-simulation-workspace::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ds-simulation-workspace::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.35);
+}
+
+.dss-interface,
+.dss-interface * {
+    box-sizing: border-box;
+}
+
+.dss-interface {
+    width: 100%;
+    min-height: 100%;
+    padding: 28px clamp(17px, 3.5vw, 48px) 35px;
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+
+/* =========================================================
+   02. HEADER
+========================================================= */
+
+.dss-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dss-breadcrumb {
+    margin-bottom: 13px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dss-breadcrumb span {
+    padding: 0 6px;
+    color: var(--accent-primary);
+}
+
+.dss-breadcrumb strong {
+    color: var(--accent-primary);
+    font-weight: 400;
+}
+
+.dss-header h1 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(23px, 3vw, 36px);
+    line-height: 1.4;
+}
+
+.dss-header h1 span {
+    color: var(--accent-primary);
+}
+
+.dss-header > div:first-child > p {
+    margin-top: 10px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.dss-live-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 13px;
+
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    background: rgba(0, 217, 255, 0.045);
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dss-live-status span {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--status-success);
+    box-shadow: 0 0 8px var(--status-success);
+}
+
+
+/* =========================================================
+   03. OVERVIEW CARDS
+========================================================= */
+
+.dss-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+
+    padding: 23px 0;
+}
+
+.dss-overview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    padding: 17px;
+
+    background: rgba(7, 15, 27, 0.78);
+    border: 1px solid var(--border-color);
+}
+
+.dss-overview-card small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dss-overview-card strong {
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   04. COMMON PANEL
+========================================================= */
+
+.dss-panel {
+    position: relative;
+    min-width: 0;
+
+    padding: 23px;
+
+    background: rgba(6, 14, 25, 0.83);
+    border: 1px solid var(--border-color);
+}
+
+.dss-panel::before {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: -1px;
+
+    width: 32px;
+    height: 2px;
+
+    background: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary);
+}
+
+.dss-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dss-index {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.dss-panel-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.dss-tag {
+    padding: 7px 10px;
+
+    color: var(--accent-primary);
+    border: 1px solid rgba(0, 217, 255, 0.22);
+    background: rgba(0, 217, 255, 0.045);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   05. DOCUMENT INPUT
+========================================================= */
+
+.dss-document-panel {
+    margin-bottom: 32px;
+}
+
+.dss-document-panel > label {
+    display: block;
+    margin: 18px 0 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+#dss-document {
+    width: 100%;
+    min-height: 125px;
+
+    padding: 15px;
+
+    resize: vertical;
+
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.28);
+
+    border: 1px solid var(--border-color);
+    outline: none;
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.8;
+
+    transition: border-color 200ms ease;
+}
+
+#dss-document:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.07);
+}
+
+.dss-input-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   06. WORKFLOW
+========================================================= */
+
+.dss-workflow-section {
+    margin-bottom: 30px;
+}
+
+.dss-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.dss-section-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: 19px;
+}
+
+.dss-section-heading > span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dss-workflow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+
+    padding: 24px 15px;
+
+    background: rgba(6, 14, 25, 0.75);
+    border: 1px solid var(--border-color);
+}
+
+.dss-workflow-node {
+    min-width: 0;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    text-align: center;
+    opacity: 0.45;
+
+    transition: opacity 200ms ease;
+}
+
+.dss-workflow-node.active,
+.dss-workflow-node.completed {
+    opacity: 1;
+}
+
+.dss-node-icon {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.dss-workflow-node.active .dss-node-icon {
+    color: #031017;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+.dss-workflow-node.completed .dss-node-icon {
+    color: var(--status-success);
+    border-color: var(--status-success);
+}
+
+.dss-workflow-node strong {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+}
+
+.dss-workflow-node small {
+    color: var(--text-muted);
+    font-size: 8px;
+}
+
+.dss-flow-line {
+    width: 100%;
+    max-width: 45px;
+    height: 1px;
+    flex-shrink: 1;
+
+    background: var(--border-color);
+}
+
+
+/* =========================================================
+   07. STEP VISUALIZATION
+========================================================= */
+
+.dss-visualization {
+    margin-bottom: 24px;
+}
+
+.dss-step-description {
+    margin: 18px 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.dss-visual-content {
+    min-height: 215px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 217, 255, 0.045),
+            transparent 75%
+        ),
+        rgba(0, 0, 0, 0.22);
+
+    border: 1px solid var(--border-color);
+}
+
+.dss-document-visual {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    max-width: 430px;
+    width: 100%;
+
+    margin: auto;
+    padding: 20px;
+
+    border: 1px solid rgba(0, 217, 255, 0.25);
+    background: rgba(0, 217, 255, 0.045);
+}
+
+.dss-document-symbol {
+    width: 52px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--accent-primary);
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.dss-document-visual > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dss-document-visual strong {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.dss-document-visual small {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   08. PROCESS VISUALIZATION
+========================================================= */
+
+.dss-hash-visual,
+.dss-signing-visual,
+.dss-verification-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dss-process-node,
+.dss-signing-key,
+.dss-public-key {
+    min-width: 130px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 17px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.28);
+
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-align: center;
+}
+
+.dss-process-node.active,
+.dss-signing-key,
+.dss-public-key {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.dss-process-node.success {
+    border-color: var(--status-success);
+    color: var(--status-success);
+}
+
+.dss-process-node small,
+.dss-signing-key small {
+    color: var(--text-muted);
+    font-size: 8px;
+}
+
+.dss-process-arrow {
+    color: var(--accent-primary);
+    font-size: 23px;
+}
+
+.dss-signature-output {
+    padding: 18px;
+
+    border: 1px solid var(--accent-magenta);
+    background: rgba(237, 75, 186, 0.05);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    color: var(--accent-magenta);
+    font-family: var(--font-mono);
+    text-align: center;
+}
+
+.dss-signature-output span {
+    font-size: 8px;
+}
+
+.dss-signature-output strong {
+    font-size: 12px;
+}
+
+.dss-digest-box {
+    padding: 15px;
+
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border-color);
+}
+
+.dss-digest-box > span {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dss-digest-box code {
+    display: block;
+    overflow-wrap: anywhere;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.dss-data-preview {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.dss-data-preview span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.dss-data-preview p {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   09. FINAL RESULT VISUALIZATION
+========================================================= */
+
+.dss-final-result {
+    width: 100%;
+    max-width: 470px;
+
+    margin: auto;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.dss-final-result.success {
+    border-color: rgba(0, 210, 130, 0.4);
+    background: rgba(0, 210, 130, 0.045);
+}
+
+.dss-final-result.failure {
+    border-color: rgba(255, 80, 90, 0.4);
+    background: rgba(255, 80, 90, 0.045);
+}
+
+.dss-final-icon {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid currentColor;
+
+    font-size: 26px;
+}
+
+.dss-final-result.success {
+    color: var(--status-success);
+}
+
+.dss-final-result.failure {
+    color: var(--status-danger);
+}
+
+.dss-final-result strong {
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.dss-final-result > span {
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.dss-verification-status {
+    padding: 15px;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.dss-verification-status.success {
+    color: var(--status-success);
+    border: 1px solid var(--status-success);
+}
+
+.dss-verification-status.failure {
+    color: var(--status-danger);
+    border: 1px solid var(--status-danger);
+}
+
+
+/* =========================================================
+   10. TECHNICAL OUTPUT
+========================================================= */
+
+.dss-technical-output {
+    margin-top: 18px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.dss-output-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+#dss-technical-data {
+    max-height: 230px;
+    overflow: auto;
+
+    margin: 0;
+    padding: 15px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   11. SIMULATION CONTROLS
+========================================================= */
+
+.dss-controls,
+.dss-tamper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.dss-control-button {
+    min-height: 39px;
+
+    padding: 0 15px;
+
+    color: var(--accent-primary);
+    background: rgba(0, 217, 255, 0.045);
+
+    border: 1px solid rgba(0, 217, 255, 0.3);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.6px;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.dss-control-button:hover:not(:disabled) {
+    color: #031017;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.dss-control-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dss-play-button {
+    color: var(--accent-magenta);
+    border-color: rgba(237, 75, 186, 0.4);
+    background: rgba(237, 75, 186, 0.045);
+}
+
+.dss-play-button:hover:not(:disabled) {
+    color: #160612;
+    background: var(--accent-magenta);
+    border-color: var(--accent-magenta);
+}
+
+.dss-reset-button {
+    color: var(--text-secondary);
+}
+
+.dss-tamper-button {
+    color: var(--status-danger);
+    border-color: rgba(255, 80, 90, 0.4);
+    background: rgba(255, 80, 90, 0.045);
+}
+
+
+/* =========================================================
+   12. KEY INFORMATION
+========================================================= */
+
+.dss-key-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+
+    margin: 24px 0;
+}
+
+.dss-key-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.dss-key-symbol {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--accent-primary);
+    background: rgba(0, 217, 255, 0.05);
+
+    color: var(--accent-primary);
+    font-family: var(--font-display);
+    font-size: 20px;
+}
+
+.dss-key-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 14px;
+}
+
+.dss-key-card p {
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.dss-key-status {
+    color: var(--status-danger);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.dss-key-status.public {
+    color: var(--status-success);
+}
+
+
+/* =========================================================
+   13. TAMPERING PANEL
+========================================================= */
+
+.dss-tamper-panel {
+    margin-bottom: 24px;
+}
+
+.dss-tamper-panel > p {
+    margin: 17px 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.dss-warning-tag {
+    color: var(--status-warning);
+    border-color: rgba(255, 189, 89, 0.3);
+}
+
+.dss-result {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding: 17px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.dss-result-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.dss-result strong {
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dss-result p {
+    margin-top: 7px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.dss-result.success .dss-result-icon,
+.dss-result.success strong {
+    color: var(--status-success);
+    border-color: var(--status-success);
+}
+
+.dss-result.failure .dss-result-icon,
+.dss-result.failure strong {
+    color: var(--status-danger);
+    border-color: var(--status-danger);
+}
+
+.dss-result.pending strong {
+    color: var(--accent-primary);
+}
+
+
+/* =========================================================
+   14. EXPLANATION
+========================================================= */
+
+.dss-explanation {
+    margin-bottom: 25px;
+}
+
+.dss-explanation h2 {
+    margin: 0 0 22px;
+
+    font-family: var(--font-display);
+    font-size: 19px;
+}
+
+.dss-concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dss-concept-grid > div {
+    padding: 17px;
+
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+}
+
+.dss-concept-grid strong {
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dss-concept-grid p {
+    margin-top: 11px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   15. FOOTER
+========================================================= */
+
+.dss-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 17px 0;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.dss-footer span {
+    color: var(--accent-primary);
+}
+
+
+/* =========================================================
+   16. ACCESSIBILITY
+========================================================= */
+
+.dss-interface button:focus-visible,
+.dss-interface textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   17. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .dss-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dss-workflow {
+        gap: 5px;
+        padding: 18px 7px;
+    }
+
+    .dss-node-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .dss-flow-line {
+        max-width: 22px;
+    }
+
+    .dss-workflow-node strong {
+        font-size: 7px;
+    }
+
+    .dss-concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dss-interface {
+        padding: 20px 13px 25px;
+    }
+
+    .dss-header {
+        align-items: flex-start;
+    }
+
+    .dss-overview {
+        gap: 8px;
+    }
+
+    .dss-overview-card {
+        padding: 12px;
+    }
+
+    .dss-overview-card strong {
+        font-size: 10px;
+    }
+
+    .dss-panel {
+        padding: 15px;
+    }
+
+    .dss-workflow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .dss-flow-line {
+        display: none;
+    }
+
+    .dss-workflow-node:last-of-type {
+        grid-column: 1 / -1;
+    }
+
+    .dss-key-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dss-controls,
+    .dss-tamper-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dss-control-button {
+        padding: 0 7px;
+        font-size: 7px;
+    }
+
+    .dss-visual-content {
+        padding: 13px;
+    }
+
+    .dss-footer {
+        font-size: 7px;
+    }
+
+}
+
+
+/* =========================================================
+   END OF DIGITAL SIGNATURE SIMULATION STYLES
+========================================================= */
+
+
+
+/* =========================================================
+   CIPHER OS — DIGITAL SIGNATURE APPLICATION
+   File: assets/css/digital-signature.css
+   Page: 10 — Digital Signature Application
+
+   Purpose:
+   Styles the practical digital signature application.
+
+   Design:
+   - Dark cybersecurity workstation
+   - Cyan and magenta accents
+   - Modular application panels
+   - RSA-PSS signing and verification interface
+
+   All selectors use the dsa- prefix to prevent
+   conflicts with existing pages and shared components.
+========================================================= */
+
+
+/* =========================================================
+   01. WORKSPACE
+========================================================= */
+
+.dsa-workspace {
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 217, 255, 0.35) transparent;
+}
+
+.dsa-workspace::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dsa-workspace::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.3);
+}
+
+.dsa-interface,
+.dsa-interface *,
+.dsa-interface *::before,
+.dsa-interface *::after {
+    box-sizing: border-box;
+}
+
+.dsa-interface {
+    position: relative;
+
+    width: 100%;
+    min-height: 100%;
+
+    padding: 25px clamp(16px, 3vw, 45px) 30px;
+
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+
+/* =========================================================
+   02. HEADER
+========================================================= */
+
+.dsa-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dsa-breadcrumb {
+    margin-bottom: 9px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dsa-breadcrumb span {
+    padding: 0 5px;
+    color: var(--accent-primary);
+}
+
+.dsa-breadcrumb strong {
+    color: var(--accent-primary);
+}
+
+.dsa-header h1 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.3vw, 28px);
+    letter-spacing: 1px;
+}
+
+.dsa-header h1 span {
+    color: var(--accent-primary);
+    text-shadow: var(--glow-cyan);
+}
+
+.dsa-header > div:first-child > p {
+    margin-top: 9px;
+
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.dsa-live-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 13px;
+
+    color: var(--status-success);
+    background: rgba(82, 224, 160, 0.045);
+    border: 1px solid rgba(82, 224, 160, 0.22);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dsa-live-status span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--status-success);
+
+    box-shadow: 0 0 9px var(--status-success);
+
+    animation: pulse 2s infinite;
+}
+
+
+/* =========================================================
+   03. OVERVIEW
+========================================================= */
+
+.dsa-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin: 20px 0 25px;
+}
+
+.dsa-overview-card {
+    min-width: 0;
+
+    padding: 16px;
+
+    background: rgba(6, 14, 25, 0.8);
+    border: 1px solid var(--border-color);
+}
+
+.dsa-overview-card small {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+.dsa-overview-card strong {
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   04. PANELS
+========================================================= */
+
+.dsa-panel {
+    position: relative;
+
+    margin-bottom: 25px;
+    padding: clamp(16px, 2.2vw, 25px);
+
+    background: rgba(6, 14, 25, 0.83);
+    border: 1px solid var(--border-color);
+}
+
+.dsa-panel::before {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: -1px;
+
+    width: 35px;
+    height: 2px;
+
+    background: var(--accent-primary);
+    box-shadow: 0 0 9px var(--accent-primary);
+}
+
+.dsa-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dsa-index {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+.dsa-panel-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dsa-tag {
+    padding: 7px 10px;
+
+    color: var(--accent-primary);
+    background: rgba(0, 217, 255, 0.045);
+    border: 1px solid rgba(0, 217, 255, 0.22);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+.dsa-description {
+    margin: 17px 0;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   05. NOTIFICATIONS
+========================================================= */
+
+.dsa-notification {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+
+    border: 1px solid var(--border-color);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.dsa-notification.success {
+    color: var(--status-success);
+    border-color: rgba(82, 224, 160, 0.4);
+    background: rgba(82, 224, 160, 0.045);
+}
+
+.dsa-notification.error {
+    color: var(--status-danger);
+    border-color: rgba(255, 80, 90, 0.4);
+    background: rgba(255, 80, 90, 0.045);
+}
+
+.dsa-notification.warning {
+    color: var(--status-warning);
+    border-color: rgba(255, 189, 89, 0.4);
+    background: rgba(255, 189, 89, 0.045);
+}
+
+
+/* =========================================================
+   06. KEY MANAGEMENT
+========================================================= */
+
+.dsa-key-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.dsa-key-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    min-width: 0;
+    padding: 18px;
+
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--border-color);
+}
+
+.dsa-key-symbol {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    font-family: var(--font-display);
+    font-size: 15px;
+
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    background: rgba(0, 217, 255, 0.05);
+}
+
+.dsa-key-symbol.private {
+    color: var(--accent-magenta);
+    border-color: var(--accent-magenta);
+    background: rgba(237, 75, 186, 0.05);
+}
+
+.dsa-key-card h3 {
+    margin: 2px 0 8px;
+
+    font-family: var(--font-display);
+    font-size: 13px;
+}
+
+.dsa-key-card p {
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.dsa-key-status {
+    color: var(--status-danger);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.6px;
+}
+
+.dsa-key-status.public {
+    color: var(--status-success);
+}
+
+
+/* =========================================================
+   07. SECURITY NOTE
+========================================================= */
+
+.dsa-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    border: 1px solid rgba(255, 189, 89, 0.25);
+    background: rgba(255, 189, 89, 0.035);
+}
+
+.dsa-security-note > span {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.dsa-security-note p {
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.dsa-security-note strong {
+    color: var(--status-warning);
+}
+
+
+/* =========================================================
+   08. UPLOAD AREA
+========================================================= */
+
+.dsa-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border: 1px dashed rgba(0, 217, 255, 0.35);
+    background: rgba(0, 217, 255, 0.025);
+
+    transition:
+        border-color 180ms ease,
+        background 180ms ease;
+}
+
+.dsa-upload-area.dragover {
+    border-color: var(--accent-primary);
+    background: rgba(0, 217, 255, 0.08);
+}
+
+.dsa-upload-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 15px;
+
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+
+    font-family: var(--font-display);
+    font-size: 27px;
+}
+
+.dsa-upload-area h3 {
+    margin-bottom: 8px;
+
+    font-family: var(--font-display);
+    font-size: 13px;
+}
+
+.dsa-upload-area p {
+    margin-bottom: 15px;
+
+    color: var(--text-secondary);
+    font-size: 9px;
+}
+
+.dsa-upload-hint {
+    margin-top: 13px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   09. SELECTED FILE
+========================================================= */
+
+.dsa-file-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 14px;
+    padding: 13px;
+
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+}
+
+.dsa-file-icon {
+    width: 39px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.dsa-file-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+    flex: 1;
+}
+
+.dsa-file-details strong {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+
+    overflow-wrap: anywhere;
+}
+
+.dsa-file-details span {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.dsa-icon-button {
+    width: 30px;
+    height: 30px;
+
+    color: var(--status-danger);
+    background: transparent;
+    border: 1px solid var(--border-color);
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   10. WORKFLOW
+========================================================= */
+
+.dsa-workflow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    margin: 25px 0;
+    padding: 20px 14px;
+
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+}
+
+.dsa-workflow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+    min-width: 0;
+
+    opacity: 0.4;
+    transition: opacity 200ms ease;
+}
+
+.dsa-workflow-node.active,
+.dsa-workflow-node.completed {
+    opacity: 1;
+}
+
+.dsa-workflow-node > span {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dsa-workflow-node.active > span {
+    color: #031017;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.25);
+}
+
+.dsa-workflow-node.completed > span {
+    color: var(--status-success);
+    border-color: var(--status-success);
+}
+
+.dsa-workflow-node strong {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.dsa-flow-line {
+    width: 100%;
+    max-width: 50px;
+    height: 1px;
+    flex: 1;
+
+    background: var(--border-color);
+}
+
+
+/* =========================================================
+   11. TECHNICAL OUTPUT
+========================================================= */
+
+.dsa-output-card {
+    margin-top: 20px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.dsa-output-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding: 12px 14px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+#dsa-hash-output {
+    display: block;
+
+    padding: 16px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   12. BUTTONS
+========================================================= */
+
+.dsa-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dsa-button {
+    min-height: 39px;
+    padding: 0 16px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.6px;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.dsa-button.primary {
+    color: var(--accent-primary);
+    border-color: rgba(0, 217, 255, 0.4);
+    background: rgba(0, 217, 255, 0.045);
+}
+
+.dsa-button.primary:hover:not(:disabled) {
+    color: #031017;
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.dsa-button.secondary {
+    color: var(--accent-magenta);
+    border-color: rgba(237, 75, 186, 0.35);
+    background: rgba(237, 75, 186, 0.035);
+}
+
+.dsa-button.secondary:hover:not(:disabled) {
+    color: #160612;
+    background: var(--accent-magenta);
+}
+
+.dsa-button.danger {
+    color: var(--status-danger);
+    border-color: rgba(255, 80, 90, 0.3);
+}
+
+.dsa-button.danger:hover:not(:disabled) {
+    background: rgba(255, 80, 90, 0.1);
+}
+
+.dsa-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dsa-button.block {
+    width: 100%;
+}
+
+.dsa-button:focus-visible,
+.dsa-icon-button:focus-visible,
+.dsa-interface input:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   13. SIGNING RESULT
+========================================================= */
+
+.dsa-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    margin-top: 20px;
+    padding: 16px;
+
+    border: 1px solid rgba(82, 224, 160, 0.35);
+    background: rgba(82, 224, 160, 0.04);
+}
+
+.dsa-result-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--status-success);
+    border: 1px solid var(--status-success);
+}
+
+.dsa-result-content strong {
+    color: var(--status-success);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dsa-result-content p {
+    margin-top: 7px;
+
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   14. SIGNATURE EXPORT
+========================================================= */
+
+.dsa-export-panel {
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+}
+
+#dsa-signature-preview {
+    width: 100%;
+    min-height: 110px;
+
+    display: block;
+    padding: 14px;
+
+    resize: vertical;
+
+    color: var(--accent-magenta);
+    background: rgba(0, 0, 0, 0.3);
+
+    border: none;
+    outline: none;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   15. VERIFICATION INPUTS
+========================================================= */
+
+.dsa-verification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.dsa-input-card {
+    min-width: 0;
+    padding: 17px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.dsa-input-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 17px;
+}
+
+.dsa-input-card-heading > span {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.dsa-input-card-heading strong {
+    display: block;
+
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dsa-input-card-heading small {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--text-muted);
+    font-size: 8px;
+}
+
+.dsa-selected-name {
+    margin-top: 12px;
+    min-height: 28px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   16. VERIFICATION RESULT
+========================================================= */
+
+.dsa-verify-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-top: 22px;
+    padding: 18px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.dsa-verify-result.success {
+    border-color: rgba(82, 224, 160, 0.4);
+    background: rgba(82, 224, 160, 0.045);
+}
+
+.dsa-verify-result.failure {
+    border-color: rgba(255, 80, 90, 0.4);
+    background: rgba(255, 80, 90, 0.045);
+}
+
+.dsa-verify-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--text-muted);
+    border: 1px solid currentColor;
+
+    font-family: var(--font-display);
+    font-size: 19px;
+}
+
+.dsa-verify-result.success .dsa-verify-icon {
+    color: var(--status-success);
+}
+
+.dsa-verify-result.failure .dsa-verify-icon {
+    color: var(--status-danger);
+}
+
+.dsa-verify-result > div:last-child {
+    min-width: 0;
+}
+
+.dsa-verify-result strong {
+    display: block;
+    margin: 4px 0 8px;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.dsa-verify-result p {
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.dsa-verification-details {
+    margin-top: 15px;
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+#dsa-verification-report {
+    max-height: 250px;
+    overflow: auto;
+
+    margin: 0;
+    padding: 15px;
+
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   17. EXPLANATION
+========================================================= */
+
+.dsa-explanation {
+    margin-bottom: 30px;
+}
+
+.dsa-explanation h2 {
+    margin-bottom: 18px;
+
+    font-family: var(--font-display);
+    font-size: 18px;
+}
+
+.dsa-concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.dsa-concept-grid article {
+    padding: 18px;
+
+    border: 1px solid var(--border-color);
+    background: rgba(6, 14, 25, 0.7);
+}
+
+.dsa-concept-grid strong {
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.dsa-concept-grid p {
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   18. FOOTER
+========================================================= */
+
+.dsa-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 17px 0;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.7px;
+}
+
+.dsa-footer span:last-child {
+    color: var(--accent-primary);
+}
+
+
+/* =========================================================
+   19. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .dsa-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dsa-concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dsa-workflow {
+        gap: 5px;
+    }
+
+    .dsa-flow-line {
+        max-width: 25px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dsa-interface {
+        padding: 20px 13px 25px;
+    }
+
+    .dsa-header {
+        align-items: flex-start;
+    }
+
+    .dsa-overview {
+        gap: 8px;
+    }
+
+    .dsa-overview-card {
+        padding: 12px;
+    }
+
+    .dsa-overview-card strong {
+        font-size: 10px;
+    }
+
+    .dsa-key-grid,
+    .dsa-verification-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dsa-workflow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
+
+        gap: 18px;
+    }
+
+    .dsa-flow-line {
+        display: none;
+    }
+
+    .dsa-workflow-node {
+        width: 100%;
+    }
+
+    .dsa-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dsa-button {
+        padding: 0 8px;
+        font-size: 7px;
+    }
+
+    .dsa-footer {
+        font-size: 7px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .dsa-overview {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dsa-key-card {
+        flex-direction: column;
+    }
+
+    .dsa-controls {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================================
+   DIGITAL SIGNATURE — HIDDEN ELEMENT FIX
+========================================================= */
+
+.dsa-interface [hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   END OF DIGITAL SIGNATURE APPLICATION STYLES
+========================================================= */
+

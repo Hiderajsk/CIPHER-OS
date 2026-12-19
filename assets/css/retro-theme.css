@@ -1,0 +1,128 @@
+
+/* =========================================================
+   CIPHER OS — RETRO FUTURISTIC THEME
+   File: assets/css/retro-theme.css
+========================================================= */
+
+/* Technical window corners */
+
+.os-window::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    background: var(--accent-primary);
+    pointer-events: none;
+}
+
+.os-window::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 18px;
+    height: 2px;
+    background: var(--accent-magenta);
+    pointer-events: none;
+}
+
+/* Terminal styling */
+
+.terminal-window-body {
+    text-shadow: 0 0 5px rgba(82, 224, 160, 0.2);
+}
+
+.terminal-line.command {
+    text-shadow: 0 0 7px rgba(0, 217, 255, 0.25);
+}
+
+/* Subtle desktop noise */
+
+.cipher-desktop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* Digital system labels */
+
+.widget-label,
+.section-index,
+.launcher-heading,
+.start-menu-heading {
+    text-transform: uppercase;
+}
+
+/* Technical borders */
+
+.window-section,
+.developer-panel {
+    position: relative;
+}
+
+/*
+   IMPORTANT:
+   The desktop widget must remain absolutely positioned.
+   Its position is controlled by desktop.css.
+*/
+.desktop-widget {
+    position: absolute;
+}
+
+.desktop-widget::before,
+.developer-panel::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 20%;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent-primary),
+        transparent
+    );
+    opacity: 0.6;
+}
+
+/* Active launcher indicator */
+
+.launcher-item.active {
+    position: relative;
+}
+
+.launcher-item.active::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 18px;
+    width: 2px;
+    height: 24px;
+    background: var(--accent-primary);
+    box-shadow: var(--glow-cyan);
+}
+
+/* Retro system text */
+
+.boot-log,
+.window-title,
+.terminal-output,
+.taskbar-clock {
+    font-variant-ligatures: none;
+}
+
+/* Focus state */
+
+.window-control:focus-visible,
+.launcher-item:focus-visible,
+.start-button:focus-visible {
+    outline: 1px solid var(--accent-primary);
+    outline-offset: 3px;
+}

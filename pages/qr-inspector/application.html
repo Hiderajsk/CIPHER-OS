@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="../../assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="../../assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/qr-inspector.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace" class="desktop-workspace">
+
+            <!-- =====================================================
+                PAGE 16 — QR INSPECTOR APPLICATION
+                Practical QR code analysis workstation
+            ====================================================== -->
+
+            <div class="qr-app-shell">
+
+                <div class="qr-app-grid"></div>
+                <div class="qr-app-glow"></div>
+
+                <!-- ================================================
+                    PAGE HEADER
+                ================================================= -->
+
+                <header class="qr-app-header">
+
+                    <div class="qr-app-heading">
+
+                        <div class="qr-app-icon">▦</div>
+
+                        <div>
+                            <span class="qr-app-eyebrow">
+                                CIPHER OS // SECURITY TOOLS
+                            </span>
+
+                            <h1>QR CODE INSPECTOR</h1>
+
+                            <p>
+                                Decode. Inspect. Analyze. Protect.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="qr-app-header-status">
+                        <span class="qr-app-status-dot"></span>
+                        INSPECTION ENGINE READY
+                    </div>
+
+                </header>
+
+
+                <!-- ================================================
+                    SECURITY NOTICE
+                ================================================= -->
+
+                <div class="qr-app-notice">
+
+                    <span class="qr-app-notice-icon">!</span>
+
+                    <div>
+                        <strong>SECURITY NOTICE</strong>
+
+                        <p>
+                            QR codes may contain malicious links or
+                            misleading information. This tool analyzes
+                            their contents without opening the destination.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================
+                    MAIN WORKSPACE GRID
+                ================================================= -->
+
+                <div class="qr-app-layout">
+
+
+                    <!-- ============================================
+                        LEFT PANEL — UPLOAD
+                    ============================================= -->
+
+                    <aside class="qr-app-panel qr-app-upload-panel">
+
+                        <div class="qr-app-panel-heading">
+
+                            <div>
+                                <span class="qr-app-section-code">
+                                    MODULE 01
+                                </span>
+
+                                <h2>QR INPUT</h2>
+                            </div>
+
+                            <span class="qr-app-panel-icon">01</span>
+
+                        </div>
+
+
+                        <!-- Upload zone -->
+
+                        <label
+                            for="qrapp-file-input"
+                            class="qr-app-dropzone"
+                            id="qrapp-dropzone"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Select QR code image">
+
+                            <div class="qr-app-upload-symbol">
+                                <svg viewBox="0 0 48 48"
+                                    fill="none"
+                                    aria-hidden="true">
+
+                                    <path d="M24 31V7"
+                                        stroke="currentColor"
+                                        stroke-width="2.5"
+                                        stroke-linecap="round"/>
+
+                                    <path d="M14 17L24 7L34 17"
+                                        stroke="currentColor"
+                                        stroke-width="2.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"/>
+
+                                    <path d="M8 29V38C8 40.2 9.8 42 12 42H36C38.2 42 40 40.2 40 38V29"
+                                        stroke="currentColor"
+                                        stroke-width="2.5"
+                                        stroke-linecap="round"/>
+
+                                </svg>
+                            </div>
+
+                            <h3>UPLOAD QR IMAGE</h3>
+
+                            <p>
+                                Drag and drop your QR image here
+                            </p>
+
+                            <span class="qr-app-browse-button">
+                                BROWSE FILES
+                            </span>
+
+                            <span class="qr-app-file-types">
+                                PNG / JPG / JPEG / WEBP
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="file"
+                            id="qrapp-file-input"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden>
+
+
+                        <!-- Uploaded image preview -->
+
+                        <div
+                            class="qr-app-preview"
+                            id="qrapp-preview"
+                            hidden>
+
+                            <div class="qr-app-preview-heading">
+
+                                <span>IMAGE PREVIEW</span>
+
+                                <button
+                                    type="button"
+                                    id="qrapp-remove-image"
+                                    class="qr-app-text-button">
+
+                                    REMOVE
+
+                                </button>
+
+                            </div>
+
+                            <div class="qr-app-preview-image">
+
+                                <img
+                                    id="qrapp-preview-image"
+                                    alt="Uploaded QR code preview">
+
+                            </div>
+
+                            <div class="qr-app-file-info">
+
+                                <span id="qrapp-file-name">
+                                    No file selected
+                                </span>
+
+                                <span id="qrapp-file-size">
+                                    --
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Decode button -->
+
+                        <button
+                            type="button"
+                            id="qrapp-decode-button"
+                            class="qr-app-primary-button"
+                            disabled>
+
+                            <span>▦</span>
+                            DECODE & INSPECT
+
+                        </button>
+
+
+                        <p
+                            class="qr-app-upload-status"
+                            id="qrapp-upload-status"
+                            aria-live="polite">
+
+                            WAITING FOR QR IMAGE
+
+                        </p>
+
+
+                        <!-- Supported content -->
+
+                        <div class="qr-app-supported">
+
+                            <span class="qr-app-small-heading">
+                                SUPPORTED CONTENT
+                            </span>
+
+                            <div class="qr-app-content-types">
+
+                                <span>URL</span>
+                                <span>EMAIL</span>
+                                <span>PHONE</span>
+                                <span>WIFI</span>
+                                <span>SMS</span>
+                                <span>TEXT</span>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+
+
+                    <!-- ============================================
+                        RIGHT PANEL — ANALYSIS
+                    ============================================= -->
+
+                    <div class="qr-app-analysis-column">
+
+
+                        <!-- ========================================
+                            DECODED PAYLOAD
+                        ========================================= -->
+
+                        <section class="qr-app-panel">
+
+                            <div class="qr-app-panel-heading">
+
+                                <div>
+                                    <span class="qr-app-section-code">
+                                        MODULE 02
+                                    </span>
+
+                                    <h2>EXTRACTED CONTENT</h2>
+                                </div>
+
+                                <span
+                                    class="qr-app-result-tag"
+                                    id="qrapp-content-type">
+
+                                    NOT AVAILABLE
+
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                class="qr-app-payload"
+                                id="qrapp-payload">
+
+                                <span class="qr-app-placeholder">
+                                    QR payload will appear here after decoding.
+                                </span>
+
+                            </div>
+
+
+                            <div class="qr-app-payload-actions">
+
+                                <span id="qrapp-payload-length">
+                                    0 CHARACTERS
+                                </span>
+
+                                <button
+                                    type="button"
+                                    id="qrapp-copy-payload"
+                                    class="qr-app-text-button"
+                                    disabled>
+
+                                    COPY CONTENT
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+
+
+                        <!-- ========================================
+                            URL INFORMATION
+                        ========================================= -->
+
+                        <section class="qr-app-panel">
+
+                            <div class="qr-app-panel-heading">
+
+                                <div>
+                                    <span class="qr-app-section-code">
+                                        MODULE 03
+                                    </span>
+
+                                    <h2>URL ANALYSIS</h2>
+                                </div>
+
+                                <span
+                                    class="qr-app-result-tag"
+                                    id="qrapp-url-status">
+
+                                    NOT APPLICABLE
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="qr-app-url-grid">
+
+                                <div class="qr-app-data-item">
+
+                                    <span>PROTOCOL</span>
+
+                                    <strong id="qrapp-protocol">--</strong>
+
+                                </div>
+
+                                <div class="qr-app-data-item">
+
+                                    <span>HOSTNAME</span>
+
+                                    <strong id="qrapp-hostname">--</strong>
+
+                                </div>
+
+                                <div class="qr-app-data-item">
+
+                                    <span>DOMAIN</span>
+
+                                    <strong id="qrapp-domain">--</strong>
+
+                                </div>
+
+                                <div class="qr-app-data-item">
+
+                                    <span>PORT</span>
+
+                                    <strong id="qrapp-port">--</strong>
+
+                                </div>
+
+                                <div class="qr-app-data-item qr-app-full-width">
+
+                                    <span>PATH</span>
+
+                                    <strong id="qrapp-path">--</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="qr-app-normalized"
+                                id="qrapp-normalized-container"
+                                hidden>
+
+                                <span>NORMALIZED URL</span>
+
+                                <p id="qrapp-normalized-url"></p>
+
+                            </div>
+
+                        </section>
+
+
+
+                        <!-- ========================================
+                            RISK ASSESSMENT
+                        ========================================= -->
+
+                        <section class="qr-app-panel qr-app-risk-panel">
+
+                            <div class="qr-app-panel-heading">
+
+                                <div>
+                                    <span class="qr-app-section-code">
+                                        MODULE 04
+                                    </span>
+
+                                    <h2>SECURITY ASSESSMENT</h2>
+                                </div>
+
+                                <span
+                                    class="qr-app-result-tag"
+                                    id="qrapp-risk-status">
+
+                                    PENDING
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="qr-app-risk-layout">
+
+                                <!-- Risk score -->
+
+                                <div class="qr-app-risk-score">
+
+                                    <div
+                                        class="qr-app-score-circle"
+                                        id="qrapp-score-circle">
+
+                                        <div>
+
+                                            <strong id="qrapp-risk-score">
+                                                --
+                                            </strong>
+
+                                            <span>RISK SCORE</span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <span
+                                        class="qr-app-risk-label"
+                                        id="qrapp-risk-label">
+
+                                        NOT ANALYZED
+
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Risk explanation -->
+
+                                <div class="qr-app-risk-details">
+
+                                    <span class="qr-app-small-heading">
+                                        THREAT INDICATORS
+                                    </span>
+
+                                    <div class="qr-app-risk-bar">
+
+                                        <div
+                                            id="qrapp-risk-fill">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="qr-app-risk-scale">
+
+                                        <span>LOW</span>
+                                        <span>MODERATE</span>
+                                        <span>HIGH</span>
+                                        <span>CRITICAL</span>
+
+                                    </div>
+
+                                    <p id="qrapp-risk-description">
+
+                                        Upload and inspect a QR code
+                                        to generate a risk assessment.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+
+                        <!-- ========================================
+                            THREAT FINDINGS
+                        ========================================= -->
+
+                        <section class="qr-app-panel">
+
+                            <div class="qr-app-panel-heading">
+
+                                <div>
+                                    <span class="qr-app-section-code">
+                                        MODULE 05
+                                    </span>
+
+                                    <h2>DETECTED INDICATORS</h2>
+                                </div>
+
+                                <span
+                                    class="qr-app-result-tag"
+                                    id="qrapp-finding-count">
+
+                                    0 FOUND
+
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                class="qr-app-findings"
+                                id="qrapp-findings">
+
+                                <div class="qr-app-empty-findings">
+
+                                    <span>⌕</span>
+
+                                    <p>
+                                        No inspection performed yet.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+
+                        <!-- ========================================
+                            RECOMMENDATION
+                        ========================================= -->
+
+                        <section
+                            class="qr-app-panel qr-app-recommendation"
+                            id="qrapp-recommendation-panel">
+
+                            <div class="qr-app-panel-heading">
+
+                                <div>
+                                    <span class="qr-app-section-code">
+                                        MODULE 06
+                                    </span>
+
+                                    <h2>SECURITY RECOMMENDATION</h2>
+                                </div>
+
+                                <span class="qr-app-recommendation-icon">
+                                    !
+                                </span>
+
+                            </div>
+
+                            <p id="qrapp-recommendation">
+
+                                Run a QR inspection to receive
+                                a security recommendation.
+
+                            </p>
+
+                        </section>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================================
+                    FOOTER ACTIONS
+                ================================================= -->
+
+                <footer class="qr-app-footer">
+
+                    <div class="qr-app-footer-info">
+
+                        <span class="qr-app-footer-dot"></span>
+
+                        LOCAL ANALYSIS ENGINE
+
+                        <span class="qr-app-footer-divider">/</span>
+
+                        NO AUTOMATIC URL NAVIGATION
+
+                    </div>
+
+
+                    <div class="qr-app-footer-actions">
+
+                        <button
+                            type="button"
+                            id="qrapp-reset"
+                            class="qr-app-secondary-button">
+
+                            RESET
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="qrapp-download-report"
+                            class="qr-app-primary-button qr-app-report-button"
+                            disabled>
+
+                            ↓ DOWNLOAD REPORT
+
+                        </button>
+
+                    </div>
+
+                </footer>
+
+
+                <!-- Application live status -->
+
+                <div
+                    id="qrapp-live-status"
+                    class="qr-app-live-status"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+
+    <!-- =====================================================
+        QR INSPECTOR — EXTERNAL DECODING LIBRARY
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+
+    <!-- =====================================================
+        QR INSPECTOR — CORE PROCESSING MODULES
+
+        Load order is important:
+        1. Decoder
+        2. Content classifier
+        3. URL parser
+        4. URL normalizer
+        5. Threat detector
+        6. Risk engine
+    ====================================================== -->
+
+    <script src="../../js/qr-inspector/qr-decoder.js"></script>
+
+    <script src="../../js/qr-inspector/content-classifier.js"></script>
+
+    <script src="../../js/qr-inspector/url-parser.js"></script>
+
+    <script src="../../js/qr-inspector/url-normalizer.js"></script>
+
+    <script src="../../js/qr-inspector/threat-detector.js"></script>
+
+    <script src="../../js/qr-inspector/risk-engine.js"></script>
+
+
+    <!-- =====================================================
+        QR INSPECTOR — PRACTICAL APPLICATION CONTROLLER
+    ====================================================== -->
+
+    <script src="../../js/qr-inspector/qr-application.js"></script>
+
+</body>
+</html>

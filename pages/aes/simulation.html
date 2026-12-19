@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/aes.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+        
+        <!-- =========================================================
+            AES-128 — HOW IT WORKS
+            Page 12: Interactive AES Encryption Simulation
+
+            Features:
+            1. Plaintext and key input
+            2. AES state matrix visualization
+            3. Step-by-step AES transformations
+            4. Round key visualization
+            5. Encryption execution controls
+        ========================================================= -->
+
+        <section id="desktop-workspace" class="desktop-workspace aes-workspace">
+
+            <div class="aes-interface aes-simulation-interface">
+
+                <!-- =================================================
+                    APPLICATION HEADER
+                ================================================== -->
+
+                <header class="aes-topbar">
+
+                    <div class="aes-topbar-left">
+
+                        <div class="aes-app-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                aria-hidden="true">
+                                <rect x="5" y="10" width="14" height="11"
+                                    rx="1" stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <path d="M8 10V7a4 4 0 1 1 8 0v3"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"/>
+                                <circle cx="12" cy="15" r="1"
+                                        fill="currentColor"/>
+                            </svg>
+                        </div>
+
+                        <div class="aes-brand-info">
+                            <div class="aes-brand-name">
+                                CIPHER <span>AES</span>
+                            </div>
+                            <div class="aes-brand-subtitle">
+                                ENCRYPTION SIMULATION MODULE
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="aes-topbar-right">
+
+                        <div class="aes-system-indicator">
+                            <span class="aes-status-dot"></span>
+                            SIMULATION READY
+                        </div>
+
+                        <span class="aes-topbar-divider"></span>
+
+                        <span class="aes-version">AES-128 / BUILD 1.0</span>
+
+                    </div>
+
+                </header>
+
+
+                <!-- =================================================
+                    MAIN SIMULATION CONTENT
+                ================================================== -->
+
+                <main class="aes-main-content">
+
+                    <!-- PAGE INTRODUCTION -->
+
+                    <section class="aes-sim-hero">
+
+                        <div>
+
+                            <div class="aes-eyebrow">
+                                <span class="aes-eyebrow-line"></span>
+                                CRYPTOGRAPHY LAB
+                                <span class="aes-eyebrow-code">
+                                    MODULE_12
+                                </span>
+                            </div>
+
+                            <h1>
+                                HOW AES <span>WORKS</span>
+                            </h1>
+
+                            <p>
+                                Explore the internal working of the Advanced
+                                Encryption Standard through a real,
+                                step-by-step AES-128 encryption simulation.
+                            </p>
+
+                            <div class="aes-intro-tags">
+                                <span>AES-128</span>
+                                <span>10 ROUNDS</span>
+                                <span>128-BIT BLOCK</span>
+                                <span>128-BIT KEY</span>
+                            </div>
+
+                        </div>
+
+                        <div class="aes-sim-hero-status">
+                            <span class="aes-status-label">ENGINE STATUS</span>
+                            <strong>OPERATIONAL</strong>
+                            <span>BLOCK SIZE: 16 BYTES</span>
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        INPUT CONFIGURATION
+                    ================================================== -->
+
+                    <section class="aes-sim-panel aes-input-panel">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">01 //</span>
+                                <h2>ENCRYPTION INPUT</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                CONFIGURE PLAINTEXT AND SECRET KEY
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-input-grid">
+
+                            <div class="aes-input-group">
+
+                                <label for="aes-plaintext">
+                                    PLAINTEXT (16 CHARACTERS)
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="aes-plaintext"
+                                    maxlength="16"
+                                    value="Hello AES World!"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+
+                                <small>
+                                    Exactly 16 UTF-8 bytes are required.
+                                </small>
+
+                            </div>
+
+
+                            <div class="aes-input-group">
+
+                                <label for="aes-key">
+                                    SECRET KEY (32 HEX CHARACTERS)
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="aes-key"
+                                    maxlength="32"
+                                    value="000102030405060708090A0B0C0D0E0F"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+
+                                <small>
+                                    Enter a 128-bit key in hexadecimal.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="aes-input-actions">
+
+                            <button type="button"
+                                    id="aes-start-simulation"
+                                    class="aes-action-button">
+
+                                <span>INITIALIZE ENCRYPTION</span>
+
+                                <span aria-hidden="true">→</span>
+
+                            </button>
+
+                            <button type="button"
+                                    id="aes-reset-simulation"
+                                    class="aes-sim-secondary-button">
+                                RESET
+                            </button>
+
+                        </div>
+
+                        <div id="aes-input-error"
+                            class="aes-sim-error"
+                            role="alert"
+                            aria-live="polite"></div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        ENCRYPTION OVERVIEW
+                    ================================================== -->
+
+                    <section class="aes-sim-panel">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">02 //</span>
+                                <h2>ENCRYPTION PIPELINE</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                AES-128 TRANSFORMATION SEQUENCE
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-pipeline">
+
+                            <div class="aes-pipeline-node active"
+                                data-pipeline="input">
+                                <span>00</span>
+                                <strong>INPUT</strong>
+                            </div>
+
+                            <span class="aes-pipeline-arrow">→</span>
+
+                            <div class="aes-pipeline-node"
+                                data-pipeline="add">
+                                <span>01</span>
+                                <strong>ADD ROUND KEY</strong>
+                            </div>
+
+                            <span class="aes-pipeline-arrow">→</span>
+
+                            <div class="aes-pipeline-node"
+                                data-pipeline="sub">
+                                <span>02</span>
+                                <strong>SUB BYTES</strong>
+                            </div>
+
+                            <span class="aes-pipeline-arrow">→</span>
+
+                            <div class="aes-pipeline-node"
+                                data-pipeline="shift">
+                                <span>03</span>
+                                <strong>SHIFT ROWS</strong>
+                            </div>
+
+                            <span class="aes-pipeline-arrow">→</span>
+
+                            <div class="aes-pipeline-node"
+                                data-pipeline="mix">
+                                <span>04</span>
+                                <strong>MIX COLUMNS</strong>
+                            </div>
+
+                            <span class="aes-pipeline-arrow">→</span>
+
+                            <div class="aes-pipeline-node"
+                                data-pipeline="output">
+                                <span>05</span>
+                                <strong>CIPHERTEXT</strong>
+                            </div>
+
+                        </div>
+
+                        <p class="aes-pipeline-note">
+                            The initial AddRoundKey operation is followed by
+                            nine complete transformation rounds and one final
+                            round without MixColumns.
+                        </p>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        MAIN STATE VISUALIZATION
+                    ================================================== -->
+
+                    <section class="aes-sim-panel aes-visualization-panel">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">03 //</span>
+                                <h2>STATE MATRIX VISUALIZATION</h2>
+                            </div>
+
+                            <span class="aes-section-caption"
+                                id="aes-round-indicator">
+                                INITIAL STATE
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-visualization-layout">
+
+                            <!-- STATE MATRIX -->
+
+                            <div class="aes-state-container">
+
+                                <div class="aes-state-heading">
+
+                                    <span>4 × 4 BYTE MATRIX</span>
+
+                                    <span id="aes-state-label">
+                                        CURRENT STATE
+                                    </span>
+
+                                </div>
+
+
+                                <div id="aes-state-matrix"
+                                    class="aes-sim-state-matrix"
+                                    aria-label="AES state matrix">
+
+                                    <!-- Generated by JavaScript -->
+
+                                </div>
+
+
+                                <div class="aes-matrix-legend">
+
+                                    <span>
+                                        <i class="legend-cyan"></i>
+                                        STATE BYTE
+                                    </span>
+
+                                    <span>
+                                        <i class="legend-amber"></i>
+                                        MODIFIED BYTE
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ROUND INFORMATION -->
+
+                            <div class="aes-round-information">
+
+                                <div class="aes-round-card">
+
+                                    <span class="aes-round-label">
+                                        CURRENT ROUND
+                                    </span>
+
+                                    <strong id="aes-current-round">00</strong>
+
+                                    <small id="aes-round-type">
+                                        INITIALIZATION
+                                    </small>
+
+                                </div>
+
+
+                                <div class="aes-round-card">
+
+                                    <span class="aes-round-label">
+                                        CURRENT OPERATION
+                                    </span>
+
+                                    <strong id="aes-current-operation">
+                                        INPUT
+                                    </strong>
+
+                                    <small id="aes-operation-counter">
+                                        STEP 0 / 41
+                                    </small>
+
+                                </div>
+
+
+                                <div class="aes-round-card aes-round-description">
+
+                                    <span class="aes-round-label">
+                                        OPERATION EXPLANATION
+                                    </span>
+
+                                    <p id="aes-operation-description">
+                                        The plaintext is converted into a
+                                        4 × 4 state matrix. Each byte occupies
+                                        one position in the matrix.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- STEP PROGRESS -->
+
+                        <div class="aes-step-progress">
+
+                            <div class="aes-step-progress-info">
+                                <span>ENCRYPTION PROGRESS</span>
+                                <strong id="aes-progress-text">0%</strong>
+                            </div>
+
+                            <div class="aes-progress-track">
+
+                                <div id="aes-progress-fill"></div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        STEP CONTROLS
+                    ================================================== -->
+
+                    <section class="aes-sim-controls">
+
+                        <div class="aes-control-information">
+
+                            <span class="aes-control-status-dot"></span>
+
+                            <span id="aes-playback-status">
+                                READY TO EXECUTE
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-control-buttons">
+
+                            <button type="button"
+                                    id="aes-previous-step"
+                                    disabled>
+                                ← PREVIOUS
+                            </button>
+
+                            <button type="button"
+                                    id="aes-play-pause">
+                                ▶ PLAY
+                            </button>
+
+                            <button type="button"
+                                    id="aes-next-step"
+                                    disabled>
+                                NEXT →
+                            </button>
+
+                        </div>
+
+
+                        <div class="aes-speed-control">
+
+                            <label for="aes-playback-speed">
+                                SPEED
+                            </label>
+
+                            <select id="aes-playback-speed">
+
+                                <option value="1600">SLOW</option>
+                                <option value="1000" selected>NORMAL</option>
+                                <option value="450">FAST</option>
+
+                            </select>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        TRANSFORMATION EXPLANATION
+                    ================================================== -->
+
+                    <section class="aes-sim-panel aes-operation-details">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">04 //</span>
+                                <h2>TRANSFORMATION DETAILS</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                INTERNAL ALGORITHM PROCESSING
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-operation-content">
+
+                            <div class="aes-operation-symbol"
+                                id="aes-operation-symbol">
+                                AES
+                            </div>
+
+                            <div>
+
+                                <h3 id="aes-operation-title">
+                                    Input Initialization
+                                </h3>
+
+                                <p id="aes-operation-detail">
+                                    The plaintext is loaded into the AES
+                                    state matrix in column-major order.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="aes-operation-technical">
+
+                            <div>
+                                <span>ROUND</span>
+                                <strong id="aes-detail-round">00</strong>
+                            </div>
+
+                            <div>
+                                <span>TRANSFORMATION</span>
+                                <strong id="aes-detail-type">INPUT</strong>
+                            </div>
+
+                            <div>
+                                <span>BLOCK SIZE</span>
+                                <strong>128 BITS</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        ROUND KEY VISUALIZATION
+                    ================================================== -->
+
+                    <section class="aes-sim-panel aes-key-panel">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">05 //</span>
+                                <h2>ROUND KEY EXPANSION</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                KEY SCHEDULE
+                            </span>
+
+                        </div>
+
+
+                        <p class="aes-key-description">
+                            AES-128 expands the original 128-bit key into
+                            eleven round keys. Each round key contains
+                            16 bytes.
+                        </p>
+
+
+                        <div id="aes-round-key-display"
+                            class="aes-round-key-display">
+
+                            <!-- Generated by JavaScript -->
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        FINAL CIPHERTEXT
+                    ================================================== -->
+
+                    <section class="aes-sim-panel aes-result-panel">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">06 //</span>
+                                <h2>ENCRYPTION OUTPUT</h2>
+                            </div>
+
+                            <span class="aes-section-caption">
+                                FINAL RESULT
+                            </span>
+
+                        </div>
+
+
+                        <div class="aes-result-content">
+
+                            <div class="aes-result-icon">
+                                <span>01</span>
+                            </div>
+
+                            <div class="aes-result-data">
+
+                                <span>CIPHERTEXT — HEXADECIMAL</span>
+
+                                <code id="aes-ciphertext">
+                                    WAITING FOR ENCRYPTION...
+                                </code>
+
+                            </div>
+
+                            <button type="button"
+                                    id="aes-copy-ciphertext"
+                                    class="aes-sim-secondary-button"
+                                    disabled>
+                                COPY
+                            </button>
+
+                        </div>
+
+
+                        <p id="aes-result-status"
+                        class="aes-result-status"
+                        aria-live="polite">
+                            Complete all encryption steps to generate
+                            the ciphertext.
+                        </p>
+
+                    </section>
+
+
+                    <!-- =================================================
+                        EDUCATIONAL INFORMATION
+                    ================================================== -->
+
+                    <section class="aes-sim-panel aes-learning-panel">
+
+                        <div class="aes-sim-panel-heading">
+
+                            <div>
+                                <span class="aes-section-index">07 //</span>
+                                <h2>UNDERSTANDING AES</h2>
+                            </div>
+
+                        </div>
+
+
+                        <div class="aes-learning-grid">
+
+                            <article>
+                                <strong>SUB BYTES</strong>
+                                <p>
+                                    Every byte is replaced using a
+                                    nonlinear substitution table called
+                                    the Rijndael S-box.
+                                </p>
+                            </article>
+
+                            <article>
+                                <strong>SHIFT ROWS</strong>
+                                <p>
+                                    Rows of the state matrix are
+                                    cyclically shifted to the left.
+                                </p>
+                            </article>
+
+                            <article>
+                                <strong>MIX COLUMNS</strong>
+                                <p>
+                                    Each column is transformed using
+                                    matrix multiplication in GF(2⁸).
+                                </p>
+                            </article>
+
+                            <article>
+                                <strong>ADD ROUND KEY</strong>
+                                <p>
+                                    Each state byte is XORed with its
+                                    corresponding round-key byte.
+                                </p>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- FOOTER -->
+
+                    <footer class="aes-footer">
+
+                        <div class="aes-footer-brand">
+                            CIPHER <span>OS</span>
+                        </div>
+
+                        <p>
+                            AES ENCRYPTION SIMULATION //
+                            EDUCATIONAL ENVIRONMENT
+                        </p>
+
+                        <span class="aes-footer-version">
+                            MODULE 12 — AES-128
+                        </span>
+
+                    </footer>
+
+                </main>
+
+            </div>
+
+        </section>
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+        
+    <!-- =====================================================
+        AES SIMULATION MODULES
+
+        Dependency:
+        aes-simulation.js imports aes-engine.js.
+
+        Both are loaded through ES modules.
+    ===================================================== -->
+
+    <script type="module"
+            src="../../js/aes/aes-simulation.js">
+    </script>
+
+</body>
+</html>

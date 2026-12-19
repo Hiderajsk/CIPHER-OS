@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#05080e">
+    <meta name="description"
+          content="CIPHER OS — Interactive Cryptography and Cybersecurity Simulation Environment.">
+
+    <title>CIPHER OS | Cybersecurity Workstation</title>
+
+    <!-- Existing local fonts -->
+    <link rel="preload"
+          href="../../assets/fonts/Orbitron/Orbitron-VariableFont_wght.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <link rel="preload"
+          href="../../assets/fonts/Share_Tech_Mono/ShareTechMono-Regular.ttf"
+          as="font" type="font/ttf" crossorigin>
+
+    <!-- Global design system -->
+    <link rel="stylesheet" href="../../assets/css/variables.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/desktop.css">
+    <link rel="stylesheet" href="../../assets/css/navigation.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/retro-theme.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+    <!-- Stenography design system -->
+     <link rel="stylesheet" href="../../assets/css/steganography.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BOOT LOADER
+    ====================================================== -->
+
+    <section id="boot-screen" class="boot-screen" aria-label="System initialization">
+
+        <div class="boot-content">
+
+            <div class="boot-brand">
+                <span class="brand-symbol">C</span>
+                <div>
+                    <h1>CIPHER<span> OS</span></h1>
+                    <p>CYBERSECURITY WORKSTATION</p>
+                </div>
+            </div>
+
+            <div class="boot-divider"></div>
+
+            <div class="boot-status">
+                <span class="status-indicator"></span>
+                SYSTEM INITIALIZATION
+                <span id="boot-percentage">00%</span>
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-fill"></div>
+            </div>
+
+            <div id="boot-log" class="boot-log" aria-live="polite">
+                <p>Waiting for initialization...</p>
+            </div>
+
+            <div class="boot-footer">
+                <span>CIPHER OS // VERSION 1.0.0</span>
+                <span>SECURE ENVIRONMENT</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN DESKTOP
+    ====================================================== -->
+
+    <main id="cipher-desktop" class="cipher-desktop">
+
+        <!-- Background effects -->
+        <div class="desktop-background">
+
+            <div class="background-grid"></div>
+
+            <canvas id="digital-rain"
+                    class="digital-rain"
+                    aria-hidden="true"></canvas>
+
+            <div class="background-glow glow-one"></div>
+            <div class="background-glow glow-two"></div>
+
+            <div class="scanline-overlay"></div>
+
+        </div>
+
+
+        <!-- Desktop top information -->
+        <header class="desktop-header">
+
+            <div class="desktop-brand">
+                <span class="mini-brand-symbol">C</span>
+
+                <div>
+                    <span class="desktop-brand-name">CIPHER OS</span>
+                    <span class="desktop-brand-subtitle">
+                        VIRTUAL SECURITY ENVIRONMENT
+                    </span>
+                </div>
+            </div>
+
+            <div class="desktop-header-center">
+                <span class="online-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <div class="desktop-header-right">
+                <span class="header-version">BUILD 1.0.0</span>
+                <span class="header-separator"></span>
+                <span id="header-clock">00:00:00</span>
+            </div>
+
+        </header>
+
+
+        <!-- Left application launcher -->
+        <aside id="application-launcher" class="application-launcher" style="height: 100vh;">
+
+            <div class="launcher-heading">
+                <span>APPLICATIONS</span>
+            </div>
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="home"
+                    title="Cipher OS">
+                <span class="start-logo">C</span>
+                <span>HOME</span>
+            </button>
+
+
+            <div class="launcher-divider"></div>
+
+            <button class="launcher-item"
+                    data-app="steganography"
+                    title="Image Steganography">
+                <span class="launcher-icon cyan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18"
+                              rx="2" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                        <path d="m4 18 5-5 3 3 3-4 5 6"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>STEGO</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="enigma"
+                    title="Enigma Machine">
+                <span class="launcher-icon magenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.5"/>
+                        <path d="M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3 M12 17v.1"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>ENIGMA</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="signature"
+                    title="Digital Signature">
+                <span class="launcher-icon purple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 18c4-7 6-8 7-6s-2 5 0 5 4-5 5-4 0 3 1 3h3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M4 21h16" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>SIGN</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="aes"
+                    title="AES Encryption">
+                <span class="launcher-icon amber">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="11"
+                              rx="1" fill="none"
+                              stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>AES</span>
+            </button>
+
+            <button class="launcher-item"
+                    data-app="qr"
+                    title="QR Code Inspector">
+                <span class="launcher-icon red">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                        <path d="M14 14h3v3h-3z M19 14h2v7h-7v-2"
+                              fill="none" stroke="currentColor"
+                              stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <span>QR SCAN</span>
+            </button>
+
+            <div class="launcher-divider"></div>
+
+        </aside>
+
+
+        <!-- Desktop workspace -->
+
+        <section id="desktop-workspace" class="desktop-workspace">
+
+            <div class="stego-app">
+
+                <!-- =================================================
+                    APPLICATION HEADER
+                ================================================== -->
+
+                <header class="stego-app-header">
+
+                    <div class="stego-app-heading">
+                        <div class="stego-app-eyebrow">
+                            CIPHER OS / IMAGE STEGANOGRAPHY / APPLICATION
+                        </div>
+
+                        <h1>
+                            STEGANOGRAPHY
+                            <span>WORKSTATION</span>
+                        </h1>
+
+                        <p>
+                            Hide confidential information inside ordinary images
+                            using Least Significant Bit encoding.
+                        </p>
+                    </div>
+
+                    <div class="stego-app-system-status">
+                        <span class="stego-app-status-dot"></span>
+                        <div>
+                            <strong>ENGINE ONLINE</strong>
+                            <small id="stego-engine-status">INITIALIZING...</small>
+                        </div>
+                    </div>
+
+                </header>
+
+
+                <!-- =================================================
+                    APPLICATION NAVIGATION
+                ================================================== -->
+
+                <nav class="stego-app-tabs" aria-label="Steganography operations">
+
+                    <button class="stego-app-tab active"
+                            data-stego-tab="encode"
+                            type="button">
+
+                        <span>01</span>
+                        HIDE MESSAGE
+
+                    </button>
+
+                    <button class="stego-app-tab"
+                            data-stego-tab="decode"
+                            type="button">
+
+                        <span>02</span>
+                        EXTRACT MESSAGE
+
+                    </button>
+
+                </nav>
+
+
+                <!-- =================================================
+                    ENCODING WORKSPACE
+                ================================================== -->
+
+                <section class="stego-app-panel active"
+                        id="stego-encode-panel">
+
+                    <div class="stego-app-section-title">
+
+                        <div>
+                            <span>OPERATION 01</span>
+                            <h2>Embed Secret Information</h2>
+                            <p>
+                                Select a cover image and provide the message
+                                you want to conceal.
+                            </p>
+                        </div>
+
+                        <span class="stego-app-operation-tag">LSB / ENCODER</span>
+
+                    </div>
+
+
+                    <div class="stego-app-grid">
+
+                        <!-- IMAGE INPUT -->
+
+                        <article class="stego-app-card">
+
+                            <div class="stego-app-card-heading">
+                                <span class="stego-app-step">01</span>
+
+                                <div>
+                                    <h3>Cover Image</h3>
+                                    <small>SELECT SOURCE IMAGE</small>
+                                </div>
+                            </div>
+
+
+                            <label class="stego-app-upload"
+                                id="stego-encode-dropzone">
+
+                                <input type="file"
+                                    id="stego-encode-file"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    hidden>
+
+                                <div class="stego-app-upload-icon">＋</div>
+
+                                <strong>UPLOAD COVER IMAGE</strong>
+
+                                <span>
+                                    Click to browse or drop an image here
+                                </span>
+
+                                <small>PNG / JPG / WEBP · MAX 15 MB</small>
+
+                            </label>
+
+
+                            <div class="stego-app-image-preview"
+                                id="stego-encode-preview"
+                                hidden>
+
+                                <img id="stego-encode-image"
+                                    alt="Selected cover image">
+
+                                <div class="stego-app-image-info">
+
+                                    <div>
+                                        <strong id="stego-encode-name">
+                                            image.png
+                                        </strong>
+
+                                        <small id="stego-encode-dimensions">
+                                            0 × 0 pixels
+                                        </small>
+                                    </div>
+
+                                    <button type="button"
+                                            class="stego-app-remove"
+                                            id="stego-encode-remove">
+                                        REMOVE
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="stego-app-image-placeholder"
+                                id="stego-encode-placeholder">
+
+                                <span>IMAGE NOT SELECTED</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- MESSAGE INPUT -->
+
+                        <article class="stego-app-card">
+
+                            <div class="stego-app-card-heading">
+                                <span class="stego-app-step">02</span>
+
+                                <div>
+                                    <h3>Secret Message</h3>
+                                    <small>ENTER CONFIDENTIAL TEXT</small>
+                                </div>
+                            </div>
+
+
+                            <label class="stego-app-field-label"
+                                for="stego-secret-message">
+                                MESSAGE CONTENT
+                            </label>
+
+                            <textarea id="stego-secret-message"
+                                    class="stego-app-textarea"
+                                    placeholder="Enter your secret message here..."
+                                    maxlength="100000"
+                                    spellcheck="false"></textarea>
+
+
+                            <div class="stego-app-message-footer">
+
+                                <span>
+                                    UTF-8 ENCODING
+                                </span>
+
+                                <span id="stego-message-count">
+                                    0 CHARACTERS · 0 BYTES
+                                </span>
+
+                            </div>
+
+
+                            <div class="stego-app-encryption-note">
+
+                                <span>i</span>
+
+                                <p>
+                                    LSB steganography hides the message but does
+                                    not encrypt it. Anyone who knows the encoding
+                                    format may extract it.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- CAPACITY -->
+
+                        <article class="stego-app-card stego-app-capacity-card">
+
+                            <div class="stego-app-card-heading">
+
+                                <span class="stego-app-step">03</span>
+
+                                <div>
+                                    <h3>Image Capacity</h3>
+                                    <small>PAYLOAD ANALYSIS</small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="stego-app-capacity-main">
+
+                                <div class="stego-app-capacity-number">
+                                    <strong id="stego-capacity-value">0 B</strong>
+                                    <span>AVAILABLE CAPACITY</span>
+                                </div>
+
+                                <div class="stego-app-capacity-track">
+                                    <div id="stego-capacity-fill"></div>
+                                </div>
+
+                                <div class="stego-app-capacity-labels">
+
+                                    <span id="stego-capacity-used">
+                                        0 B USED
+                                    </span>
+
+                                    <span id="stego-capacity-percent">
+                                        0%
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="stego-app-stat-list">
+
+                                <div>
+                                    <span>IMAGE DIMENSIONS</span>
+                                    <strong id="stego-stat-dimensions">--</strong>
+                                </div>
+
+                                <div>
+                                    <span>TOTAL PIXELS</span>
+                                    <strong id="stego-stat-pixels">--</strong>
+                                </div>
+
+                                <div>
+                                    <span>RGB CHANNELS</span>
+                                    <strong>3 BITS / PIXEL</strong>
+                                </div>
+
+                                <div>
+                                    <span>HEADER RESERVED</span>
+                                    <strong>8 BYTES</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- ENCODE ACTION -->
+
+                    <div class="stego-app-action-bar">
+
+                        <div>
+                            <span class="stego-app-action-indicator"></span>
+
+                            <span id="stego-encode-status">
+                                WAITING FOR INPUT
+                            </span>
+                        </div>
+
+                        <button type="button"
+                                id="stego-encode-button"
+                                class="stego-app-primary-button"
+                                disabled>
+
+                            <span>EXECUTE ENCODING</span>
+                            <span>→</span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- ENCODED OUTPUT -->
+
+                    <section class="stego-app-result"
+                            id="stego-encode-result"
+                            hidden>
+
+                        <div class="stego-app-result-heading">
+
+                            <div>
+                                <span>OPERATION COMPLETED</span>
+                                <h3>Stego Image Generated</h3>
+                            </div>
+
+                            <span class="stego-app-success-tag">
+                                SUCCESS
+                            </span>
+
+                        </div>
+
+
+                        <div class="stego-app-result-grid">
+
+                            <div class="stego-app-result-image">
+
+                                <img id="stego-result-image"
+                                    alt="Generated steganographic image">
+
+                                <span>MODIFIED IMAGE</span>
+
+                            </div>
+
+
+                            <div class="stego-app-result-details">
+
+                                <div>
+                                    <span>OUTPUT FILE</span>
+                                    <strong id="stego-result-filename">--</strong>
+                                </div>
+
+                                <div>
+                                    <span>EMBEDDED DATA</span>
+                                    <strong id="stego-result-size">--</strong>
+                                </div>
+
+                                <div>
+                                    <span>MODIFIED PIXELS</span>
+                                    <strong id="stego-result-pixels">--</strong>
+                                </div>
+
+                                <div>
+                                    <span>EXECUTION ENGINE</span>
+                                    <strong id="stego-result-backend">--</strong>
+                                </div>
+
+
+                                <button type="button"
+                                        class="stego-app-download-button"
+                                        id="stego-download-button">
+
+                                    ↓ DOWNLOAD STEGO IMAGE
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =================================================
+                    DECODING WORKSPACE
+                ================================================== -->
+
+                <section class="stego-app-panel"
+                        id="stego-decode-panel">
+
+                    <div class="stego-app-section-title">
+
+                        <div>
+                            <span>OPERATION 02</span>
+                            <h2>Extract Hidden Information</h2>
+                            <p>
+                                Upload an image containing a CIPHER OS
+                                steganographic payload.
+                            </p>
+                        </div>
+
+                        <span class="stego-app-operation-tag">LSB / DECODER</span>
+
+                    </div>
+
+
+                    <div class="stego-app-grid stego-app-decode-grid">
+
+                        <article class="stego-app-card">
+
+                            <div class="stego-app-card-heading">
+
+                                <span class="stego-app-step">01</span>
+
+                                <div>
+                                    <h3>Stego Image</h3>
+                                    <small>SELECT IMAGE TO INSPECT</small>
+                                </div>
+
+                            </div>
+
+
+                            <label class="stego-app-upload"
+                                id="stego-decode-dropzone">
+
+                                <input type="file"
+                                    id="stego-decode-file"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    hidden>
+
+                                <div class="stego-app-upload-icon">＋</div>
+
+                                <strong>UPLOAD STEGO IMAGE</strong>
+
+                                <span>
+                                    Select an image containing hidden information
+                                </span>
+
+                                <small>PNG / JPG / WEBP · MAX 15 MB</small>
+
+                            </label>
+
+
+                            <div class="stego-app-image-preview"
+                                id="stego-decode-preview"
+                                hidden>
+
+                                <img id="stego-decode-image"
+                                    alt="Selected steganographic image">
+
+                                <div class="stego-app-image-info">
+
+                                    <div>
+                                        <strong id="stego-decode-name">
+                                            image.png
+                                        </strong>
+
+                                        <small id="stego-decode-dimensions">
+                                            0 × 0 pixels
+                                        </small>
+                                    </div>
+
+                                    <button type="button"
+                                            class="stego-app-remove"
+                                            id="stego-decode-remove">
+                                        REMOVE
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="stego-app-image-placeholder"
+                                id="stego-decode-placeholder">
+
+                                <span>IMAGE NOT SELECTED</span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stego-app-card stego-app-decode-info">
+
+                            <div class="stego-app-card-heading">
+
+                                <span class="stego-app-step">02</span>
+
+                                <div>
+                                    <h3>Extraction Process</h3>
+                                    <small>PAYLOAD INSPECTION</small>
+                                </div>
+
+                            </div>
+
+
+                            <div class="stego-app-process-list">
+
+                                <div>
+                                    <span>01</span>
+                                    <div>
+                                        <strong>READ RGB PIXELS</strong>
+                                        <small>Access image channel values.</small>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span>02</span>
+                                    <div>
+                                        <strong>EXTRACT LSB BITS</strong>
+                                        <small>Read the least significant bits.</small>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span>03</span>
+                                    <div>
+                                        <strong>VALIDATE CSTG HEADER</strong>
+                                        <small>Verify payload identification.</small>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span>04</span>
+                                    <div>
+                                        <strong>RECOVER MESSAGE</strong>
+                                        <small>Decode the UTF-8 payload.</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="stego-app-action-bar">
+
+                        <div>
+                            <span class="stego-app-action-indicator"></span>
+
+                            <span id="stego-decode-status">
+                                WAITING FOR INPUT
+                            </span>
+                        </div>
+
+                        <button type="button"
+                                id="stego-decode-button"
+                                class="stego-app-primary-button"
+                                disabled>
+
+                            <span>EXECUTE EXTRACTION</span>
+                            <span>→</span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- EXTRACTED MESSAGE -->
+
+                    <section class="stego-app-result"
+                            id="stego-decode-result"
+                            hidden>
+
+                        <div class="stego-app-result-heading">
+
+                            <div>
+                                <span>EXTRACTION COMPLETED</span>
+                                <h3>Hidden Message Recovered</h3>
+                            </div>
+
+                            <span class="stego-app-success-tag">
+                                VALID PAYLOAD
+                            </span>
+
+                        </div>
+
+
+                        <div class="stego-app-extracted-message">
+
+                            <div class="stego-app-extracted-header">
+                                <span>RECOVERED MESSAGE</span>
+
+                                <button type="button"
+                                        id="stego-copy-message">
+                                    COPY MESSAGE
+                                </button>
+                            </div>
+
+                            <pre id="stego-extracted-text"></pre>
+
+                            <div class="stego-app-message-footer">
+                                <span id="stego-extracted-count">
+                                    0 CHARACTERS
+                                </span>
+
+                                <span>UTF-8 / CSTG</span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- =================================================
+                    GLOBAL ERROR / NOTIFICATION
+                ================================================== -->
+
+                <div id="stego-app-error"
+                    class="stego-app-error"
+                    role="alert"
+                    hidden>
+                </div>
+
+
+                <!-- =================================================
+                    TECHNICAL INFORMATION
+                ================================================== -->
+
+                <section class="stego-app-technical">
+
+                    <div>
+                        <span>TECHNICAL INFORMATION</span>
+                        <h3>Understanding the LSB Technique</h3>
+                    </div>
+
+                    <div class="stego-app-technical-grid">
+
+                        <article>
+                            <strong>R</strong>
+                            <span>RED CHANNEL</span>
+                            <small>1 usable bit per pixel</small>
+                        </article>
+
+                        <article>
+                            <strong>G</strong>
+                            <span>GREEN CHANNEL</span>
+                            <small>1 usable bit per pixel</small>
+                        </article>
+
+                        <article>
+                            <strong>B</strong>
+                            <span>BLUE CHANNEL</span>
+                            <small>1 usable bit per pixel</small>
+                        </article>
+
+                        <article>
+                            <strong>A</strong>
+                            <span>ALPHA CHANNEL</span>
+                            <small>Never modified</small>
+                        </article>
+
+                    </div>
+
+                    <p>
+                        CIPHER OS uses one least significant bit from each RGB
+                        channel. Eight extracted bits form one byte. An eight-byte
+                        header stores the CSTG identifier and UTF-8 message length.
+                    </p>
+
+                </section>
+
+
+                <!-- =================================================
+                    FOOTER
+                ================================================== -->
+
+                <footer class="stego-app-footer">
+
+                    <span>CIPHER OS // STEGANOGRAPHY MODULE</span>
+
+                    <span>LSB ENCODING SYSTEM // BUILD 1.0.0</span>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+
+
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT MODULES
+         Load in dependency order. These use classic scripts
+         and the shared window.CipherOS namespace.
+    ====================================================== -->
+
+    <script src="../../js/core/event-bus.js"></script>
+    <script src="../../js/core/router.js"></script>
+    <script src="../../js/core/window-manager.js"></script>
+    <script src="../../js/core/notifications.js"></script>
+    <script src="../../js/core/terminal.js"></script>
+    <script src="../../js/core/navigation.js"></script>
+    <script src="../../js/core/visual-effects.js"></script>
+    <script src="../../js/core/app.js"></script>
+
+    <!-- =====================================================
+        STEGANOGRAPHY APPLICATION MODULES
+
+        ES module dependency loading is handled automatically
+        through stego-ui.js and its imports.
+
+        The WASM factory is imported by stego-engine.js.
+    ====================================================== -->
+
+    <script type="module" src="../../js/steganography/stego-ui.js"></script>
+</body>
+</html>
