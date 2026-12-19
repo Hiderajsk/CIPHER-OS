@@ -34,7 +34,7 @@
     
             qr: "CIPHER-OS/pages/qr-inspector/index.html",
 
-            home: "/"
+            home: "CIPHER-OS/"
     
         };
     }
