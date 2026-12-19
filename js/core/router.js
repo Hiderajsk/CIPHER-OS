@@ -4,10 +4,12 @@
    File: js/core/router.js
 
    Purpose:
-   Handles navigation between the 16 project pages.
+   Handles navigation between all project pages.
 
-   The router uses regular HTML page navigation.
-   It does not introduce a single-page application framework.
+   Supports:
+   - Local development
+   - GitHub Pages project repositories
+   - Nested HTML pages
 ========================================================= */
 
 (function (global) {
@@ -15,49 +17,52 @@
 
     global.CipherOS = global.CipherOS || {};
 
-    var applicationRoutes;
+    // Detect the base directory of the project.
     const pathname = window.location.pathname;
 
-    if(pathname == "/"){
+    let basePath;
 
-        applicationRoutes= {
-    
-            readme: null,
-    
-            steganography: "CIPHER-OS/pages/steganography/index.html",
-    
-            enigma: "CIPHER-OS/pages/enigma/index.html",
-    
-            signature: "CIPHER-OS/pages/digital-signature/index.html",
-    
-            aes: "CIPHER-OS/pages/aes/index.html",
-    
-            qr: "CIPHER-OS/pages/qr-inspector/index.html",
+    // If currently inside a project module, find
+    // the project root before /pages/.
+    const pagesIndex = pathname.indexOf("/pages/");
 
-            home: "CIPHER-OS/"
-    
-        };
+    if (pagesIndex !== -1) {
+
+        basePath = pathname.slice(0, pagesIndex + 1);
+
+    } else {
+
+        // Homepage or another root-level file.
+        basePath = pathname.endsWith("/")
+            ? pathname
+            : pathname.slice(0, pathname.lastIndexOf("/") + 1);
+
     }
-    else{
-        applicationRoutes= {
-    
-            readme: null,
-    
-            steganography: "../../pages/steganography/index.html",
-    
-            enigma: "../../pages/enigma/index.html",
-    
-            signature: "../../pages/digital-signature/index.html",
-    
-            aes: "../../pages/aes/index.html",
-    
-            qr: "../../pages/qr-inspector/index.html",
 
-            home: "../../"
-    
-        };
-    }
-    
+    // Register application routes relative to
+    // the detected project root.
+    const applicationRoutes = {
+
+        readme: null,
+
+        steganography:
+            `${basePath}pages/steganography/index.html`,
+
+        enigma:
+            `${basePath}pages/enigma/index.html`,
+
+        signature:
+            `${basePath}pages/digital-signature/index.html`,
+
+        aes:
+            `${basePath}pages/aes/index.html`,
+
+        qr:
+            `${basePath}pages/qr-inspector/index.html`,
+
+        home: basePath
+
+    };
 
     const Router = {
 
@@ -71,10 +76,13 @@
             const path = this.routes[destination] || destination;
 
             if (!path) {
+
                 console.warn(
                     `[CIPHER OS] No route registered for: ${destination}`
                 );
+
                 return false;
+
             }
 
             global.CipherOS.EventBus?.emit("router:navigate", {
@@ -85,6 +93,7 @@
             window.location.assign(path);
 
             return true;
+
         },
 
         /**
@@ -96,8 +105,11 @@
                 this.routes,
                 appId
             )) {
+
                 console.warn("Unknown application:", appId);
+
                 return false;
+
             }
 
             if (appId === "readme") {
@@ -105,14 +117,15 @@
             }
 
             return this.navigate(appId);
+
         },
 
         /**
-         * Open a project documentation file.
+         * Open project documentation.
          */
         openDocumentation(file = "README.md") {
 
-            window.location.assign(file);
+            window.location.assign(`${basePath}${file}`);
 
         },
 
@@ -120,7 +133,9 @@
          * Return the current page URL.
          */
         currentPage() {
+
             return window.location.pathname;
+
         }
 
     };
