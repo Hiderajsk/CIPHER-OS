@@ -1,4 +1,0 @@
-/home/uisaksham/CIPHER-OS/build/CMakeFiles/enigma_wasm.dir
-/home/uisaksham/CIPHER-OS/build/CMakeFiles/steganography_wasm.dir
-/home/uisaksham/CIPHER-OS/build/CMakeFiles/edit_cache.dir
-/home/uisaksham/CIPHER-OS/build/CMakeFiles/rebuild_cache.dir
